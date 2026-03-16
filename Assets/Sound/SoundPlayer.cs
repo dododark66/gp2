@@ -75,6 +75,11 @@ public class SoundPlayer : MonoBehaviour
 
     void FixedUpdate()
     {
+        if( m_oneShotPlayers.Count <= 0 )
+        {
+            return;
+        }
+
         List<SoundPlayer> toDestroy = new();
         foreach( SoundPlayer soundPlayer in m_oneShotPlayers )
         {
