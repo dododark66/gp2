@@ -46,7 +46,7 @@ public class SoundTesting : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        if ( m_testingType == SoundTestingType.OneShot )
+        if( m_testingType == SoundTestingType.OneShot )
         {
             Gizmos.DrawWireCube( transform.position, new Vector3( 20f, 6f, 20f ) );
         }

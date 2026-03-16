@@ -14,7 +14,7 @@ public class Singleton<T> : MonoBehaviour where T : Singleton<T>
 
     protected virtual void Awake()
     {
-        if ( _instance != null && _instance != this )
+        if( _instance != null && _instance != this )
         {
             Destroy( gameObject );
         }
