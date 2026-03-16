@@ -92,7 +92,10 @@ public class SoundPlayer : MonoBehaviour
         foreach( SoundPlayer soundPlayer in toDestroy )
         {
             m_oneShotPlayers.Remove( soundPlayer );
-            Destroy( soundPlayer.gameObject );
+            if( soundPlayer != null )
+            {
+                Destroy( soundPlayer.gameObject );
+            }
         }
     }
 }
