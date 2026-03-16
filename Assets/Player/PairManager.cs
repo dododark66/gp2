@@ -89,7 +89,7 @@ public class PairManager : MonoBehaviour
         float startPitch = fromPos.transform.rotation.eulerAngles.x;
         float endPitch = toPos.transform.rotation.eulerAngles.x;
         float startYaw = fromPos.transform.rotation.eulerAngles.y;
-        float endYaw = fromPos.transform.rotation.eulerAngles.y;
+        float endYaw = toPos.transform.rotation.eulerAngles.y;
         if( startPitch > 180 )
         {
             startPitch -= 360;
