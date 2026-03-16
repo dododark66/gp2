@@ -83,7 +83,7 @@ public class SoundPlayer : MonoBehaviour
         List<SoundPlayer> toDestroy = new();
         foreach( SoundPlayer soundPlayer in m_oneShotPlayers )
         {
-            if( !soundPlayer.IsPlayingSound() )
+            if( soundPlayer == null || !soundPlayer.IsPlayingSound() )
             {
                 toDestroy.Add( soundPlayer );
             }
