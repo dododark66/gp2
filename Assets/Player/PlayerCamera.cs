@@ -1,3 +1,4 @@
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -18,16 +19,17 @@ public class PlayerCamera : MonoBehaviour
     private float sensitivity;
     
     [ Header( "Dependencies" ) ]
-    [ SerializeField ]
     public Transform cameraPosition;
-
-    [ SerializeField ]
     public Transform playerRotation;
+    public PairManager pairManager;
     
     private Vector2 lookDir;
+    [Header("Debug")]
+    [ReadOnly]
     public float currentX;
+    [ReadOnly]
     public float currentY;
-    public PairManager pairManager;
+    
     
     void Start()
     {

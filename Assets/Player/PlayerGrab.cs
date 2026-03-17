@@ -1,4 +1,6 @@
 using System;
+using Interactable;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -32,8 +34,11 @@ public class PlayerGrab : MonoBehaviour
 
     [ SerializeField ]
     private float rotationDamping;
-
+    
+    [Header("Debug")]
+    [ReadOnly]
     public bool pressed;
+    [ReadOnly]
     public bool isHolding;
     private Rigidbody grabbedObject;
     private Collider grabbedObjectColl;
@@ -100,6 +105,14 @@ public class PlayerGrab : MonoBehaviour
             grabbedObject = rb;
             grabbedObjectColl = hit.collider;
             Physics.IgnoreCollision( grabbedObjectColl, playerColl, true );
+        }
+
+        if( target == TargetType.Pressable )
+        {
+            if( hit.collider.gameObject.TryGetComponent( out IInteractable interactable ) )
+            {
+                interactable.Interact();
+            }
         }
     }
 
