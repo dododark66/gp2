@@ -2,6 +2,7 @@
 
 namespace Tooling.Conductors
 {
+    [ RequireComponent( typeof(Conductor) ) ]
     public class PowerSource : MonoBehaviour
     {
         private Conductor _conductor;

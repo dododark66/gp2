@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Tooling.Conductors
@@ -35,6 +36,7 @@ namespace Tooling.Conductors
             var visited = new HashSet<Conductor>();
             var queue = new Queue<Conductor>();
 
+
             foreach( var source in allSources )
             {
                 if( source.Conductor is null ) continue;
@@ -47,7 +49,8 @@ namespace Tooling.Conductors
                 var current = queue.Dequeue();
                 current.SetPowered( true );
 
-                foreach( var neighbour in current.Touching )
+                var neighbours = current.Touching.Concat( current.StaticLinks );
+                foreach( var neighbour in neighbours )
                 {
                     if( visited.Contains( neighbour ) ) continue;
                     visited.Add( neighbour );

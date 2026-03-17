@@ -12,7 +12,7 @@ namespace Tooling.SignalLogic.SignalTypes
         [ ListDrawerSettings( ShowFoldout = true, ShowItemCount = true ) ]
         private List<SignalSource> _inputs = new();
 
-        protected IReadOnlyList<SignalSource> Inputs => _inputs;
+        public IReadOnlyList<SignalSource> Inputs => _inputs;
 
         protected int ActiveInputCount
         {
