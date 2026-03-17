@@ -14,7 +14,13 @@ public class PlayerMovement : MonoBehaviour
     private float moveSpeed;
 
     [ SerializeField ]
-    private float maxSpeed;
+    private float acceleration;
+    
+    [ SerializeField ]
+    private float sprintSpeed;
+
+    [ SerializeField ]
+    private float jumpForce;
 
     private Vector3 inputDir;
 
@@ -30,12 +36,18 @@ public class PlayerMovement : MonoBehaviour
 
     [ SerializeField ]
     private PlayerInput playerInput;
-    
+
+    public bool sprinting;
+    private float tempSpeed;
+    public bool jumped;
+    public bool grounded;
+        
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void OnEnable()
     {
         playerInput.enabled = false;
+        tempSpeed = moveSpeed;
     }
 
     void Start()
@@ -46,12 +58,35 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
-
-        moveDir.x = Mathf.Clamp( moveDir.x, -maxSpeed, maxSpeed );
-        moveDir.z = Mathf.Clamp( moveDir.z, -maxSpeed, maxSpeed );
         moveDir.y = 0.0f;
 
-        rb.AddForce( moveDir * moveSpeed );
+        grounded = groundCheck();
+        
+        if( sprinting )
+        {
+            tempSpeed = sprintSpeed;
+        }
+        else
+        {
+            tempSpeed = moveSpeed;
+        }
+        
+        if( jumped && grounded )
+        {
+            Vector3 jumpVec = new Vector3( 0.0f, jumpForce, 0.0f );
+            rb.AddForce( jumpVec );
+        }
+        
+        moveDir = moveDir.normalized * tempSpeed;
+        float maxAcceleration = acceleration * Time.fixedDeltaTime;
+        Vector3 accelerationVec = Vector3.ClampMagnitude( moveDir - rb.linearVelocity, maxAcceleration );
+        rb.linearVelocity += new Vector3(accelerationVec.x, 0.0f, accelerationVec.z);
+    }
+
+    private bool groundCheck()
+    {
+        Ray ray = new Ray( playerModel.transform.position, Vector3.down );
+        return Physics.Raycast( ray, 1.01f );
     }
 
     public void setActive( bool active )
@@ -63,5 +98,15 @@ public class PlayerMovement : MonoBehaviour
     public void onMove( InputAction.CallbackContext ctx )
     {
         inputDir = new Vector3( ctx.ReadValue<Vector2>().x, 0.0f, ctx.ReadValue<Vector2>().y );
+    }
+
+    public void onSprint( InputAction.CallbackContext ctx )
+    {
+        sprinting = ctx.ReadValueAsButton();
+    }
+
+    public void onJump( InputAction.CallbackContext ctx )
+    {
+        jumped = ctx.ReadValueAsButton();
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,6 +11,9 @@ public class PlayerGrab : MonoBehaviour
     [ SerializeField ]
     private Rigidbody playerRb;
 
+    [ SerializeField ]
+    private Collider playerColl;
+
     [ Header( "Grab Settings" ) ]
     [ SerializeField ]
     private float maxReach;
@@ -20,25 +24,102 @@ public class PlayerGrab : MonoBehaviour
     [ SerializeField ]
     private float followStrength;
 
-    private bool pressed;
+    [ SerializeField ]
+    private float followDamping;
+
+    [ SerializeField ]
+    private float rotationStrength;
+
+    [ SerializeField ]
+    private float rotationDamping;
+
+    public bool pressed;
+    public bool isHolding;
+    private Rigidbody grabbedObject;
+    private Collider grabbedObjectColl;
+
     private enum TargetType
     {
         None = default,
         Grabbable,
         Pressable
     }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        TargetType target = checkTarget( out RaycastHit hit );
+
+        if( pressed )
+        {
+            pressed = false;
+            if( !grabbedObject )
+            {
+                tryInteract( hit, target );
+            }
+            else
+            {
+                release();
+            }
+        }
     }
-    
+
+    private void FixedUpdate()
+    {
+        if( !grabbedObject ) return;
+
+        Vector3 targetPos = cameraPosition.position + cameraPosition.forward * holdDistance;
+
+        Vector3 toTarget = targetPos - grabbedObject.position;
+        Vector3 force = toTarget * followStrength - grabbedObject.linearVelocity * followDamping;
+        grabbedObject.AddForce( force, ForceMode.Acceleration );
+
+        Quaternion targetRot = cameraPosition.rotation;
+        Quaternion delta = targetRot * Quaternion.Inverse( grabbedObject.rotation );
+
+        delta.ToAngleAxis( out float angle, out Vector3 axis );
+
+        if( angle > 180.0f )
+        {
+            angle -= 360.0f;
+        }
+
+        Vector3 torque = axis * angle * Mathf.Deg2Rad * rotationStrength - grabbedObject.angularVelocity * rotationDamping;
+
+        grabbedObject.AddTorque( torque, ForceMode.Acceleration );
+        isHolding = true;
+    }
+
+    private void tryInteract( RaycastHit hit, TargetType target )
+    {
+        if( target == TargetType.Grabbable )
+        {
+            if( !hit.collider ) return;
+            Rigidbody rb = hit.rigidbody;
+            if( !rb ) return;
+
+            grabbedObject = rb;
+            grabbedObjectColl = hit.collider;
+            Physics.IgnoreCollision( grabbedObjectColl, playerColl, true );
+        }
+    }
+
+    private void release()
+    {
+        if( !grabbedObjectColl )
+            return;
+        Physics.IgnoreCollision( grabbedObjectColl, playerColl, false );
+        grabbedObject.angularVelocity = Vector3.zero;
+        grabbedObject.linearVelocity = Vector3.zero;
+        grabbedObject = null;
+        isHolding = false;
+    }
+
 
     TargetType checkTarget( out RaycastHit hit )
     {
