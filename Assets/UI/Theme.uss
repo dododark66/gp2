@@ -1,0 +1,38 @@
+:root {
+}
+
+.buttonList {
+    flex-grow: 1;
+}
+
+#buttonList .unity-list-view__item:hover,
+#buttonList .unity-list-view__item:focus,
+#buttonList .unity-list-view__item--selected {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.menuButton {
+    flex-shrink: 1;
+    flex-grow: 1;
+    flex-basis: 0;
+    font-size: 32px;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    flex-direction: row;
+    background-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+}
+
+.menuButton:hover,
+.menuButton:focus {
+    background-color: rgba(0, 0, 0, 0.67);
+}

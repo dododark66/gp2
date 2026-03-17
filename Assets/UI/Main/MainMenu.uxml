@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss?fileID=7433441132597879392&amp;guid=8bf226e10f1e53443add3fc1d83a78d2&amp;type=3#Theme"/>
+    <ui:VisualElement name="root" style="flex-grow: 1; flex-direction: column;">
+        <ui:VisualElement name="header" style="flex-grow: 1; flex-basis: 0;">
+            <ui:Label text="The Two Body Problem" name="headerTitle" style="flex-basis: 0; flex-shrink: 1; flex-grow: 1; -unity-text-align: middle-center; font-size: 50px; -unity-font-style: bold;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="body" style="flex-grow: 4; flex-direction: row; flex-basis: 0;">
+            <ui:ListView name="buttonList" fixed-item-height="50" class="buttonList" style="flex-basis: 0;"/>
+            <ui:VisualElement name="bodySpacer" style="flex-grow: 2; flex-basis: 0;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
