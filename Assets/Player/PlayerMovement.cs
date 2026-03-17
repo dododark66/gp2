@@ -27,21 +27,22 @@ public class PlayerMovement : MonoBehaviour
     [ Header( "Dependencies" ) ]
     [ SerializeField ]
     private Rigidbody rb;
-
-    [ SerializeField ]
+    
     public Transform playerModel;
     
-    [ SerializeField ]
     public Transform cameraPosition;
 
     [ SerializeField ]
     private PlayerInput playerInput;
-
+    [Header("Debug")]
+    [ReadOnly]
     public bool sprinting;
-    private float tempSpeed;
+    [ReadOnly]
     public bool jumped;
+    [ReadOnly]
     public bool grounded;
         
+    private float tempSpeed;
     private void OnEnable()
     {
         playerInput.enabled = false;
