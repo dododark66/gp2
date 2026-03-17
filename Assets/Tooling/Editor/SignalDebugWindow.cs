@@ -1,4 +1,6 @@
-﻿using Tooling.SignalLogic;
+﻿using System.Linq;
+using Tooling.Conductors;
+using Tooling.SignalLogic;
 using Tooling.SignalLogic.SignalTypes;
 using UnityEditor;
 using UnityEngine;
@@ -7,59 +9,138 @@ namespace Tooling.Editor.SignalDebugging
 {
     public class SignalDebugWindow : EditorWindow
     {
-        [ MenuItem( "Tools/Signal Debug" ) ]
+        private string _search = "";
+        private Vector2 _scroll;
+
+        [ MenuItem( "Tools/Logic Debugger" ) ]
         public static void OpenWindow()
         {
             var window = GetWindow<SignalDebugWindow>();
-            window.titleContent = new GUIContent( "Signal Debug" );
+            window.titleContent = new GUIContent( "Logic Debugger" );
             window.Show();
         }
 
         private void OnGUI()
         {
-            if( Event.current.type == EventType.MouseDown )
-                GUI.FocusControl( null );
-            
-            if (Event.current.isKey)
-                return;
-
             EditorGUILayout.Space( 5 );
-            GUILayout.Label( "Signal Graph", EditorStyles.boldLabel );
+            var newSearch = EditorGUILayout.TextField( "Search", _search );
+            if( newSearch != _search )
+            {
+                _search = newSearch;
+                Repaint();
+            }
+
             EditorGUILayout.Space( 5 );
 
             SignalDebugSettings.ShowSignalGraph = EditorGUILayout.Toggle(
-                "Show Signal Graph",
+                "Visualize Signals",
                 SignalDebugSettings.ShowSignalGraph
             );
 
-            EditorGUILayout.Space( 10 );
-            GUILayout.Label( "Scene Signal Sources", EditorStyles.boldLabel );
-            EditorGUILayout.Space( 5 );
+            EditorGUILayout.Space( 1 );
 
-            var sources = FindObjectsByType<SignalSource>( FindObjectsSortMode.None );
+            ElectricityDebugSettings.ShowElectricityGraph = EditorGUILayout.Toggle(
+                "Visualize Electricity",
+                ElectricityDebugSettings.ShowElectricityGraph
+            );
+            EditorGUILayout.Space( 3 );
+
+            _scroll = EditorGUILayout.BeginScrollView( _scroll );
+
+            DrawSignalSection();
+            EditorGUILayout.Space( 10 );
+            DrawElecticitySection();
+
+            EditorGUILayout.EndScrollView();
+        }
+
+        private void DrawSignalSection()
+        {
+            GUILayout.Label( "Signals", EditorStyles.boldLabel );
+            EditorGUILayout.Space( 3 );
+
+            var sources = FindObjectsByType<SignalSource>( FindObjectsSortMode.None )
+                .Where( s => string.IsNullOrEmpty( _search ) ||
+                             s.gameObject.name.ToLower().Contains( _search.ToLower() ) )
+                .ToArray();
 
             if( sources.Length == 0 )
             {
-                EditorGUILayout.HelpBox( "No signal sources found in scene.", MessageType.Info );
+                EditorGUILayout.HelpBox( "No SignalSources found", MessageType.Info );
                 return;
             }
 
             foreach( var source in sources )
             {
-                EditorGUILayout.BeginHorizontal();
-
-                var prevColor = GUI.color;
-                GUI.color = source.Value ? Color.green : Color.red;
-                GUILayout.Label( "●", GUILayout.Width( 20 ) );
-                GUI.color = prevColor;
-
-                GUILayout.Label( $"{source.gameObject.name} ({source.GetType().Name})" );
-
-                if( GUILayout.Button( "Select", GUILayout.Width( 55 ) ) )
-                    Selection.activeGameObject = source.gameObject;
-
-                EditorGUILayout.EndHorizontal();
+                DrawEntry( source.gameObject
+                    , source.GetType().Name
+                    , source.Value
+                    , Color.green
+                    , Color.red
+                    , GetConnectionCount( source )
+                );
             }
+        }
+
+        private void DrawElecticitySection()
+        {
+            GUILayout.Label( "Electricity Graph", EditorStyles.boldLabel );
+
+            EditorGUILayout.Space( 3 );
+
+            var conductors = FindObjectsByType<Conductor>( FindObjectsSortMode.None )
+                .Where( c => string.IsNullOrEmpty( _search ) ||
+                             c.gameObject.name.ToLower().Contains( _search.ToLower() ) )
+                .ToArray();
+
+            if( conductors.Length == 0 )
+            {
+                EditorGUILayout.HelpBox( "No Conductors found", MessageType.Info );
+                return;
+            }
+
+            foreach( var conductor in conductors )
+                DrawEntry( conductor.gameObject
+                    , conductor.IsPowered ? "Powered" : "Unpowered"
+                    , conductor.IsPowered
+                    , Color.softYellow
+                    , Color.cyan
+                    , conductor.Touching.Count
+                );
+        }
+
+        private void DrawEntry( GameObject obj
+            , string typeName
+            , bool active
+            , Color activeColor
+            , Color inactiveColor
+            , int connections )
+        {
+            EditorGUILayout.BeginHorizontal();
+
+            var prevColor = GUI.color;
+            GUI.color = active ? activeColor : inactiveColor;
+            GUILayout.Label( "●", GUILayout.Width( 20 ) );
+            GUI.color = prevColor;
+
+            GUILayout.Label( $"{obj.name} ({typeName})" );
+            GUILayout.FlexibleSpace();
+            GUILayout.Label( $"{connections} connections", GUILayout.Width( 100 ) );
+
+            if( GUILayout.Button( "Select", GUILayout.Width( 55 ) ) )
+                Selection.activeGameObject = obj;
+
+            EditorGUILayout.EndHorizontal();
+        }
+
+        private int GetConnectionCount( SignalSource source )
+        {
+            var receivers = FindObjectsByType<SignalReceiver>( FindObjectsSortMode.None );
+            var count = 0;
+            foreach( var receiver in receivers )
+                if( receiver.Inputs.Contains( source ) )
+                    count++;
+            return count;
         }
 
         private void Update()

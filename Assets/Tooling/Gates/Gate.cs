@@ -1,6 +1,7 @@
 ﻿using Sirenix.OdinInspector;
 using Tooling.SignalLogic.SignalTypes;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Tooling.Gates
 {
@@ -13,7 +14,7 @@ namespace Tooling.Gates
 
         [ Title( "Movement" ) ]
         [ SerializeField ]
-        private float openHeight = 3f;
+        private Vector3 openTo;
 
         [ SerializeField ]
         private float moveSpeed = 2f;
@@ -24,7 +25,7 @@ namespace Tooling.Gates
         private void Start()
         {
             _closedPosition = transform.position;
-            _openPosition = _closedPosition + Vector3.up * openHeight;
+            _openPosition = _closedPosition + openTo;
         }
 
         private bool EvaluateBehaviour( GateBehaviour behaviour ) => behaviour switch
