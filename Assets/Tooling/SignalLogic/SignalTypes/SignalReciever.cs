@@ -36,7 +36,7 @@ namespace Tooling.SignalLogic.SignalTypes
 #if UNITY_EDITOR
         private void OnDrawGizmos()
         {
-            if(!SignalDebugSettings.ShowSignalGraph) return;
+            if( !SignalDebugSettings.ShowSignalGraph ) return;
             if( _inputs is null ) return;
             foreach( var input in _inputs )
             {

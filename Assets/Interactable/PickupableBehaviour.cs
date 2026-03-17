@@ -1,9 +1,7 @@
-﻿using System;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-namespace Tooling.Interactable
+namespace Interactable
 {
     [ RequireComponent( typeof(Rigidbody) ) ]
     public class PickupableBehaviour : MonoBehaviour, IInteractable
@@ -25,7 +23,7 @@ namespace Tooling.Interactable
         public bool useGravity = true;
 
         [ SerializeField ]
-        public bool isBackpackable;
+        public bool isBackpackable = true;
 
         private Rigidbody _rigidbody;
 

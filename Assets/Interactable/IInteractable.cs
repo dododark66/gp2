@@ -1,4 +1,4 @@
-﻿namespace Tooling.Interactable
+﻿namespace Interactable
 {
     public interface IInteractable
     {

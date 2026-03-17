@@ -1,4 +1,4 @@
-﻿using Tooling.Interactable;
+﻿using Interactable;
 using Tooling.SignalLogic.SignalTypes;
 using UnityEngine;
 
