@@ -18,9 +18,12 @@ public class PairManager : MonoBehaviour
     private PlayerCamera playerCamera;
 
     [ Header( "Transition Settings" ) ]
+    
     [ SerializeField ]
     private float transitionDuration;
-    [SerializeField] private AnimationCurve swapCurve = AnimationCurve.EaseInOut( 0,0,1,1 );
+
+    [ SerializeField ] 
+    private AnimationCurve swapCurve = AnimationCurve.EaseInOut( 0,0,1,1 );
 
     public PlayerMovement activePlayer;
 
@@ -30,7 +33,6 @@ public class PairManager : MonoBehaviour
 
     private bool pressed;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         activePlayer = robotA;
@@ -45,11 +47,11 @@ public class PairManager : MonoBehaviour
         AttachInstant( activePlayer );
     }
 
-    // Update is called once per frame
     void Update()
     {
         if( pressed )
         {
+            pressed = false;
             swap();
         }
     }

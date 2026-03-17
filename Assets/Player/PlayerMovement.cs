@@ -42,19 +42,12 @@ public class PlayerMovement : MonoBehaviour
     public bool jumped;
     public bool grounded;
         
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void OnEnable()
     {
         playerInput.enabled = false;
         tempSpeed = moveSpeed;
     }
 
-    void Start()
-    {
-    }
-
-    // Update is called once per frame
     void FixedUpdate()
     {
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;

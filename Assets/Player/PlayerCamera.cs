@@ -29,14 +29,12 @@ public class PlayerCamera : MonoBehaviour
     public float currentY;
     public PairManager pairManager;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    // Update is called once per frame
     void LateUpdate()
     {
         PlayerMovement active = pairManager.activePlayer;
@@ -59,8 +57,6 @@ public class PlayerCamera : MonoBehaviour
         Quaternion rotation = Quaternion.Euler( currentY, currentX, 0.0f );
         transform.rotation = rotation;
         cameraPosition.rotation = rotation;
-       
-
     }
 
     public void onLook( InputAction.CallbackContext ctx )
