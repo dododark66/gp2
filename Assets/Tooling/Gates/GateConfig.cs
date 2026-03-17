@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Tooling.Gates
 {
-    [ CreateAssetMenu( fileName = "NewGateConfig", menuName = "Tools/Gates/Config" ) ]
+    [ CreateAssetMenu( fileName = "NewGateConfig", menuName = "Tools/Config/GateConfig" ) ]
     public class GateConfig : SerializedScriptableObject
     {
         [Title("Physical Properties")]
