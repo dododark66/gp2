@@ -43,12 +43,18 @@ namespace Tooling.Editor.LogicDebugWindow
                 SignalDebugSettings.ShowSignalGraph
             );
 
-            EditorGUILayout.Space( 1 );
+            EditorGUILayout.Space( 3 );
 
             ElectricityDebugSettings.ShowElectricityGraph = EditorGUILayout.Toggle(
                 "Visualize Electricity",
                 ElectricityDebugSettings.ShowElectricityGraph
             );
+            EditorGUILayout.Space( 1 );
+            ElectricityDebugSettings.ShowInfluencePreview = EditorGUILayout.Toggle(
+                "Visualize Influence Preview",
+                ElectricityDebugSettings.ShowInfluencePreview
+            );
+
             EditorGUILayout.Space( 3 );
 
             _scroll = EditorGUILayout.BeginScrollView( _scroll );
