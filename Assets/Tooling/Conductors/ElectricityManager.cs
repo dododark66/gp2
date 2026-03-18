@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Tooling.Conductors
 {
-    [ExecuteAlways]
     public class ElectricityManager : Singleton<ElectricityManager>
     {
         private void FixedUpdate()
@@ -13,7 +12,7 @@ namespace Tooling.Conductors
             RunFloodFill();
         }
 
-        private void RunFloodFill()
+        private static void RunFloodFill()
         {
             var allConductors = FindObjectsByType<Conductor>( FindObjectsSortMode.None );
             foreach( var conductor in allConductors )
@@ -34,13 +33,13 @@ namespace Tooling.Conductors
             while( queue.Count > 0 )
             {
                 var current = queue.Dequeue();
+                if( current is null ) continue;
                 current.SetPowered( true );
 
                 var neighbours = current.Touching.Concat( current.StaticLinks );
                 foreach( var neighbour in neighbours )
                 {
-                    if( visited.Contains( neighbour ) ) continue;
-                    visited.Add( neighbour );
+                    if( !visited.Add( neighbour ) ) continue;
                     queue.Enqueue( neighbour );
                 }
             }
