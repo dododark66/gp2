@@ -29,10 +29,13 @@ public class PlayerCamera : MonoBehaviour
     public float currentX;
     [ReadOnly]
     public float currentY;
+
+    private Camera mainCamera;
     
     
     void Start()
     {
+        mainCamera = Camera.main;
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
     }
@@ -51,16 +54,35 @@ public class PlayerCamera : MonoBehaviour
         currentY = Mathf.Clamp( currentY, yMinValue, yMaxValue );
         
        
-        transform.position = cameraPosition.position;
+        mainCamera.transform.position = cameraPosition.position;
             
         Quaternion playerRot = Quaternion.Euler( 0.0f, currentX, 0.0f );
         playerRotation.rotation = playerRot;
 
         Quaternion rotation = Quaternion.Euler( currentY, currentX, 0.0f );
-        transform.rotation = rotation;
+        mainCamera.transform.rotation = rotation;
         cameraPosition.rotation = rotation;
     }
 
+    private PlayerInput m_input;
+    public void BindPlayerInput( PlayerInput _playerInput )
+    {
+        m_input = _playerInput;
+        m_input.actions[ "Look" ].performed += onLook;
+        m_input.actions[ "Look" ].canceled += onLook;
+    }
+
+    public void UnbindPlayerInput()
+    {
+        if( m_input == null )
+        {
+            return;
+        }
+        
+        m_input.actions[ "Look" ].performed -= onLook;
+        m_input.actions[ "Look" ].canceled -= onLook;
+    }
+    
     public void onLook( InputAction.CallbackContext ctx )
     {
         lookDir = ctx.ReadValue<Vector2>();

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5353513381103798331}
   - component: {fileID: 2714615153400704895}
+  - component: {fileID: 6005687642049505615}
   m_Layer: 0
   m_Name: PairManager
   m_TagString: Untagged
@@ -44,10 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd351d24a949ab54ab8b3eed9616eb54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PairManager
-  robotA: {fileID: 0}
-  robotB: {fileID: 0}
-  mainCamera: {fileID: 0}
-  playerCamera: {fileID: 0}
+  m_playerPrefab: {fileID: 8358016544760775936, guid: d404160abf3af5a459cd17f2e4d6aa9e, type: 3}
+  m_playerModelA: {fileID: 6777144164017860538, guid: 377fe29b93e77bc47bcc6bffade87b26, type: 3}
+  m_playerModelB: {fileID: 8165180609351656349, guid: 89926de915997b74fa068243d7a3c689, type: 3}
   transitionDuration: 0.5
   swapCurve:
     serializedVersion: 2
@@ -75,3 +75,23 @@ MonoBehaviour:
     m_RotationOrder: 4
   activePlayer: {fileID: 0}
   inactivePlayer: {fileID: 0}
+--- !u!114 &6005687642049505615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2102479384891110742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 630159bcdf3bf6749ab7ea8d955245fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
+  yMinValue: -89
+  yMaxValue: 89
+  sensitivity: 0.2
+  cameraPosition: {fileID: 0}
+  playerRotation: {fileID: 0}
+  pairManager: {fileID: 2714615153400704895}
+  currentX: 0
+  currentY: 0
