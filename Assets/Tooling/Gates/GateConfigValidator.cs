@@ -1,4 +1,5 @@
-﻿using Sirenix.OdinInspector.Editor.Validation;
+﻿#if UNITY_EDITOR
+using Sirenix.OdinInspector.Editor.Validation;
 
 [ assembly: RegisterValidator( typeof(Tooling.Gates.GateConfigValidator) ) ]
 
@@ -31,3 +32,4 @@ namespace Tooling.Gates
         }
     }
 }
+#endif
