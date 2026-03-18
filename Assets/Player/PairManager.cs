@@ -73,8 +73,8 @@ public class PairManager : MonoBehaviour
         activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<Collider>();
         inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<Collider>();
 
-        activePlayer.CONNECT();
-        inactivePlayer.CONNECT();
+        activePlayer.SetupGrab();
+        inactivePlayer.SetupGrab();
 
         inactivePlayer.setActive( false );
         activePlayer.setActive( true );

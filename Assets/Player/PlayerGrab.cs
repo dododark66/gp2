@@ -34,6 +34,7 @@ public class PlayerGrab : MonoBehaviour
     private float rotationDamping;
 
     [ Header( "Debug" ) ]
+    
     [ ReadOnly ]
     public bool pressed;
 
@@ -153,7 +154,7 @@ public class PlayerGrab : MonoBehaviour
 
     public void UnbindPlayerInput()
     {
-        if( m_input == null )
+        if( m_input is null )
         {
             return;
         }
