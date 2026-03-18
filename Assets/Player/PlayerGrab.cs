@@ -7,14 +7,12 @@ using UnityEngine.InputSystem;
 public class PlayerGrab : MonoBehaviour
 {
     [ Header( "References" ) ]
-    [ SerializeField ]
-    private Transform cameraPosition;
+    public Transform cameraPosition;
 
     [ SerializeField ]
     private Rigidbody playerRb;
 
-    [ SerializeField ]
-    private Collider playerColl;
+    public Collider playerColl;
 
     [ Header( "Grab Settings" ) ]
     [ SerializeField ]
@@ -34,12 +32,15 @@ public class PlayerGrab : MonoBehaviour
 
     [ SerializeField ]
     private float rotationDamping;
+
+    [ Header( "Debug" ) ]
     
-    [Header("Debug")]
-    [ReadOnly]
+    [ ReadOnly ]
     public bool pressed;
-    [ReadOnly]
+
+    [ ReadOnly ]
     public bool isHolding;
+
     private Rigidbody grabbedObject;
     private Collider grabbedObjectColl;
 
@@ -47,9 +48,10 @@ public class PlayerGrab : MonoBehaviour
     {
         None = default,
         Grabbable,
-        Pressable
+        Pressable, 
+        Player
     }
-    
+
     void Update()
     {
         TargetType target = checkTarget( out RaycastHit hit );
@@ -88,7 +90,8 @@ public class PlayerGrab : MonoBehaviour
             angle -= 360.0f;
         }
 
-        Vector3 torque = axis * angle * Mathf.Deg2Rad * rotationStrength - grabbedObject.angularVelocity * rotationDamping;
+        Vector3 torque = axis * angle * Mathf.Deg2Rad * rotationStrength -
+                         grabbedObject.angularVelocity * rotationDamping;
 
         grabbedObject.AddTorque( torque, ForceMode.Acceleration );
         isHolding = true;
@@ -138,6 +141,26 @@ public class PlayerGrab : MonoBehaviour
         if( hit.collider.CompareTag( "Pressable" ) )
             return TargetType.Pressable;
         return TargetType.None;
+    }
+
+    private PlayerInput m_input;
+
+    public void BindPlayerInput( PlayerInput _playerInput )
+    {
+        m_input = _playerInput;
+        m_input.actions[ "Attack" ].performed += onInteract;
+        m_input.actions[ "Attack" ].canceled += onInteract;
+    }
+
+    public void UnbindPlayerInput()
+    {
+        if( m_input is null )
+        {
+            return;
+        }
+
+        m_input.actions[ "Attack" ].performed -= onInteract;
+        m_input.actions[ "Attack" ].canceled -= onInteract;
     }
 
     public void onInteract( InputAction.CallbackContext ctx )
