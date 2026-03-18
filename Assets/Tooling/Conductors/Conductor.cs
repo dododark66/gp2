@@ -14,6 +14,28 @@ namespace Tooling.Conductors
         [ SerializeField ]
         public bool physics = false;
 
+        public enum InfluenceTypes
+        {
+            Box,
+            Sphere,
+        }
+
+        [ ToggleGroup( "useInfluence", "Area if Influence" ) ]
+        public bool useInfluence = true;
+
+        [ ToggleGroup( "useInfluence" ) ]
+        public InfluenceTypes influenceType;
+
+        [ ToggleGroup( "useInfluence" ) ]
+        [ ShowIf( "influenceType", InfluenceTypes.Box ) ]
+        [ SuffixLabel( "axis multiplier" ) ]
+        public Vector3 boxScale = Vector3.one;
+
+        [ ToggleGroup( "useInfluence" ) ]
+        [ ShowIf( "influenceType", InfluenceTypes.Sphere ) ]
+        [ MinValue( 0.5f ), MaxValue( 5.0f ), SuffixLabel( "multiplier" ) ]
+        public float sphereScale = 1.0f;
+
         [ Title( "Static Links" ) ]
         [ SerializeField ]
         private List<Conductor> _staticLinks = new();
@@ -28,7 +50,30 @@ namespace Tooling.Conductors
 
         public void Awake()
         {
-            gameObject.GetComponent<Collider>().isTrigger = true;
+            if( useInfluence )
+            {
+                switch( influenceType )
+                {
+                    case InfluenceTypes.Box:
+                    {
+                        var boxInfluence = gameObject.AddComponent<BoxCollider>();
+                        boxInfluence.isTrigger = true;
+                        boxInfluence.center = Vector3.zero;
+                        boxInfluence.size = boxScale;
+                        break;
+                    }
+                    case InfluenceTypes.Sphere:
+                    {
+                        var sphereInfluence = gameObject.AddComponent<SphereCollider>();
+                        sphereInfluence.isTrigger = true;
+                        sphereInfluence.center = Vector3.zero;
+                        sphereInfluence.radius = sphereScale;
+                        break;
+                    }
+                    default: break;
+                }
+            }
+
             var rb = gameObject.GetComponent<Rigidbody>();
             switch( physics )
             {
