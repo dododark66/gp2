@@ -20,7 +20,7 @@ namespace Tooling.Conductors
             Sphere,
         }
 
-        [ ToggleGroup( "useInfluence", "Area if Influence" ) ]
+        [ ToggleGroup( "useInfluence", "Area of Influence" ) ]
         public bool useInfluence = true;
 
         [ ToggleGroup( "useInfluence" ) ]
@@ -121,6 +121,7 @@ namespace Tooling.Conductors
         }
 
 #if UNITY_EDITOR
+
         private void OnDrawGizmos()
         {
             if( !ElectricityDebugSettings.ShowElectricityGraph ) return;
@@ -134,6 +135,7 @@ namespace Tooling.Conductors
                 if( connection == null ) continue;
                 Gizmos.color = IsPowered ? Color.softYellow : Color.cyan;
                 Gizmos.DrawLine( transform.position, connection.transform.position );
+                Tooling.SignalLogic.GizmoUtility.DrawFlowIndicator( transform.position, connection.transform.position );
             }
         }
 #endif
