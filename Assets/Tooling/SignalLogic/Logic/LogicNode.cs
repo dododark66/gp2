@@ -44,6 +44,7 @@ namespace Tooling.SignalLogic.Logic
                 if( input == null ) continue;
                 Gizmos.color = input.Value ? Color.green : Color.red;
                 Gizmos.DrawLine( input.transform.position, transform.position );
+                Gizmos.DrawCube( transform.position, Vector3.one * 0.3f );
             }
         }
 #endif

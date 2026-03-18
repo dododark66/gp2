@@ -5,22 +5,9 @@ using UnityEngine;
 
 namespace Tooling.Conductors
 {
-    public class ElectricityManager : MonoBehaviour
+    [ExecuteAlways]
+    public class ElectricityManager : Singleton<ElectricityManager>
     {
-        private static ElectricityManager _instance;
-        public static ElectricityManager Instance => _instance;
-
-        private void Awake()
-        {
-            if( _instance is not null && _instance != this )
-            {
-                Destroy( gameObject );
-                return;
-            }
-
-            _instance = this;
-        }
-
         private void FixedUpdate()
         {
             RunFloodFill();
