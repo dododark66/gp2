@@ -57,7 +57,7 @@ public class PlayerMovement : MonoBehaviour
         tempSpeed = moveSpeed;
     }
 
-    public void CONNECT()
+    public void SetupGrab()
     {
         grab = GetComponent<PlayerGrab>();
         grab.cameraPosition = cameraPosition;
@@ -68,8 +68,6 @@ public class PlayerMovement : MonoBehaviour
     {
         
         grounded = groundCheck();
-
-       
 
         if( jumped && grounded )
         {
@@ -86,8 +84,6 @@ public class PlayerMovement : MonoBehaviour
         {
             airMove();
         }
-
-       
     }
 
     private void airMove()
@@ -165,7 +161,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void UnbindPlayerInput()
     {
-        if( m_input == null )
+        if( m_input is null )
         {
             return;
         }

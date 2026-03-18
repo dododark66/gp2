@@ -74,7 +74,7 @@ public class PlayerCamera : MonoBehaviour
 
     public void UnbindPlayerInput()
     {
-        if( m_input == null )
+        if( m_input is null )
         {
             return;
         }
