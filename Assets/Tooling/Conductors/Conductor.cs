@@ -67,6 +67,17 @@ namespace Tooling.Conductors
 
         private void OnValidate()
         {
+            foreach( var link in _staticLinks )
+                if( link is not null && !link.StaticLinks.Contains( this ) )
+                    link.AddStaticLink( this );
+
+            var allConductors = FindObjectsByType<Conductor>( FindObjectsSortMode.None );
+            foreach( var conductor in allConductors )
+                if( conductor != this &&
+                    conductor.StaticLinks.Contains( this ) &&
+                    !_staticLinks.Contains( conductor ) )
+                    conductor.RemoveStaticLink( this );
+
             if( !useInfluence ) return;
 
             var influenceChild = transform.Find( "InfluenceCollider" );
@@ -107,6 +118,10 @@ namespace Tooling.Conductors
 
         public void Awake()
         {
+            foreach( var link in _staticLinks )
+                if( link is not null && !link.StaticLinks.Contains( this ) )
+                    link.AddStaticLink( this );
+
             if( !useInfluence ) return;
 
             switch( influenceType )
@@ -148,6 +163,17 @@ namespace Tooling.Conductors
                     rb.useGravity = false;
                     break;
             }
+        }
+
+        public void AddStaticLink( Conductor conductor )
+        {
+            if( !_staticLinks.Contains( conductor ) )
+                _staticLinks.Add( conductor );
+        }
+
+        public void RemoveStaticLink( Conductor conductor )
+        {
+            _staticLinks.Remove( conductor );
         }
 
         public void SetPowered( bool powered ) => IsPowered = powered;
