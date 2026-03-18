@@ -19,8 +19,8 @@ namespace Tooling.SignalLogic.SignalTypes
         {
             if( !SignalDebugSettings.ShowSignalGraph ) return;
 
-            Gizmos.color = Value ? ActiveGizmoColor : InactiveGizmoColor;
-            Gizmos.DrawSphere( transform.position, 0.2f );
+            var color = Value ? ActiveGizmoColor : InactiveGizmoColor;
+            DrawUtility.DrawSphere( transform.position, 0.2f, color );
         }
 #endif
     }
