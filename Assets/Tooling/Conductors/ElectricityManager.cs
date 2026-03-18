@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace Tooling.Conductors
 {
+    [ExecuteAlways]
     public class ElectricityManager : Singleton<ElectricityManager>
     {
         private void FixedUpdate()
