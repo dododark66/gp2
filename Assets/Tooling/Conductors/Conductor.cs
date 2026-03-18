@@ -126,16 +126,15 @@ namespace Tooling.Conductors
         {
             if( !ElectricityDebugSettings.ShowElectricityGraph ) return;
 
-            Gizmos.color = IsPowered ? Color.softYellow : Color.cyan;
-            Gizmos.DrawSphere( transform.position, 0.15f );
+            var color = IsPowered ? Color.softYellow : Color.cyan;
+            DrawUtility.DrawSphere( transform.position, 0.15f, color );
 
             var allConnections = _staticLinks.Concat( _touching );
             foreach( var connection in allConnections )
             {
                 if( connection == null ) continue;
-                Gizmos.color = IsPowered ? Color.softYellow : Color.cyan;
-                Gizmos.DrawLine( transform.position, connection.transform.position );
-                Tooling.SignalLogic.GizmoUtility.DrawFlowIndicator( transform.position, connection.transform.position );
+                DrawUtility.DrawLine( transform.position, connection.transform.position, color );
+            DrawUtility.DrawFlowIndicator( transform.position, connection.transform.position, color );
             }
         }
 #endif

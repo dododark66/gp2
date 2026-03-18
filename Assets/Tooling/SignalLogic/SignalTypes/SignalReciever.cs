@@ -34,13 +34,6 @@ namespace Tooling.SignalLogic.SignalTypes
         private void Update() => OnSignalUpdate();
 
 #if UNITY_EDITOR
-        private void DrawFlowIndicator( Vector3 from, Vector3 to )
-        {
-            var t = Mathf.Repeat( Time.realtimeSinceStartup * 0.5f, 1f );
-            var dotPosition = Vector3.Lerp( from, to, t );
-            Gizmos.DrawSphere( dotPosition, 0.05f );
-        }
-
         private void OnDrawGizmos()
         {
             if( !SignalDebugSettings.ShowSignalGraph ) return;
@@ -49,9 +42,9 @@ namespace Tooling.SignalLogic.SignalTypes
             {
                 if( input is null ) continue;
 
-                Gizmos.color = input.Value ? Color.green : Color.red;
-                Gizmos.DrawLine( input.transform.position, transform.position );
-                DrawFlowIndicator( input.transform.position, transform.position );
+                var color = input.Value ? Color.green : Color.red;
+                DrawUtility.DrawLine( input.transform.position, transform.position, color );
+                DrawUtility.DrawFlowIndicator( input.transform.position, transform.position, color );
             }
         }
 #endif
