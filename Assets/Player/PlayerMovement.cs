@@ -67,6 +67,9 @@ public class PlayerMovement : MonoBehaviour
     [ ReadOnly ]
     public PlayerBackpack backPack;
 
+    [ ReadOnly ]
+    public AugmentBase currentEquipped;
+
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
@@ -90,6 +93,11 @@ public class PlayerMovement : MonoBehaviour
             {
                 attach = false;
                 backPack.tryInsert( grab.grabbedObject );
+            }
+            else if( currentEquipped )
+            {
+                attach = false;
+                currentEquipped.Toggle();
             }
         }
 

@@ -7,7 +7,8 @@ public class PlayerBackpack : MonoBehaviour
     [ReadOnly]
     public bool occupied;
     private PlayerMovement player;
-    private Rigidbody current;
+    [NonSerialized]
+    public Rigidbody current;
 
     private void Start()
     {
@@ -24,6 +25,13 @@ public class PlayerBackpack : MonoBehaviour
         if( item == player.other.rb )
         {
             player.other.grab.canGrab = false;
+        }
+
+        var augment = item.GetComponent<AugmentBase>();
+        if( augment )
+        {
+            player.currentEquipped = augment;
+            augment.Equip( player );
         }
         item.transform.localRotation = player.backPackPos.localRotation;
         item.transform.localPosition = Vector3.zero;
@@ -42,6 +50,10 @@ public class PlayerBackpack : MonoBehaviour
         if( current == player.other.rb )
         {
             player.other.grab.canGrab = true;
+        }
+        if( player.currentEquipped )
+        {
+            player.currentEquipped.UnEquip();
         }
         occupied = false;
     }
