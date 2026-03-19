@@ -15,7 +15,8 @@ namespace Tooling.Conductors
             get
             {
                 foreach( var conductor in _touching )
-                    return conductor is not null && conductor.IsPowered;
+                    if( conductor is not null && conductor.IsPowered )
+                        return true;
                 return false;
             }
         }

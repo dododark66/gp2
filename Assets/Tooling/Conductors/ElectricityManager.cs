@@ -5,28 +5,14 @@ using UnityEngine;
 
 namespace Tooling.Conductors
 {
-    public class ElectricityManager : MonoBehaviour
+    public class ElectricityManager : Singleton<ElectricityManager>
     {
-        private static ElectricityManager _instance;
-        public static ElectricityManager Instance => _instance;
-
-        private void Awake()
-        {
-            if( _instance is not null && _instance != this )
-            {
-                Destroy( gameObject );
-                return;
-            }
-
-            _instance = this;
-        }
-
         private void FixedUpdate()
         {
             RunFloodFill();
         }
 
-        private void RunFloodFill()
+        private static void RunFloodFill()
         {
             var allConductors = FindObjectsByType<Conductor>( FindObjectsSortMode.None );
             foreach( var conductor in allConductors )
@@ -47,13 +33,13 @@ namespace Tooling.Conductors
             while( queue.Count > 0 )
             {
                 var current = queue.Dequeue();
+                if( current is null ) continue;
                 current.SetPowered( true );
 
                 var neighbours = current.Touching.Concat( current.StaticLinks );
                 foreach( var neighbour in neighbours )
                 {
-                    if( visited.Contains( neighbour ) ) continue;
-                    visited.Add( neighbour );
+                    if( !visited.Add( neighbour ) ) continue;
                     queue.Enqueue( neighbour );
                 }
             }

@@ -5,9 +5,9 @@ using Tooling.SignalLogic.SignalTypes;
 using UnityEditor;
 using UnityEngine;
 
-namespace Tooling.Editor.SignalDebugging
+namespace Tooling.Editor.LogicDebugWindow
 {
-    public class SignalDebugWindow : EditorWindow
+    public class LogicDebugWindow : EditorWindow
     {
         private string _search = "";
         private Vector2 _scroll;
@@ -15,9 +15,15 @@ namespace Tooling.Editor.SignalDebugging
         [ MenuItem( "Tools/Logic Debugger" ) ]
         public static void OpenWindow()
         {
-            var window = GetWindow<SignalDebugWindow>();
+            var window = GetWindow<LogicDebugWindow>();
             window.titleContent = new GUIContent( "Logic Debugger" );
             window.Show();
+        }
+
+        private void OnInspectorUpdate()
+        {
+            Repaint();
+            SceneView.RepaintAll();
         }
 
         private void OnGUI()
@@ -37,12 +43,18 @@ namespace Tooling.Editor.SignalDebugging
                 SignalDebugSettings.ShowSignalGraph
             );
 
-            EditorGUILayout.Space( 1 );
+            EditorGUILayout.Space( 3 );
 
             ElectricityDebugSettings.ShowElectricityGraph = EditorGUILayout.Toggle(
                 "Visualize Electricity",
                 ElectricityDebugSettings.ShowElectricityGraph
             );
+            EditorGUILayout.Space( 1 );
+            ElectricityDebugSettings.ShowInfluencePreview = EditorGUILayout.Toggle(
+                "Visualize Influence Preview",
+                ElectricityDebugSettings.ShowInfluencePreview
+            );
+
             EditorGUILayout.Space( 3 );
 
             _scroll = EditorGUILayout.BeginScrollView( _scroll );
