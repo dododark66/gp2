@@ -194,6 +194,8 @@ namespace Tooling.Conductors
 
         public void Awake()
         {
+            ElectricityManager.Instance.RegisterConductor( this );
+
             foreach( var link in _staticLinks )
                 if( link is not null && !link.StaticLinks.Contains( this ) )
                     link.AddStaticLink( this );
@@ -257,6 +259,7 @@ namespace Tooling.Conductors
 
         private void OnDisable()
         {
+            ElectricityManager.Instance.UnregisterConductor( this );
             _touching.Clear();
             IsPowered = false;
         }
