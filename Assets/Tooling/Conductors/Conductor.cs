@@ -249,6 +249,7 @@ namespace Tooling.Conductors
 
         public void Awake()
         {
+            if( this == null || ElectricityManager.Instance == null ) return;
             ElectricityManager.Instance.RegisterConductor( this );
 
             foreach( var link in _staticLinks )
@@ -273,6 +274,7 @@ namespace Tooling.Conductors
 
         public void Update()
         {
+            if( !useInfluence ) return;
             if( boxScale != _lastBoxScale ||
                 !Mathf.Approximately( sphereScale, _lastSphereScale ) ||
                 capsuleScale != _lastCapsuleScale )
