@@ -10,6 +10,8 @@ public class PlayerBackpack : MonoBehaviour
     [NonSerialized]
     public Rigidbody current;
 
+    public bool playerDeployed = false;
+
     private void Start()
     {
         player = GetComponent<PlayerMovement>();
@@ -63,6 +65,7 @@ public class PlayerBackpack : MonoBehaviour
         if( current == player.other.rb )
         {
             player.other.grab.canGrab = true;
+            playerDeployed = true;
         }
         if( player.currentEquipped )
         {

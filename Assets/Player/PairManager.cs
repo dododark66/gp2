@@ -100,6 +100,12 @@ public class PairManager : MonoBehaviour
             pressed = false;
             swap();
         }
+
+        if( activePlayer.backPack.playerDeployed )
+        {
+            activePlayer.backPack.playerDeployed = false;
+            swap();
+        }
     }
 
     private void AttachInstant( PlayerMovement player )

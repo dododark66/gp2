@@ -26,6 +26,13 @@ public class PlayerMovement : MonoBehaviour
     [ SerializeField ]
     private float jumpForce;
 
+    [ Header( "Deployment Settings" ) ]
+    [ SerializeField ]
+    private float forwardForce = 15;
+
+    [ SerializeField ]
+    private float upwardsForce = 30;
+
     private Vector3 inputDir;
 
     [ Header( "Dependencies" ) ]
@@ -108,13 +115,13 @@ public class PlayerMovement : MonoBehaviour
             if( backPack.occupied )
             {
                 detach = false;
-                backPack.Deploy( (playerModel.transform.forward * (15 / 4)) + (playerModel.transform.up * 15) );
+                backPack.Deploy( (playerModel.transform.forward * forwardForce) + (playerModel.transform.up *  upwardsForce) );
             }
         }
 
         if( jumped && grounded )
         {
-            Vector3 jumpVec = new Vector3( 0.0f, jumpForce, 0.0f );
+            Vector3 jumpVec = groundNormal * jumpForce;
             rb.AddForce( jumpVec );
             jumped = false;
         }
