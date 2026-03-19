@@ -105,6 +105,7 @@ namespace Tooling.Conductors
 
         private void SetupColliderOnChild( Transform child )
         {
+            child.gameObject.layer = LayerMask.NameToLayer( "Ignore Raycast" );
             switch( influenceType )
             {
                 case InfluenceTypes.Box:
