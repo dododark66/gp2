@@ -45,6 +45,11 @@ public class PlayerBackpack : MonoBehaviour
 
     public void Deploy(Vector3 force)
     {
+        Ray ray = new Ray( player.transform.position, -current.transform.forward );
+        if( Physics.Raycast( ray, 1.0f ) )
+        {
+            return;
+        }
         current.transform.SetParent( null );
         current.transform.position = new Vector3( current.transform.position.x, current.transform.position.y + 1.5f,
             current.transform.position.z );
