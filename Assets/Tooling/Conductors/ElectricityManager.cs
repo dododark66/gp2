@@ -7,41 +7,46 @@ namespace Tooling.Conductors
 {
     public class ElectricityManager : Singleton<ElectricityManager>
     {
-        private void FixedUpdate()
-        {
-            RunFloodFill();
-        }
+        private readonly List<Conductor> _conductors = new();
+        private readonly List<PowerSource> _sources = new();
+        private readonly HashSet<Conductor> _visited = new();
+        private readonly Queue<Conductor> _queue = new();
 
-        private static void RunFloodFill()
+        public void RegisterConductor( Conductor conductor ) => _conductors.Add( conductor );
+        public void UnregisterConductor( Conductor conductor ) => _conductors.Remove( conductor );
+        public void RegisterPowerSource( PowerSource source ) => _sources.Add( source );
+        public void UnregisterPowerSource( PowerSource source ) => _sources.Remove( source );
+
+        private void FixedUpdate() => RunFloodFill();
+
+        private void RunFloodFill()
         {
-            var allConductors = FindObjectsByType<Conductor>( FindObjectsSortMode.None );
-            foreach( var conductor in allConductors )
+            foreach( var conductor in _conductors )
                 conductor.SetPowered( false );
 
-            var allSources = FindObjectsByType<PowerSource>( FindObjectsSortMode.None );
-            var visited = new HashSet<Conductor>();
-            var queue = new Queue<Conductor>();
+            _visited.Clear();
+            _queue.Clear();
 
-
-            foreach( var source in allSources )
+            foreach( var source in _sources )
             {
                 if( source.Conductor is null ) continue;
-                queue.Enqueue( source.Conductor );
-                visited.Add( source.Conductor );
+                if( !_visited.Add( source.Conductor ) ) continue;
+                _queue.Enqueue( source.Conductor );
             }
 
-            while( queue.Count > 0 )
+            while( _queue.Count > 0 )
             {
-                var current = queue.Dequeue();
+                var current = _queue.Dequeue();
                 if( current is null ) continue;
                 current.SetPowered( true );
 
-                var neighbours = current.Touching.Concat( current.StaticLinks );
-                foreach( var neighbour in neighbours )
-                {
-                    if( !visited.Add( neighbour ) ) continue;
-                    queue.Enqueue( neighbour );
-                }
+                foreach( var neighbour in current.Touching )
+                    if( neighbour is not null && _visited.Add( neighbour ) )
+                        _queue.Enqueue( neighbour );
+
+                foreach( var neighbour in current.StaticLinks )
+                    if( neighbour is not null && _visited.Add( neighbour ) )
+                        _queue.Enqueue( neighbour );
             }
         }
     }
