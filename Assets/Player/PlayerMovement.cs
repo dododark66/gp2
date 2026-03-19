@@ -70,6 +70,8 @@ public class PlayerMovement : MonoBehaviour
     [ ReadOnly ]
     public AugmentBase currentEquipped;
 
+    private Vector3 groundNormal;
+
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
@@ -138,7 +140,8 @@ public class PlayerMovement : MonoBehaviour
         {
             float maxAccel = airAcceleration * Time.fixedDeltaTime;
             moveDir = moveDir.normalized * 10;
-            Vector3 accelVec = Vector3.ClampMagnitude( moveDir - rb.linearVelocity, maxAccel );
+            Vector3 desired = Vector3.ProjectOnPlane( moveDir - rb.linearVelocity, Vector3.up );
+            Vector3 accelVec = Vector3.ClampMagnitude( desired, maxAccel );
             rb.linearVelocity += new Vector3( accelVec.x, 0.0f, accelVec.z );
         }
         
@@ -158,16 +161,26 @@ public class PlayerMovement : MonoBehaviour
             tempSpeed = moveSpeed;
         }
         
-        moveDir = moveDir.normalized * tempSpeed;
+        moveDir = Vector3.ProjectOnPlane(moveDir, groundNormal).normalized * tempSpeed;
         float maxAcceleration = acceleration * Time.fixedDeltaTime;
         Vector3 accelerationVec = Vector3.ClampMagnitude( moveDir - rb.linearVelocity, maxAcceleration );
-        rb.linearVelocity += new Vector3( accelerationVec.x, 0.0f, accelerationVec.z );
+        rb.linearVelocity += accelerationVec;
     }
 
     private bool groundCheck()
     {
         Ray ray = new Ray( playerModel.transform.position, Vector3.down );
-        return Physics.Raycast( ray, 1.0f );
+        
+        bool ground = Physics.Raycast( ray, 1.0f );
+        if( Physics.Raycast(ray, out var hit) )
+        {
+            groundNormal = hit.normal;
+        }
+
+        if( !ground )
+            groundNormal = Vector3.zero;
+
+        return ground;
     }
 
     public void setActive( bool active )
@@ -181,6 +194,7 @@ public class PlayerMovement : MonoBehaviour
         {
             UnbindPlayerInput();
             inputDir = Vector3.zero;
+            playerModel.transform.localRotation = Quaternion.identity;
         }
     }
 
