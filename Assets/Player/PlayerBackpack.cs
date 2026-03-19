@@ -21,6 +21,10 @@ public class PlayerBackpack : MonoBehaviour
         item.isKinematic = true;
         item.GetComponentInChildren<Collider>().enabled = false;
         item.transform.SetParent( player.backPackPos );
+        if( item == player.other.rb )
+        {
+            player.other.grab.canGrab = false;
+        }
         item.transform.localRotation = player.backPackPos.localRotation;
         item.transform.localPosition = Vector3.zero;
         current = item;
@@ -35,6 +39,10 @@ public class PlayerBackpack : MonoBehaviour
         current.isKinematic = false;
         current.AddForce( force, ForceMode.VelocityChange );
         current.GetComponentInChildren<Collider>().enabled = true;
+        if( current == player.other.rb )
+        {
+            player.other.grab.canGrab = true;
+        }
         occupied = false;
     }
 }
