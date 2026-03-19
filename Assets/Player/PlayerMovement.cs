@@ -120,7 +120,8 @@ public class PlayerMovement : MonoBehaviour
 
         if( jumped && grounded )
         {
-            Vector3 jumpVec = groundNormal * jumpForce;
+            rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
+            Vector3 jumpVec = new Vector3( 0.0f, jumpForce, 0.0f );
             rb.AddForce( jumpVec );
             jumped = false;
         }
