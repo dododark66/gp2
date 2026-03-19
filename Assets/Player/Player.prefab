@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2451877381695928533}
   - component: {fileID: 4126571056075283733}
   - component: {fileID: 201510953521714548}
+  - component: {fileID: 3268776337926607669}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -64,10 +65,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   isActivePlayer: 0
   settings: {fileID: 0}
-  moveSpeed: 7
+  moveSpeed: 5
   acceleration: 50
   airAcceleration: 5
-  sprintSpeed: 7
+  sprintSpeed: 5
   jumpForce: 450
   rb: {fileID: 4126571056075283733}
   playerModel: {fileID: 0}
@@ -98,8 +99,8 @@ MonoBehaviour:
   cameraPosition: {fileID: 0}
   playerRb: {fileID: 4126571056075283733}
   playerColl: {fileID: 0}
-  maxReach: 2
-  holdDistance: 2
+  maxReach: 1.5
+  holdDistance: 1.5
   followStrength: 800
   followDamping: 50
   rotationStrength: 400
@@ -148,3 +149,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBackpack
   occupied: 0
+--- !u!114 &3268776337926607669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8358016544760775936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40c18781c0154a2286abe249e5348c19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tooling.Conductors.Conductor
+  physics: 1
+  useInfluence: 1
+  influenceType: 0
+  debugShowInfluenceInEditor: 0
+  boxScale: {x: -0.2, y: 0.8, z: -0.2}
+  sphereScale: 1
+  _staticLinks: []
