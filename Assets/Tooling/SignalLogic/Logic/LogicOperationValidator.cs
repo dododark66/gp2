@@ -1,4 +1,5 @@
-﻿using Sirenix.OdinInspector.Editor.Validation;
+﻿#if UNITY_EDITOR
+using Sirenix.OdinInspector.Editor.Validation;
 using Tooling.SignalLogic.Logic;
 
 [ assembly: RegisterValidator( typeof(LogicOperationValidator) ) ]
@@ -15,3 +16,4 @@ namespace Tooling.SignalLogic.Logic
         }
     }
 }
+#endif

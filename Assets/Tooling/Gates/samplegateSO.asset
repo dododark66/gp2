@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2f59ea792a934e0d8a0c4cb2fac1565c, type: 3}
-  m_Name: testSO
+  m_Name: samplegateSO
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.Gates.GateConfig
   serializationData:
     SerializedFormat: 2
@@ -23,18 +23,9 @@ MonoBehaviour:
     SerializationNodes:
     - Name: gateBehaviour
       Entry: 7
-      Data: 0|Tooling.Gates.MultiSignalGateBehaviour, Assembly-CSharp
-    - Name: requiredSignals
-      Entry: 3
-      Data: 2
-    - Name: ThenBehaveAs
-      Entry: 7
-      Data: 1|Tooling.Gates.PermaOpenGateBehaviour, Assembly-CSharp
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 0|Tooling.Gates.HoldGateBehaviour, Assembly-CSharp
     - Name: 
       Entry: 8
       Data: 
   openSpeed: 1
-  closeSpeed: 9
+  closeSpeed: 1

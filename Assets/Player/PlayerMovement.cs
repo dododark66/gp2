@@ -2,13 +2,14 @@ using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 
 public class PlayerMovement : MonoBehaviour
 {
     public bool isActivePlayer = false;
-    [InlineEditor]
+
+    [ InlineEditor ]
     public PlayerSettings settings;
+
     [ Header( "Movement Variables" ) ]
     [ SerializeField ]
     private float moveSpeed;
@@ -16,6 +17,9 @@ public class PlayerMovement : MonoBehaviour
     [ SerializeField ]
     private float acceleration;
     
+    [ SerializeField ]
+    private float airAcceleration;
+
     [ SerializeField ]
     private float sprintSpeed;
 
@@ -26,34 +30,116 @@ public class PlayerMovement : MonoBehaviour
 
     [ Header( "Dependencies" ) ]
     [ SerializeField ]
-    private Rigidbody rb;
+    public Rigidbody rb;
 
-    [ SerializeField ]
     public Transform playerModel;
-    
-    [ SerializeField ]
+
     public Transform cameraPosition;
 
-    [ SerializeField ]
-    private PlayerInput playerInput;
+    public Collider playerColl;
 
+    [ Header( "Debug" ) ]
+    [ ReadOnly ]
     public bool sprinting;
-    private float tempSpeed;
+
+    [ ReadOnly ]
     public bool jumped;
+    
+    [ ReadOnly ]
+    public bool attach;
+    [ ReadOnly ]
+    public bool detach;
+
+
+    [ ReadOnly ]
     public bool grounded;
-        
+
+    [ ReadOnly ]
+    public PlayerMovement other;
+
+    private float tempSpeed;
+    [ReadOnly]
+    public PlayerGrab grab;
+
+    [ ReadOnly ]
+    public Transform backPackPos;
+
+    [ ReadOnly ]
+    public PlayerBackpack backPack;
+
     private void OnEnable()
     {
-        playerInput.enabled = false;
         tempSpeed = moveSpeed;
+    }
+
+    public void SetupGrab()
+    {
+        grab = GetComponent<PlayerGrab>();
+        grab.cameraPosition = cameraPosition;
+        grab.playerColl = playerColl;
     }
 
     void FixedUpdate()
     {
+        
+        grounded = groundCheck();
+
+        if( attach )
+        {
+            if( grab.isHolding && !backPack.occupied )
+            {
+                attach = false;
+                backPack.tryInsert( grab.grabbedObject );
+            }
+        }
+
+        if( detach )
+        {
+            if( backPack.occupied )
+            {
+                detach = false;
+                backPack.Deploy( (playerModel.transform.forward * (15 / 4)) + (playerModel.transform.up * 15) );
+            }
+        }
+
+        if( jumped && grounded )
+        {
+            Vector3 jumpVec = new Vector3( 0.0f, jumpForce, 0.0f );
+            rb.AddForce( jumpVec );
+            jumped = false;
+        }
+
+        if( grounded )
+        {
+            groundMove();
+        }
+        else
+        {
+            airMove();
+        }
+
+        transform.rotation = playerModel.rotation;
+    }
+
+    private void airMove()
+    {
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
         moveDir.y = 0.0f;
+        
+        if( rb.linearVelocity.magnitude < 20 )
+        {
+            float maxAccel = airAcceleration * Time.fixedDeltaTime;
+            moveDir = moveDir.normalized * 10;
+            Vector3 accelVec = Vector3.ClampMagnitude( moveDir - rb.linearVelocity, maxAccel );
+            rb.linearVelocity += new Vector3( accelVec.x, 0.0f, accelVec.z );
+        }
+        
+    }
 
-        grounded = groundCheck();
+    private void groundMove()
+    {
+        Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
+        moveDir.y = 0.0f; 
         
         if( sprinting )
         {
@@ -64,28 +150,79 @@ public class PlayerMovement : MonoBehaviour
             tempSpeed = moveSpeed;
         }
         
-        if( jumped && grounded )
-        {
-            Vector3 jumpVec = new Vector3( 0.0f, jumpForce, 0.0f );
-            rb.AddForce( jumpVec );
-        }
-        
         moveDir = moveDir.normalized * tempSpeed;
         float maxAcceleration = acceleration * Time.fixedDeltaTime;
         Vector3 accelerationVec = Vector3.ClampMagnitude( moveDir - rb.linearVelocity, maxAcceleration );
-        rb.linearVelocity += new Vector3(accelerationVec.x, 0.0f, accelerationVec.z);
+        rb.linearVelocity += new Vector3( accelerationVec.x, 0.0f, accelerationVec.z );
     }
 
     private bool groundCheck()
     {
         Ray ray = new Ray( playerModel.transform.position, Vector3.down );
-        return Physics.Raycast( ray, 1.01f );
+        return Physics.Raycast( ray, 1.0f );
     }
 
     public void setActive( bool active )
     {
         isActivePlayer = active;
-        playerInput.enabled = active;
+        if( active )
+        {
+            BindPlayerInput( PlayerInputHolder.Instance.m_input );
+        }
+        else
+        {
+            UnbindPlayerInput();
+            inputDir = Vector3.zero;
+        }
+    }
+
+    private PlayerInput m_input;
+
+    public void BindPlayerInput( PlayerInput _playerInput )
+    {
+        m_input = _playerInput;
+        m_input.actions[ "Move" ].performed += onMove;
+        m_input.actions[ "Move" ].canceled += onMove;
+
+        m_input.actions[ "Jump" ].performed += onJump;
+        m_input.actions[ "Jump" ].canceled += onJump;
+
+        m_input.actions[ "Sprint" ].performed += onSprint;
+        m_input.actions[ "Sprint" ].canceled += onSprint;
+
+        m_input.actions[ "Attach" ].performed += onAttach;
+        m_input.actions[ "Attach" ].canceled += onAttach;
+
+        m_input.actions[ "Deploy" ].performed += onDeploy;
+        m_input.actions[ "Deploy" ].canceled += onDeploy;
+        
+        grab.BindPlayerInput( m_input );
+
+    }
+
+    public void UnbindPlayerInput()
+    {
+        if( m_input is null )
+        {
+            return;
+        }
+
+        m_input.actions[ "Move" ].performed -= onMove;
+        m_input.actions[ "Move" ].canceled -= onMove;
+
+        m_input.actions[ "Jump" ].performed -= onJump;
+        m_input.actions[ "Jump" ].canceled -= onJump;
+        
+        m_input.actions[ "Sprint" ].performed -= onSprint;
+        m_input.actions[ "Sprint" ].canceled -= onSprint;
+        
+        m_input.actions[ "Attach" ].performed -= onAttach;
+        m_input.actions[ "Attach" ].canceled -= onAttach;
+
+        m_input.actions[ "Deploy" ].performed -= onDeploy;
+        m_input.actions[ "Deploy" ].canceled -= onDeploy;
+        
+        grab.UnbindPlayerInput();
     }
 
     public void onMove( InputAction.CallbackContext ctx )
@@ -101,5 +238,15 @@ public class PlayerMovement : MonoBehaviour
     public void onJump( InputAction.CallbackContext ctx )
     {
         jumped = ctx.ReadValueAsButton();
+    }
+
+    public void onAttach( InputAction.CallbackContext ctx )
+    {
+        attach = ctx.ReadValueAsButton();
+    }
+
+    public void onDeploy( InputAction.CallbackContext ctx )
+    {
+        detach = ctx.ReadValueAsButton();
     }
 }

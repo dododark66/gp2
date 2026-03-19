@@ -12,12 +12,15 @@ namespace Tooling.SignalLogic.SignalTypes
         private bool DebugValue => Value;
 
 #if UNITY_EDITOR
+        protected virtual Color ActiveGizmoColor => Color.green;
+        protected virtual Color InactiveGizmoColor => Color.red;
+
         private void OnDrawGizmos()
         {
-            if(!SignalDebugSettings.ShowSignalGraph) return;
-            
-            Gizmos.color = Value ? Color.green : Color.red;
-            Gizmos.DrawSphere( transform.position, 0.2f );
+            if( !SignalDebugSettings.ShowSignalGraph ) return;
+
+            var color = Value ? ActiveGizmoColor : InactiveGizmoColor;
+            DrawUtility.DrawSphere( transform.position, 0.2f, color );
         }
 #endif
     }

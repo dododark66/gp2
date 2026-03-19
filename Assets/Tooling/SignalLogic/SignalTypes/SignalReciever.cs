@@ -12,7 +12,7 @@ namespace Tooling.SignalLogic.SignalTypes
         [ ListDrawerSettings( ShowFoldout = true, ShowItemCount = true ) ]
         private List<SignalSource> _inputs = new();
 
-        protected IReadOnlyList<SignalSource> Inputs => _inputs;
+        public IReadOnlyList<SignalSource> Inputs => _inputs;
 
         protected int ActiveInputCount
         {
@@ -42,8 +42,9 @@ namespace Tooling.SignalLogic.SignalTypes
             {
                 if( input is null ) continue;
 
-                Gizmos.color = input.Value ? Color.green : Color.red;
-                Gizmos.DrawLine( input.transform.position, transform.position );
+                var color = input.Value ? Color.green : Color.red;
+                DrawUtility.DrawLine( input.transform.position, transform.position, color );
+                DrawUtility.DrawFlowIndicator( input.transform.position, transform.position, color );
             }
         }
 #endif

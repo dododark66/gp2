@@ -1,49 +1,98 @@
 using System.Collections;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PairManager : MonoBehaviour
 {
     [ Header( "References" ) ]
-    [ SerializeField ]
-    private PlayerMovement robotA;
+    [ SerializeField, AssetsOnly ]
+    private GameObject m_playerPrefab;
 
-    [ SerializeField ]
-    private PlayerMovement robotB;
+    [ SerializeField, AssetsOnly ]
+    private GameObject m_playerModelA;
 
-    [ SerializeField ]
-    private Camera mainCamera;
-
-    [ SerializeField ]
-    private PlayerCamera playerCamera;
+    [ SerializeField, AssetsOnly ]
+    private GameObject m_playerModelB;
 
     [ Header( "Transition Settings" ) ]
-    
     [ SerializeField ]
     private float transitionDuration;
 
-    [ SerializeField ] 
-    private AnimationCurve swapCurve = AnimationCurve.EaseInOut( 0,0,1,1 );
+    [ SerializeField ]
+    private AnimationCurve swapCurve = AnimationCurve.EaseInOut( 0, 0, 1, 1 );
 
+    [SerializeField]
+    private Transform spawnpoint1, spawnpoint2;
+
+    [ ReadOnly ]
     public PlayerMovement activePlayer;
 
+    [ ReadOnly ]
     public PlayerMovement inactivePlayer;
 
     private bool isCameraTransitioning;
 
     private bool pressed;
-    
+
+    private PlayerCamera playerCamera;
+    private Camera mainCamera;
+
     void Start()
     {
-        activePlayer = robotA;
-        inactivePlayer = robotB;
+        PlayerInput playerInput = PlayerInputHolder.Instance.m_input;
+
+        playerInput.actions[ "Interact" ].performed += onSwapPressed;
+        playerInput.actions[ "Interact" ].canceled += onSwapPressed;
+
+        playerCamera = GetComponent<PlayerCamera>();
+        playerCamera.BindPlayerInput( playerInput );
+
+        mainCamera = Camera.main;
+
+        GameObject playerA = Instantiate( m_playerPrefab, spawnpoint1.position, Quaternion.identity );
+        GameObject playerB = Instantiate( m_playerPrefab, spawnpoint2.position, Quaternion.identity );
+
+        PlayerBodySpawner playerABodySpawner = playerA.GetComponent<PlayerBodySpawner>();
+        PlayerBodySpawner playerBBodySpawner = playerB.GetComponent<PlayerBodySpawner>();
+
+        playerABodySpawner.m_model = m_playerModelA;
+        playerBBodySpawner.m_model = m_playerModelB;
+
+        playerABodySpawner.SpawnBody();
+        playerBBodySpawner.SpawnBody();
+
+        PlayerBodyRefs playerABodyRefs = playerA.GetComponentInChildren<PlayerBodyRefs>();
+        PlayerBodyRefs playerBBodyRefs = playerB.GetComponentInChildren<PlayerBodyRefs>();
+
+        activePlayer = playerA.GetComponent<PlayerMovement>();
+        inactivePlayer = playerB.GetComponent<PlayerMovement>();
         
+
+
+        activePlayer.cameraPosition = playerABodyRefs.m_cameraPosition.transform;
+        inactivePlayer.cameraPosition = playerBBodyRefs.m_cameraPosition.transform;
+        activePlayer.playerModel = playerABodyRefs.m_body.transform;
+        inactivePlayer.playerModel = playerBBodyRefs.m_body.transform;
+        activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<Collider>();
+        inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<Collider>();
+        activePlayer.backPackPos = playerABodyRefs.m_backPack.transform;
+        inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
+        activePlayer.other = inactivePlayer;
+        inactivePlayer.other = activePlayer;
+
+        activePlayer.SetupGrab();
+        inactivePlayer.SetupGrab();
+        
+        activePlayer.backPack = playerA.GetComponent<PlayerBackpack>();
+        inactivePlayer.backPack = playerB.GetComponent<PlayerBackpack>();
+
         inactivePlayer.setActive( false );
         activePlayer.setActive( true );
 
         playerCamera.cameraPosition = activePlayer.cameraPosition;
         playerCamera.playerRotation = activePlayer.playerModel;
-        
+
         AttachInstant( activePlayer );
     }
 
@@ -109,13 +158,13 @@ public class PairManager : MonoBehaviour
         {
             time += Time.deltaTime / transitionDuration;
             float eased = swapCurve.Evaluate( time );
-            
+
             mainCamera.transform.position = Vector3.Lerp( startPos, toPos.position, eased );
             if( time > 0.5f )
             {
                 float rot = Mathf.InverseLerp( 0.5f, 1.0f, time );
                 float rotEased = swapCurve.Evaluate( rot );
-                
+
                 float currentPitch = Mathf.LerpAngle( startPitch, endPitch, rotEased );
                 float currentYaw = Mathf.LerpAngle( startYaw, toPos.transform.rotation.eulerAngles.y, rotEased );
                 mainCamera.transform.rotation = Quaternion.Euler( currentPitch, currentYaw, 0.0f );
@@ -128,10 +177,9 @@ public class PairManager : MonoBehaviour
         playerCamera.currentX = endYaw;
         playerCamera.playerRotation = to.playerModel;
         playerCamera.cameraPosition = toPos;
-        
+
         to.setActive( true );
 
         isCameraTransitioning = false;
-
     }
 }
