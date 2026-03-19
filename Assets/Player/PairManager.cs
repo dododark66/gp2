@@ -124,6 +124,7 @@ public class PairManager : MonoBehaviour
         previousActive.setActive( false );
         activePlayer = inactivePlayer;
         inactivePlayer = previousActive;
+        
 
         StartCoroutine( SwapCamera( previousActive, activePlayer ) );
     }

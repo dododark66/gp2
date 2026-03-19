@@ -7,7 +7,8 @@ public class PlayerBackpack : MonoBehaviour
     [ReadOnly]
     public bool occupied;
     private PlayerMovement player;
-    private Rigidbody current;
+    [NonSerialized]
+    public Rigidbody current;
 
     private void Start()
     {
@@ -19,11 +20,22 @@ public class PlayerBackpack : MonoBehaviour
         if( occupied ) return;
         player.grab.release();
         item.isKinematic = true;
-        item.GetComponentInChildren<Collider>().enabled = false;
+        var colliders = item.GetComponentsInChildren<Collider>();
+        foreach( var col in colliders )
+        {
+            col.enabled = false;
+        }
         item.transform.SetParent( player.backPackPos );
         if( item == player.other.rb )
         {
             player.other.grab.canGrab = false;
+        }
+
+        var augment = item.GetComponent<AugmentBase>();
+        if( augment )
+        {
+            player.currentEquipped = augment;
+            augment.Equip( player );
         }
         item.transform.localRotation = player.backPackPos.localRotation;
         item.transform.localPosition = Vector3.zero;
@@ -33,15 +45,28 @@ public class PlayerBackpack : MonoBehaviour
 
     public void Deploy(Vector3 force)
     {
+        Ray ray = new Ray( player.transform.position, -current.transform.forward );
+        if( Physics.Raycast( ray, 1.0f ) )
+        {
+            return;
+        }
         current.transform.SetParent( null );
         current.transform.position = new Vector3( current.transform.position.x, current.transform.position.y + 1.5f,
             current.transform.position.z );
         current.isKinematic = false;
         current.AddForce( force, ForceMode.VelocityChange );
-        current.GetComponentInChildren<Collider>().enabled = true;
+        var colliders = current.GetComponentsInChildren<Collider>();
+        foreach( var col in colliders )
+        {
+            col.enabled = true;
+        }
         if( current == player.other.rb )
         {
             player.other.grab.canGrab = true;
+        }
+        if( player.currentEquipped )
+        {
+            player.currentEquipped.UnEquip();
         }
         occupied = false;
     }
