@@ -193,6 +193,7 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             UnbindPlayerInput();
+            other.inputDir = inputDir;
             inputDir = Vector3.zero;
             playerModel.transform.localRotation = Quaternion.identity;
         }
