@@ -17,7 +17,7 @@ namespace Tooling.Conductors
         public void RegisterPowerSource( PowerSource source ) => _sources.Add( source );
         public void UnregisterPowerSource( PowerSource source ) => _sources.Remove( source );
 
-        private void FixedUpdate() => RunFloodFill();
+        private void Update() => RunFloodFill();
 
         private void RunFloodFill()
         {
