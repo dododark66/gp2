@@ -93,7 +93,6 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        
         grounded = groundCheck();
 
         if( attach )
@@ -193,14 +192,10 @@ public class PlayerMovement : MonoBehaviour
     public void setActive( bool active )
     {
         isActivePlayer = active;
-        if( active )
+        if(!active)
         {
-            BindPlayerInput( PlayerInputHolder.Instance.m_input );
-        }
-        else
-        {
-            UnbindPlayerInput();
             other.inputDir = inputDir;
+            UnbindPlayerInput();
             inputDir = Vector3.zero;
             playerModel.transform.localRotation = Quaternion.identity;
         }
