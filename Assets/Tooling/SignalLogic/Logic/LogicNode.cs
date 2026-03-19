@@ -38,7 +38,7 @@ namespace Tooling.SignalLogic.Logic
         private void OnDrawGizmos()
         {
             if( !SignalDebugSettings.ShowSignalGraph ) return;
-            DrawUtility.DrawCube( transform.position, 0.3f, Value ? Color.green : Color.red );
+            DrawUtility.DrawCube( transform.position, Vector3.one * 0.3f, Value ? Color.green : Color.red );
             if( _inputs == null ) return;
             foreach( var input in _inputs )
             {
