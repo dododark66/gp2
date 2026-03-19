@@ -11,5 +11,13 @@ public class MainMenu : MonoBehaviour
     {
         m_document = GetComponent<UIDocument>();
         m_root = m_document.rootVisualElement;
+
+        Button button = m_root.Q<Button>( "buttonClickable" );
+        VisualElement expansion = m_root.Q<VisualElement>( "buttonExpansion" );
+
+        button.RegisterCallback<ClickEvent>( ( evt ) =>
+        {
+            expansion.ToggleInClassList("expansion-expanded");
+        } );
     }
 }
