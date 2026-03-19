@@ -30,7 +30,7 @@ public class PlayerMovement : MonoBehaviour
 
     [ Header( "Dependencies" ) ]
     [ SerializeField ]
-    private Rigidbody rb;
+    public Rigidbody rb;
 
     public Transform playerModel;
 
@@ -44,13 +44,28 @@ public class PlayerMovement : MonoBehaviour
 
     [ ReadOnly ]
     public bool jumped;
+    
+    [ ReadOnly ]
+    public bool attach;
+    [ ReadOnly ]
+    public bool detach;
+
 
     [ ReadOnly ]
     public bool grounded;
 
-    private float tempSpeed;
+    [ ReadOnly ]
+    public PlayerMovement other;
 
-    private PlayerGrab grab;
+    private float tempSpeed;
+    [ReadOnly]
+    public PlayerGrab grab;
+
+    [ ReadOnly ]
+    public Transform backPackPos;
+
+    [ ReadOnly ]
+    public PlayerBackpack backPack;
 
     private void OnEnable()
     {
@@ -69,6 +84,24 @@ public class PlayerMovement : MonoBehaviour
         
         grounded = groundCheck();
 
+        if( attach )
+        {
+            if( grab.isHolding && !backPack.occupied )
+            {
+                attach = false;
+                backPack.tryInsert( grab.grabbedObject );
+            }
+        }
+
+        if( detach )
+        {
+            if( backPack.occupied )
+            {
+                detach = false;
+                backPack.Deploy( (playerModel.transform.forward * (15 / 4)) + (playerModel.transform.up * 15) );
+            }
+        }
+
         if( jumped && grounded )
         {
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce, 0.0f );
@@ -84,6 +117,8 @@ public class PlayerMovement : MonoBehaviour
         {
             airMove();
         }
+
+        transform.rotation = playerModel.rotation;
     }
 
     private void airMove()
@@ -154,6 +189,12 @@ public class PlayerMovement : MonoBehaviour
 
         m_input.actions[ "Sprint" ].performed += onSprint;
         m_input.actions[ "Sprint" ].canceled += onSprint;
+
+        m_input.actions[ "Attach" ].performed += onAttach;
+        m_input.actions[ "Attach" ].canceled += onAttach;
+
+        m_input.actions[ "Deploy" ].performed += onDeploy;
+        m_input.actions[ "Deploy" ].canceled += onDeploy;
         
         grab.BindPlayerInput( m_input );
 
@@ -175,6 +216,12 @@ public class PlayerMovement : MonoBehaviour
         m_input.actions[ "Sprint" ].performed -= onSprint;
         m_input.actions[ "Sprint" ].canceled -= onSprint;
         
+        m_input.actions[ "Attach" ].performed -= onAttach;
+        m_input.actions[ "Attach" ].canceled -= onAttach;
+
+        m_input.actions[ "Deploy" ].performed -= onDeploy;
+        m_input.actions[ "Deploy" ].canceled -= onDeploy;
+        
         grab.UnbindPlayerInput();
     }
 
@@ -191,5 +238,15 @@ public class PlayerMovement : MonoBehaviour
     public void onJump( InputAction.CallbackContext ctx )
     {
         jumped = ctx.ReadValueAsButton();
+    }
+
+    public void onAttach( InputAction.CallbackContext ctx )
+    {
+        attach = ctx.ReadValueAsButton();
+    }
+
+    public void onDeploy( InputAction.CallbackContext ctx )
+    {
+        detach = ctx.ReadValueAsButton();
     }
 }

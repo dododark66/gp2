@@ -67,6 +67,7 @@ public class PairManager : MonoBehaviour
 
         activePlayer = playerA.GetComponent<PlayerMovement>();
         inactivePlayer = playerB.GetComponent<PlayerMovement>();
+        
 
 
         activePlayer.cameraPosition = playerABodyRefs.m_cameraPosition.transform;
@@ -75,9 +76,16 @@ public class PairManager : MonoBehaviour
         inactivePlayer.playerModel = playerBBodyRefs.m_body.transform;
         activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<Collider>();
         inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<Collider>();
+        activePlayer.backPackPos = playerABodyRefs.m_backPack.transform;
+        inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
+        activePlayer.other = inactivePlayer;
+        inactivePlayer.other = activePlayer;
 
         activePlayer.SetupGrab();
         inactivePlayer.SetupGrab();
+        
+        activePlayer.backPack = playerA.GetComponent<PlayerBackpack>();
+        inactivePlayer.backPack = playerB.GetComponent<PlayerBackpack>();
 
         inactivePlayer.setActive( false );
         activePlayer.setActive( true );

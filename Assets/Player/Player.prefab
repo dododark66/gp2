@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6201785661024441233}
   - component: {fileID: 2451877381695928533}
   - component: {fileID: 4126571056075283733}
+  - component: {fileID: 201510953521714548}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -63,10 +64,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   isActivePlayer: 0
   settings: {fileID: 0}
-  moveSpeed: 5
-  acceleration: 35
-  airAcceleration: 10
-  sprintSpeed: 5
+  moveSpeed: 7
+  acceleration: 50
+  airAcceleration: 5
+  sprintSpeed: 7
   jumpForce: 450
   rb: {fileID: 4126571056075283733}
   playerModel: {fileID: 0}
@@ -74,7 +75,13 @@ MonoBehaviour:
   playerColl: {fileID: 0}
   sprinting: 0
   jumped: 0
+  attach: 0
+  detach: 0
   grounded: 0
+  other: {fileID: 0}
+  grab: {fileID: 0}
+  backPackPos: {fileID: 0}
+  backPack: {fileID: 0}
 --- !u!114 &2451877381695928533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -98,6 +105,8 @@ MonoBehaviour:
   rotationDamping: 50
   pressed: 0
   isHolding: 0
+  grabbedObject: {fileID: 0}
+  canGrab: 1
 --- !u!54 &4126571056075283733
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -125,3 +134,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &201510953521714548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8358016544760775936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b58ae5fe23b3e134f87b0f74238561d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBackpack
+  occupied: 0
