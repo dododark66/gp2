@@ -1,43 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Sirenix.OdinInspector;
+using Tooling.Conductors;
 using Tooling.SignalLogic.SignalTypes;
 using UnityEngine;
 
 namespace Tooling.Conductors
 {
-    [ RequireComponent( typeof(Conductor), typeof(Collider) ) ]
+    [ RequireComponent( typeof(Conductor) ) ]
     public class ConductorSocket : SignalSource
     {
-        private readonly HashSet<Conductor> _touching = new();
+        private Conductor _conductor;
 
-        public override bool Value
-        {
-            get
-            {
-                foreach( var conductor in _touching )
-                    if( conductor is not null && conductor.IsPowered )
-                        return true;
-                return false;
-            }
-        }
+        private void Awake() => _conductor = GetComponent<Conductor>();
 
-        private void OnTriggerStay( Collider other )
-        {
-            if( other.TryGetComponent<Conductor>( out var conductor ) )
-                _touching.Add( conductor );
-        }
-
-        private void OnTriggerExit( Collider other )
-        {
-            if( other.TryGetComponent<Conductor>( out var conductor ) )
-                _touching.Remove( conductor );
-        }
-
-        private void OnDisable()
-        {
-            _touching.Clear();
-        }
-
+        public override bool Value => _conductor is not null && _conductor.IsPowered;
 
 #if UNITY_EDITOR
         protected override Color ActiveGizmoColor => Color.softYellow;

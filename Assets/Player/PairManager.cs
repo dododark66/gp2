@@ -89,6 +89,7 @@ public class PairManager : MonoBehaviour
 
         inactivePlayer.setActive( false );
         activePlayer.setActive( true );
+        activePlayer.BindPlayerInput( PlayerInputHolder.Instance.m_input );
 
         playerCamera.cameraPosition = activePlayer.cameraPosition;
         playerCamera.playerRotation = activePlayer.playerModel;
@@ -101,6 +102,12 @@ public class PairManager : MonoBehaviour
         if( pressed )
         {
             pressed = false;
+            swap();
+        }
+
+        if( activePlayer.backPack.playerDeployed )
+        {
+            activePlayer.backPack.playerDeployed = false;
             swap();
         }
     }
@@ -121,9 +128,11 @@ public class PairManager : MonoBehaviour
         if( isCameraTransitioning )
             return;
         PlayerMovement previousActive = activePlayer;
+        
         previousActive.setActive( false );
         activePlayer = inactivePlayer;
         inactivePlayer = previousActive;
+        activePlayer.BindPlayerInput( PlayerInputHolder.Instance.m_input);
 
         StartCoroutine( SwapCamera( previousActive, activePlayer ) );
     }
@@ -177,9 +186,7 @@ public class PairManager : MonoBehaviour
         playerCamera.currentX = endYaw;
         playerCamera.playerRotation = to.playerModel;
         playerCamera.cameraPosition = toPos;
-
         to.setActive( true );
-
         isCameraTransitioning = false;
     }
 }

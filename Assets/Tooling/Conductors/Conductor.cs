@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Sirenix.OdinInspector;
 using Tooling.SignalLogic;
 using UnityEngine;
@@ -77,14 +78,79 @@ namespace Tooling.Conductors
                     conductor.StaticLinks.Contains( this ) &&
                     !_staticLinks.Contains( conductor ) )
                     conductor.RemoveStaticLink( this );
+        }
 
-            if( !useInfluence ) return;
+        public void EnsureInfluenceColliderEditor()
+        {
+            var influenceChild = transform.Find( "InfluenceArea" );
 
-            var influenceChild = transform.Find( "InfluenceCollider" );
-            if( influenceChild is null ) return;
+            if( !useInfluence )
+            {
+                if( influenceChild is not null )
+                    DestroyImmediate( influenceChild.gameObject );
+                _boxCollider = null;
+                _sphereCollider = null;
+                return;
+            }
 
-            _boxCollider = influenceChild.GetComponent<BoxCollider>();
-            _sphereCollider = influenceChild.GetComponent<SphereCollider>();
+            if( influenceChild is null )
+            {
+                influenceChild = new GameObject( "InfluenceArea" ).transform;
+                influenceChild.SetParent( transform );
+                influenceChild.localPosition = Vector3.zero;
+            }
+
+            SetupColliderOnChild( influenceChild );
+        }
+
+        private void SetupColliderOnChild( Transform child )
+        {
+            child.gameObject.layer = LayerMask.NameToLayer( "Ignore Raycast" );
+            switch( influenceType )
+            {
+                case InfluenceTypes.Box:
+                {
+                    if( child.GetComponent<SphereCollider>() is { } sc )
+                        DestroyImmediate( sc );
+                    _sphereCollider = null;
+                    _boxCollider = child.GetComponent<BoxCollider>();
+                    if( _boxCollider == null )
+                    {
+#if UNITY_EDITOR
+                        if( !Application.isPlaying )
+                            _boxCollider = UnityEditor.Undo.AddComponent<BoxCollider>( child.gameObject );
+                        else
+#endif
+                            _boxCollider = child.gameObject.AddComponent<BoxCollider>();
+                    }
+
+                    if( _boxCollider == null ) return;
+                    _boxCollider.isTrigger = true;
+                    _boxCollider.center = Vector3.zero;
+                    break;
+                }
+                case InfluenceTypes.Sphere:
+                {
+                    if( child.GetComponent<BoxCollider>() is { } bc )
+                        DestroyImmediate( bc );
+                    _boxCollider = null;
+                    _sphereCollider = child.GetComponent<SphereCollider>();
+                    if( _sphereCollider == null )
+                    {
+#if UNITY_EDITOR
+                        if( !Application.isPlaying )
+                            _sphereCollider = UnityEditor.Undo.AddComponent<SphereCollider>( child.gameObject );
+                        else
+#endif
+                            _sphereCollider = child.gameObject.AddComponent<SphereCollider>();
+                    }
+
+                    if( _sphereCollider == null ) return;
+                    _sphereCollider.isTrigger = true;
+                    _sphereCollider.center = Vector3.zero;
+                    break;
+                }
+            }
 
             ApplyInfluenceSize();
         }
@@ -97,59 +163,44 @@ namespace Tooling.Conductors
                 _sphereCollider.radius = (transform.localScale.magnitude / 2f) + sphereScale;
         }
 
+        private readonly Collider[] _overlapBuffer = new Collider[ 16 ];
+
         private bool HasConductorInRange()
         {
-            var colliders = influenceType switch
+            var count = influenceType switch
             {
-                InfluenceTypes.Box => Physics.OverlapBox(
+                InfluenceTypes.Box => Physics.OverlapBoxNonAlloc(
                     transform.position,
-                    (transform.localScale + boxScale) / 2f ),
-                InfluenceTypes.Sphere => Physics.OverlapSphere(
+                    (transform.localScale + boxScale) / 2f,
+                    _overlapBuffer ),
+                InfluenceTypes.Sphere => Physics.OverlapSphereNonAlloc(
                     transform.position,
-                    (transform.localScale.magnitude / 2f) + sphereScale ),
-                _ => Array.Empty<Collider>()
+                    (transform.localScale.magnitude / 2f) + sphereScale,
+                    _overlapBuffer ),
+                _ => 0
             };
 
-            foreach( var col in colliders )
-                if( col.gameObject != gameObject && col.TryGetComponent<Conductor>( out _ ) )
+            for( var i = 0; i < count; i++ )
+            {
+                var col = _overlapBuffer[ i ];
+                if( col.gameObject == gameObject ) continue;
+                var conductor = col.GetComponent<Conductor>() ?? col.GetComponentInParent<Conductor>();
+                if( conductor is not null && conductor != this )
                     return true;
+            }
+
             return false;
         }
 
         public void Awake()
         {
+            ElectricityManager.Instance.RegisterConductor( this );
+
             foreach( var link in _staticLinks )
                 if( link is not null && !link.StaticLinks.Contains( this ) )
                     link.AddStaticLink( this );
 
-            if( !useInfluence ) return;
-
-            switch( influenceType )
-            {
-                case InfluenceTypes.Box:
-                {
-                    var boxChild = new GameObject( "InfluenceCollider" );
-                    boxChild.transform.SetParent( transform );
-                    boxChild.transform.localPosition = Vector3.zero;
-                    _boxCollider = boxChild.gameObject.AddComponent<BoxCollider>();
-                    _boxCollider.isTrigger = true;
-                    _boxCollider.center = Vector3.zero;
-                    _boxCollider.size = transform.localScale + boxScale;
-                    break;
-                }
-                case InfluenceTypes.Sphere:
-                {
-                    var sphereChild = new GameObject( "InfluenceCollider" );
-                    sphereChild.transform.SetParent( transform );
-                    sphereChild.transform.localPosition = Vector3.zero;
-                    _sphereCollider = sphereChild.gameObject.AddComponent<SphereCollider>();
-                    _sphereCollider.isTrigger = true;
-                    _sphereCollider.center = Vector3.zero;
-                    _sphereCollider.radius = (transform.localScale.magnitude / 2f) + sphereScale;
-                    break;
-                }
-                default: break;
-            }
+            EnsureInfluenceColliderEditor();
 
             var rb = gameObject.GetComponent<Rigidbody>();
             switch( physics )
@@ -192,18 +243,23 @@ namespace Tooling.Conductors
 
         private void OnTriggerStay( Collider other )
         {
-            if( other.TryGetComponent<Conductor>( out var conductor ) )
+            var conductor = other.GetComponent<Conductor>()
+                            ?? other.GetComponentInParent<Conductor>();
+            if( conductor is not null && conductor != this )
                 _touching.Add( conductor );
         }
 
         private void OnTriggerExit( Collider other )
         {
-            if( other.TryGetComponent<Conductor>( out var conductor ) )
+            var conductor = other.GetComponent<Conductor>()
+                            ?? other.GetComponentInParent<Conductor>();
+            if( conductor is not null && conductor != this )
                 _touching.Remove( conductor );
         }
 
         private void OnDisable()
         {
+            ElectricityManager.Instance.UnregisterConductor( this );
             _touching.Clear();
             IsPowered = false;
         }
