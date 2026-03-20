@@ -72,7 +72,7 @@ namespace Tooling.Conductors
                 if( link is not null && !link.StaticLinks.Contains( this ) )
                     link.AddStaticLink( this );
 
-            var allConductors = FindObjectsByType<Conductor>( FindObjectsSortMode.None );
+            var allConductors = FindObjectsByType<Conductor>();
             foreach( var conductor in allConductors )
                 if( conductor != this &&
                     conductor.StaticLinks.Contains( this ) &&
