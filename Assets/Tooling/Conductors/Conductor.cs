@@ -93,7 +93,7 @@ namespace Tooling.Conductors
                 return;
             }
 
-            if( influenceChild is null )
+            if( influenceChild is null && transform != null )
             {
                 influenceChild = new GameObject( "InfluenceArea" ).transform;
                 influenceChild.SetParent( transform );
