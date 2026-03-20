@@ -69,6 +69,8 @@ MonoBehaviour:
   airAcceleration: 5
   sprintSpeed: 7
   jumpForce: 450
+  forwardForce: 15
+  upwardsForce: 30
   rb: {fileID: 4126571056075283733}
   playerModel: {fileID: 0}
   cameraPosition: {fileID: 0}
@@ -148,3 +150,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBackpack
   occupied: 0
+  playerDeployed: 0
