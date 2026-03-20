@@ -1,6 +1,7 @@
 ﻿using Sirenix.OdinInspector.Editor;
 using Tooling.Conductors;
 using UnityEditor;
+using UnityEngine;
 
 namespace Tooling.Editor.Conductors
 {
@@ -10,8 +11,9 @@ namespace Tooling.Editor.Conductors
         public override void OnInspectorGUI()
         {
             base.OnInspectorGUI();
+            if( Application.isPlaying ) return;
             var conductor = ( Conductor ) target;
-            conductor.EnsureInfluenceColliderEditor();
+            conductor.EnsureInfluenceCollider();
         }
     }
 }

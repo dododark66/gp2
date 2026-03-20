@@ -35,15 +35,17 @@ namespace Tooling.SignalLogic
             Handles.zTest = UnityEngine.Rendering.CompareFunction.Always;
             Handles.color = color;
             Handles.DrawWireDisc( center, Vector3.up, radius );
+            Handles.DrawWireDisc( center, Vector3.right, radius );
+            Handles.DrawWireDisc( center, Vector3.forward, radius );
             Handles.zTest = prevZTest;
         }
 
-        public static void DrawCube( Vector3 DrawUtility, float size, Color color )
+        public static void DrawCube( Vector3 center, Vector3 size, Color color )
         {
             var prevZTest = Handles.zTest;
             Handles.zTest = UnityEngine.Rendering.CompareFunction.Always;
             Handles.color = color;
-            Handles.DrawWireCube( DrawUtility, Vector3.one * size );
+            Handles.DrawWireCube( center, size );
             Handles.zTest = prevZTest;
         }
     }

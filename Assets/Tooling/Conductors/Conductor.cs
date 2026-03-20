@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using Sirenix.OdinInspector;
 using Tooling.SignalLogic;
 using UnityEngine;
-using UnityEngine.Serialization;
-using Object = UnityEngine.Object;
 
 namespace Tooling.Conductors
 {
@@ -22,8 +18,10 @@ namespace Tooling.Conductors
         {
             Box,
             Sphere,
+            Capsule,
         }
 
+        [ DisableIf( "@UnityEngine.Application.isPlaying" ) ]
         [ ToggleGroup( "useInfluence", "Area of Influence" ) ]
         public bool useInfluence = true;
 
@@ -31,25 +29,33 @@ namespace Tooling.Conductors
         [ BoxGroup( "useInfluence/Settings" ) ]
         [ HorizontalGroup( "useInfluence/Settings/TypeRow" ) ]
         [ LabelText( "Shape" ) ]
+        [ DisableIf( "@UnityEngine.Application.isPlaying" ) ]
         public InfluenceTypes influenceType;
 
         [ ToggleGroup( "useInfluence" ) ]
         [ BoxGroup( "useInfluence/Settings" ) ]
         [ HorizontalGroup( "useInfluence/Settings/TypeRow" ) ]
         [ HideLabel, SuffixLabel( "Show influence" ) ]
+        [ DisableIf( "@UnityEngine.Application.isPlaying" ) ]
         public bool debugShowInfluenceInEditor;
 
         [ ToggleGroup( "useInfluence" ) ]
         [ BoxGroup( "useInfluence/Settings" ) ]
         [ ShowIf( "influenceType", InfluenceTypes.Box ) ]
-        [ SuffixLabel( "axis multiplier" ) ]
+        [ SuffixLabel( "added scale" ) ]
         public Vector3 boxScale = Vector3.zero;
 
         [ ToggleGroup( "useInfluence" ) ]
         [ BoxGroup( "useInfluence/Settings" ) ]
         [ ShowIf( "influenceType", InfluenceTypes.Sphere ) ]
-        [ MinValue( 0.5f ), MaxValue( 5.0f ), SuffixLabel( "multiplier" ) ]
+        [ MinValue( 0.001f ), MaxValue( 5.0f ), SuffixLabel( "added scale" ) ]
         public float sphereScale = 1.0f;
+
+        [ ToggleGroup( "useInfluence" ) ]
+        [ BoxGroup( "useInfluence/Settings" ) ]
+        [ ShowIf( "influenceType", InfluenceTypes.Capsule ) ]
+        [ MinValue( -0.5f ), MaxValue( 5.0f ), SuffixLabel( "x = radius, y = height" ) ]
+        public Vector2 capsuleScale = Vector2.zero;
 
         [ Title( "Static Links" ) ]
         [ SerializeField ]
@@ -57,6 +63,11 @@ namespace Tooling.Conductors
 
         private BoxCollider _boxCollider;
         private SphereCollider _sphereCollider;
+        private CapsuleCollider _capsuleCollider;
+
+        private Vector3 _lastBoxScale;
+        private float _lastSphereScale;
+        private Vector2 _lastCapsuleScale;
 
         public IReadOnlyCollection<Conductor> StaticLinks => _staticLinks;
 
@@ -80,16 +91,29 @@ namespace Tooling.Conductors
                     conductor.RemoveStaticLink( this );
         }
 
-        public void EnsureInfluenceColliderEditor()
+        private int CheckCapsuleOverlap()
+        {
+            var radius = (transform.localScale.magnitude / 2f) + capsuleScale.x;
+            var halfHeight = (transform.localScale.y / 2f) + capsuleScale.y;
+            var top = transform.position + Vector3.up * halfHeight;
+            var bottom = transform.position - Vector3.up * halfHeight;
+
+            var countTop = Physics.OverlapSphereNonAlloc( top, radius, _overlapBuffer );
+            if( countTop > 0 ) return countTop;
+            return Physics.OverlapSphereNonAlloc( bottom, radius, _overlapBuffer );
+        }
+
+        public void EnsureInfluenceCollider()
         {
             var influenceChild = transform.Find( "InfluenceArea" );
 
             if( !useInfluence )
             {
-                if( influenceChild is not null )
+                if( influenceChild is not null && transform != null )
                     DestroyImmediate( influenceChild.gameObject );
                 _boxCollider = null;
                 _sphereCollider = null;
+                _capsuleCollider = null;
                 return;
             }
 
@@ -106,13 +130,15 @@ namespace Tooling.Conductors
         private void SetupColliderOnChild( Transform child )
         {
             child.gameObject.layer = LayerMask.NameToLayer( "Ignore Raycast" );
+
             switch( influenceType )
             {
                 case InfluenceTypes.Box:
                 {
-                    if( child.GetComponent<SphereCollider>() is { } sc )
-                        DestroyImmediate( sc );
+                    if( child.GetComponent<SphereCollider>() is { } sc ) DestroyImmediate( sc );
+                    if( child.GetComponent<CapsuleCollider>() is { } cc ) DestroyImmediate( cc );
                     _sphereCollider = null;
+                    _capsuleCollider = null;
                     _boxCollider = child.GetComponent<BoxCollider>();
                     if( _boxCollider == null )
                     {
@@ -131,9 +157,10 @@ namespace Tooling.Conductors
                 }
                 case InfluenceTypes.Sphere:
                 {
-                    if( child.GetComponent<BoxCollider>() is { } bc )
-                        DestroyImmediate( bc );
+                    if( child.GetComponent<BoxCollider>() is { } bc ) DestroyImmediate( bc );
+                    if( child.GetComponent<CapsuleCollider>() is { } cc ) DestroyImmediate( cc );
                     _boxCollider = null;
+                    _capsuleCollider = null;
                     _sphereCollider = child.GetComponent<SphereCollider>();
                     if( _sphereCollider == null )
                     {
@@ -150,6 +177,28 @@ namespace Tooling.Conductors
                     _sphereCollider.center = Vector3.zero;
                     break;
                 }
+                case InfluenceTypes.Capsule:
+                {
+                    if( child.GetComponent<BoxCollider>() is { } bc ) DestroyImmediate( bc );
+                    if( child.GetComponent<SphereCollider>() is { } sc ) DestroyImmediate( sc );
+                    _boxCollider = null;
+                    _sphereCollider = null;
+                    _capsuleCollider = child.GetComponent<CapsuleCollider>();
+                    if( _capsuleCollider == null )
+                    {
+#if UNITY_EDITOR
+                        if( !Application.isPlaying )
+                            _capsuleCollider = UnityEditor.Undo.AddComponent<CapsuleCollider>( child.gameObject );
+                        else
+#endif
+                            _capsuleCollider = child.gameObject.AddComponent<CapsuleCollider>();
+                    }
+
+                    if( _capsuleCollider == null ) return;
+                    _capsuleCollider.isTrigger = true;
+                    _capsuleCollider.center = Vector3.zero;
+                    break;
+                }
             }
 
             ApplyInfluenceSize();
@@ -161,6 +210,11 @@ namespace Tooling.Conductors
                 _boxCollider.size = transform.localScale + boxScale;
             if( _sphereCollider is not null )
                 _sphereCollider.radius = (transform.localScale.magnitude / 2f) + sphereScale;
+            if( _capsuleCollider is not null )
+            {
+                _capsuleCollider.radius = (transform.localScale.magnitude / 2f) + capsuleScale.x;
+                _capsuleCollider.height = transform.localScale.y * 2f + capsuleScale.y;
+            }
         }
 
         private readonly Collider[] _overlapBuffer = new Collider[ 16 ];
@@ -177,6 +231,7 @@ namespace Tooling.Conductors
                     transform.position,
                     (transform.localScale.magnitude / 2f) + sphereScale,
                     _overlapBuffer ),
+                InfluenceTypes.Capsule => CheckCapsuleOverlap(),
                 _ => 0
             };
 
@@ -200,7 +255,7 @@ namespace Tooling.Conductors
                 if( link is not null && !link.StaticLinks.Contains( this ) )
                     link.AddStaticLink( this );
 
-            EnsureInfluenceColliderEditor();
+            EnsureInfluenceCollider();
 
             var rb = gameObject.GetComponent<Rigidbody>();
             switch( physics )
@@ -213,6 +268,20 @@ namespace Tooling.Conductors
                     rb.isKinematic = true;
                     rb.useGravity = false;
                     break;
+            }
+        }
+
+        public void Update()
+        {
+            if( !useInfluence ) return;
+            if( boxScale != _lastBoxScale ||
+                !Mathf.Approximately( sphereScale, _lastSphereScale ) ||
+                capsuleScale != _lastCapsuleScale )
+            {
+                ApplyInfluenceSize();
+                _lastBoxScale = boxScale;
+                _lastSphereScale = sphereScale;
+                _lastCapsuleScale = capsuleScale;
             }
         }
 
@@ -273,17 +342,20 @@ namespace Tooling.Conductors
                 debugShowInfluenceInEditor &&
                 ElectricityDebugSettings.ShowInfluencePreview )
             {
-                Gizmos.color = HasConductorInRange()
+                var color = HasConductorInRange()
                     ? new Color( 0f, 1f, 0f, 0.25f )
                     : new Color( 1f, 0f, 0f, 0.25f );
 
                 switch( influenceType )
                 {
                     case InfluenceTypes.Box:
-                        Gizmos.DrawWireCube( transform.position, transform.localScale + boxScale );
+                        DrawUtility.DrawCube( transform.position, transform.localScale + boxScale, color );
                         break;
                     case InfluenceTypes.Sphere:
-                        Gizmos.DrawWireSphere( transform.position, (transform.localScale.magnitude / 2f) + sphereScale );
+                        DrawUtility.DrawSphere( transform.position,
+                            (transform.localScale.magnitude / 2f) + sphereScale, color );
+                        break;
+                    case InfluenceTypes.Capsule:
                         break;
                     default: break;
                 }
@@ -291,15 +363,15 @@ namespace Tooling.Conductors
 
             if( !ElectricityDebugSettings.ShowElectricityGraph ) return;
 
-            var color = IsPowered ? Color.softYellow : Color.cyan;
-            DrawUtility.DrawSphere( transform.position, 0.15f, color );
+            var powColor = IsPowered ? Color.softYellow : Color.cyan;
+            DrawUtility.DrawSphere( transform.position, 0.15f, powColor );
 
             var allConnections = _staticLinks.Concat( _touching );
             foreach( var connection in allConnections )
             {
                 if( connection == null ) continue;
-                DrawUtility.DrawLine( transform.position, connection.transform.position, color );
-                DrawUtility.DrawFlowIndicator( transform.position, connection.transform.position, color );
+                DrawUtility.DrawLine( transform.position, connection.transform.position, powColor );
+                DrawUtility.DrawFlowIndicator( transform.position, connection.transform.position, powColor );
             }
         }
 #endif
