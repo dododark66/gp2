@@ -109,7 +109,7 @@ namespace Tooling.Conductors
 
             if( !useInfluence )
             {
-                if( influenceChild is not null )
+                if( influenceChild is not null && transform != null )
                     DestroyImmediate( influenceChild.gameObject );
                 _boxCollider = null;
                 _sphereCollider = null;
