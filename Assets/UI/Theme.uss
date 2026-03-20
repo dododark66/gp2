@@ -1,7 +1,7 @@
 :root {
 }
 
-.buttonBracket {
+.menu-button-base {
     margin-top: 0;
     margin-right: 0;
     margin-bottom: 0;
@@ -10,20 +10,27 @@
     padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
-    font-size: 42px;
+    flex-grow: 1;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0);
+    background-color: rgba(188, 188, 188, 0);
+    flex-direction: row;
 }
 
-#buttonExpansion {
+.menu-button-base:hover {
+}
+
+#buttonExpansion,
+#newGameExpansion {
     position: absolute;
     left: 100%;
     display: flex;
-    flex-direction: row;
-    
-    transition-property: width, opacity, scale; 
+    flex-direction: column;
+    transition-property: width, opacity, scale;
     transition-duration: 0.3s;
     transition-timing-function: ease-out-cubic;
-    
     overflow: hidden;
+    padding-left: 4px;
+    width: 100%;
 }
 
 .expansion-hidden {
@@ -32,6 +39,7 @@
     scale: 0.8 0.8;
 }
 
+#newGameExpansion.expansion-expanded,
 #buttonExpansion.expansion-expanded {
     width: 300px;
     opacity: 1;
