@@ -96,8 +96,9 @@ public class PlayerGrab : MonoBehaviour
     private void FixedUpdate()
     {
         if( !grabbedObject ) return;
-        if( Physics.Raycast( grabbedObject.position, (cameraPosition.position - grabbedObject.position).normalized,
-               (cameraPosition.position - grabbedObject.position).magnitude, wallLayer ) )
+        Vector3 grabbedToCamera = cameraPosition.position - grabbedObject.position;
+
+        if( Physics.Raycast( grabbedObject.position, grabbedToCamera.normalized, grabbedToCamera.magnitude, wallLayer ) )
         {
             release();
             return;
