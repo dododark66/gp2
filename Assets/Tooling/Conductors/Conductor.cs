@@ -83,7 +83,7 @@ namespace Tooling.Conductors
                 if( link is not null && !link.StaticLinks.Contains( this ) )
                     link.AddStaticLink( this );
 
-            var allConductors = FindObjectsByType<Conductor>( FindObjectsSortMode.None );
+            var allConductors = FindObjectsByType<Conductor>();
             foreach( var conductor in allConductors )
                 if( conductor != this &&
                     conductor.StaticLinks.Contains( this ) &&
@@ -117,7 +117,7 @@ namespace Tooling.Conductors
                 return;
             }
 
-            if( influenceChild is null )
+            if( influenceChild is null && transform != null )
             {
                 influenceChild = new GameObject( "InfluenceArea" ).transform;
                 influenceChild.SetParent( transform );
@@ -247,6 +247,25 @@ namespace Tooling.Conductors
             return false;
         }
 
+        private void ForceDisconnect( GameObject item )
+        {
+            if( item != gameObject ) return;
+            foreach( var other in _touching )
+                other.ForceDisconnectFrom( this );
+
+            _touching.Clear();
+        }
+
+        private void ForceDisconnectFrom( Conductor conductor )
+        {
+            _touching.Remove( conductor );
+        }
+
+        private void OnEnable()
+        {
+            PlayerBackpack.OnBackpacked += ForceDisconnect;
+        }
+
         public void Awake()
         {
             ElectricityManager.Instance.RegisterConductor( this );
@@ -328,6 +347,7 @@ namespace Tooling.Conductors
 
         private void OnDisable()
         {
+            PlayerBackpack.OnBackpacked -= ForceDisconnect;
             ElectricityManager.Instance.UnregisterConductor( this );
             _touching.Clear();
             IsPowered = false;
