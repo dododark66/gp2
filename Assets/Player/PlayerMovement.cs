@@ -79,6 +79,8 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector3 groundNormal;
     private LayerMask layerMask;
+    private Ray ray;
+    private RaycastHit goon;
 
     private void OnEnable()
     {
@@ -178,12 +180,14 @@ public class PlayerMovement : MonoBehaviour
 
     private bool groundCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position, Vector3.down );
+        ray = new Ray( playerModel.transform.position, Vector3.down );
         
-        bool ground = Physics.Raycast( ray, 1.0f,  ~layerMask);
+        //bool ground = Physics.Raycast( ray, 1.0f,  ~layerMask);
+        bool ground = Physics.SphereCast( ray, 0.4f, 0.5f, ~layerMask );
         if( Physics.Raycast(ray, out var hit) )
         {
             groundNormal = hit.normal;
+            goon = hit;
         }
 
         if( !ground )
@@ -276,5 +280,11 @@ public class PlayerMovement : MonoBehaviour
     public void onDeploy( InputAction.CallbackContext ctx )
     {
         detach = ctx.ReadValueAsButton();
+    }
+
+    public void OnDrawGizmos()
+    {
+        Gizmos.color = Color.blue;
+        Gizmos.DrawSphere( goon.point, 0.4f );
     }
 }
