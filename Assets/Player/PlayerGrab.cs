@@ -126,6 +126,7 @@ public class PlayerGrab : MonoBehaviour
 
     private void tryInteract( RaycastHit hit, TargetType target )
     {
+        var layer = LayerMask.NameToLayer("HeldObject");
         if( target == TargetType.Grabbable )
         {
             if( !hit.collider ) return;
@@ -138,7 +139,11 @@ public class PlayerGrab : MonoBehaviour
 
             grabbedObject = rb;
             grabbedObjectColl = hit.collider;
-            grabbedObject.gameObject.layer = LayerMask.NameToLayer("HeldObject");
+            grabbedObject.gameObject.layer = layer;
+            for( var i = 0; i < grabbedObject.transform.childCount; ++i )
+            {
+                grabbedObject.transform.GetChild( i ).gameObject.layer = layer;
+            }
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
@@ -148,8 +153,9 @@ public class PlayerGrab : MonoBehaviour
                 return;
             grabbedObject = player.other.rb;
             player.other.grab.canGrab = false;
+            player.other.conductorColl.enabled = false;
             grabbedObjectColl = player.other.playerColl;
-            grabbedObjectColl.gameObject.layer = LayerMask.NameToLayer( "HeldObject" );
+            grabbedObjectColl.gameObject.layer = layer;
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
@@ -169,11 +175,24 @@ public class PlayerGrab : MonoBehaviour
         if( grabbedObject == player.other.rb )
         {
             player.other.grab.canGrab = true;
+            player.other.conductorColl.enabled = true;
             grabbedObjectColl.gameObject.layer = LayerMask.NameToLayer( "Player" );
         }
         else
         {
             grabbedObject.gameObject.layer = LayerMask.NameToLayer( "Default" );
+            for( var i = 0; i < grabbedObject.transform.childCount; ++i )
+            {
+                var child = grabbedObject.transform.GetChild( i ).gameObject;
+                if( child.name == "InfluenceArea" )
+                {
+                    child.layer = LayerMask.NameToLayer( "Ignore Raycast" );
+                }
+                else
+                {
+                    child.layer = LayerMask.NameToLayer( "Default" );
+                }
+            }
         }
         grabbedObject.angularVelocity = Vector3.zero;
         grabbedObject.linearVelocity = Vector3.zero;
