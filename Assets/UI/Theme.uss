@@ -17,9 +17,13 @@
 }
 
 .menu-button-base:hover {
+    scale: 0.99 0.99;
 }
 
-#buttonExpansion,
+.menu-button-base:active {
+    scale: 0.95 0.95;
+}
+
 #newGameExpansion {
     position: absolute;
     left: 100%;
@@ -39,9 +43,8 @@
     scale: 0.8 0.8;
 }
 
-#newGameExpansion.expansion-expanded,
-#buttonExpansion.expansion-expanded {
-    width: 300px;
+.expansion-expanded {
+    width: 100%;
     opacity: 1;
     scale: 1 1;
 }
