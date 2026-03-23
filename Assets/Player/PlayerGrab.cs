@@ -50,7 +50,11 @@ public class PlayerGrab : MonoBehaviour
     [ ReadOnly ]
     public bool canGrab = true;
 
-    private LayerMask layerMask;
+    private LayerMask wallLayer = LayerMask.NameToLayer( "Wall" );
+    private LayerMask playerLayer = LayerMask.NameToLayer( "Player" );
+    private LayerMask heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
+    private LayerMask defaultLayer = LayerMask.NameToLayer( "Default" );
+    private LayerMask ignoreRaycastLayer = LayerMask.NameToLayer( "Ignore Raycast" );
     
 
     private enum TargetType
@@ -64,7 +68,6 @@ public class PlayerGrab : MonoBehaviour
     private void Start()
     {
         player = GetComponent<PlayerMovement>();
-        layerMask = LayerMask.GetMask( "Wall" );
     }
 
     void Update()
@@ -93,8 +96,9 @@ public class PlayerGrab : MonoBehaviour
     private void FixedUpdate()
     {
         if( !grabbedObject ) return;
-        if( Physics.Raycast( grabbedObject.position, (cameraPosition.position - grabbedObject.position).normalized,
-               (cameraPosition.position - grabbedObject.position).magnitude, layerMask ) )
+        Vector3 grabbedToCamera = cameraPosition.position - grabbedObject.position;
+
+        if( Physics.Raycast( grabbedObject.position, grabbedToCamera.normalized, grabbedToCamera.magnitude, wallLayer ) )
         {
             release();
             return;
@@ -138,7 +142,12 @@ public class PlayerGrab : MonoBehaviour
 
             grabbedObject = rb;
             grabbedObjectColl = hit.collider;
-            grabbedObject.gameObject.layer = LayerMask.NameToLayer("HeldObject");
+            grabbedObject.gameObject.layer = heldObjectLayer;
+            Transform child = grabbedObject.transform.Find( "InfluenceArea" );
+            if( child is not null )
+            {
+                child.gameObject.layer = heldObjectLayer;
+            }
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
@@ -148,8 +157,9 @@ public class PlayerGrab : MonoBehaviour
                 return;
             grabbedObject = player.other.rb;
             player.other.grab.canGrab = false;
+            player.other.conductorColl.enabled = false;
             grabbedObjectColl = player.other.playerColl;
-            grabbedObjectColl.gameObject.layer = LayerMask.NameToLayer( "HeldObject" );
+            grabbedObjectColl.gameObject.layer = layer;
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
@@ -169,11 +179,17 @@ public class PlayerGrab : MonoBehaviour
         if( grabbedObject == player.other.rb )
         {
             player.other.grab.canGrab = true;
-            grabbedObjectColl.gameObject.layer = LayerMask.NameToLayer( "Player" );
+            player.other.conductorColl.enabled = true;
+            grabbedObjectColl.gameObject.layer = playerLayer;
         }
         else
         {
-            grabbedObject.gameObject.layer = LayerMask.NameToLayer( "Default" );
+            grabbedObject.gameObject.layer = defaultLayer;
+            Transform child = grabbedObject.transform.Find( "InfluenceArea" );
+            if( child is not null )
+            {
+                child.gameObject.layer = ignoreRaycastLayer;
+            }
         }
         grabbedObject.angularVelocity = Vector3.zero;
         grabbedObject.linearVelocity = Vector3.zero;
