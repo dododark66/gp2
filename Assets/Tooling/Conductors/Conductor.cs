@@ -192,6 +192,25 @@ namespace Tooling.Conductors
             return false;
         }
 
+        private void ForceDisconnect( GameObject item )
+        {
+            if( item != gameObject ) return;
+            foreach( var other in _touching )
+                other.ForceDisconnectFrom( this );
+
+            _touching.Clear();
+        }
+
+        private void ForceDisconnectFrom( Conductor conductor )
+        {
+            _touching.Remove( conductor );
+        }
+
+        private void OnEnable()
+        {
+            PlayerBackpack.OnBackpacked += ForceDisconnect;
+        }
+
         public void Awake()
         {
             ElectricityManager.Instance.RegisterConductor( this );
@@ -259,6 +278,7 @@ namespace Tooling.Conductors
 
         private void OnDisable()
         {
+            PlayerBackpack.OnBackpacked -= ForceDisconnect;
             ElectricityManager.Instance.UnregisterConductor( this );
             _touching.Clear();
             IsPowered = false;
