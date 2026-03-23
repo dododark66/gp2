@@ -125,7 +125,7 @@ public class PairManager : MonoBehaviour
 
     private void swap()
     {
-        if( isCameraTransitioning )
+        if( isCameraTransitioning || inactivePlayer.thisPlayerBackpacked)
             return;
         PlayerMovement previousActive = activePlayer;
         
