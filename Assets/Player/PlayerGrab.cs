@@ -50,11 +50,11 @@ public class PlayerGrab : MonoBehaviour
     [ ReadOnly ]
     public bool canGrab = true;
 
-    private LayerMask wallLayer = LayerMask.NameToLayer( "Wall" );
-    private LayerMask playerLayer = LayerMask.NameToLayer( "Player" );
-    private LayerMask heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
-    private LayerMask defaultLayer = LayerMask.NameToLayer( "Default" );
-    private LayerMask ignoreRaycastLayer = LayerMask.NameToLayer( "Ignore Raycast" );
+    private LayerMask wallLayer;
+    private LayerMask playerLayer;
+    private LayerMask heldObjectLayer;
+    private LayerMask defaultLayer;
+    private LayerMask ignoreRaycastLayer;
     
 
     private enum TargetType
@@ -68,6 +68,11 @@ public class PlayerGrab : MonoBehaviour
     private void Start()
     {
         player = GetComponent<PlayerMovement>();
+        wallLayer = LayerMask.NameToLayer( "Wall" );
+        playerLayer = LayerMask.NameToLayer( "Player" );
+        heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
+        defaultLayer = LayerMask.NameToLayer( "Default" ); 
+        ignoreRaycastLayer = LayerMask.NameToLayer( "Ignore Raycast" );
     }
 
     void Update()
@@ -159,7 +164,7 @@ public class PlayerGrab : MonoBehaviour
             player.other.grab.canGrab = false;
             player.other.conductorColl.enabled = false;
             grabbedObjectColl = player.other.playerColl;
-            grabbedObjectColl.gameObject.layer = layer;
+            grabbedObjectColl.gameObject.layer = heldObjectLayer;
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
