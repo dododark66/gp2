@@ -68,7 +68,7 @@ public class PlayerGrab : MonoBehaviour
     private void Start()
     {
         player = GetComponent<PlayerMovement>();
-        wallLayer = LayerMask.NameToLayer( "Wall" );
+        wallLayer = LayerMask.GetMask( "Wall" );
         playerLayer = LayerMask.NameToLayer( "Player" );
         heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
         defaultLayer = LayerMask.NameToLayer( "Default" ); 
