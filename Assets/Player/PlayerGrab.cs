@@ -51,6 +51,7 @@ public class PlayerGrab : MonoBehaviour
     public bool canGrab = true;
 
     private LayerMask layerMask;
+    
 
     private enum TargetType
     {
@@ -137,8 +138,9 @@ public class PlayerGrab : MonoBehaviour
 
             grabbedObject = rb;
             grabbedObjectColl = hit.collider;
+            grabbedObject.gameObject.layer = LayerMask.NameToLayer("HeldObject");
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
-            Physics.IgnoreCollision( grabbedObjectColl, playerColl, true );
+            Physics.IgnoreCollision( grabbedObjectColl, player.playerColl, true );
         }
 
         if( target == TargetType.Player )
@@ -148,8 +150,9 @@ public class PlayerGrab : MonoBehaviour
             grabbedObject = player.other.rb;
             player.other.grab.canGrab = false;
             grabbedObjectColl = player.other.playerColl;
+            grabbedObjectColl.gameObject.layer = LayerMask.NameToLayer( "HeldObject" );
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
-            Physics.IgnoreCollision( grabbedObjectColl, playerColl, true );
+            Physics.IgnoreCollision( grabbedObjectColl, player.playerColl, true );
         }
 
         if( target == TargetType.Pressable )
@@ -168,6 +171,11 @@ public class PlayerGrab : MonoBehaviour
         if( grabbedObject == player.other.rb )
         {
             player.other.grab.canGrab = true;
+            grabbedObjectColl.gameObject.layer = LayerMask.NameToLayer( "Player" );
+        }
+        else
+        {
+            grabbedObject.gameObject.layer = LayerMask.NameToLayer( "Default" );
         }
 
         Physics.IgnoreCollision( grabbedObjectColl, playerColl, false );

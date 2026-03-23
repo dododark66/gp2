@@ -78,10 +78,12 @@ public class PlayerMovement : MonoBehaviour
     public AugmentBase currentEquipped;
 
     private Vector3 groundNormal;
+    private LayerMask layerMask;
 
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
+        layerMask = LayerMask.GetMask("HeldObject");
     }
 
     public void SetupGrab()
@@ -178,7 +180,7 @@ public class PlayerMovement : MonoBehaviour
     {
         Ray ray = new Ray( playerModel.transform.position, Vector3.down );
         
-        bool ground = Physics.Raycast( ray, 1.0f );
+        bool ground = Physics.Raycast( ray, 1.0f,  ~layerMask);
         if( Physics.Raycast(ray, out var hit) )
         {
             groundNormal = hit.normal;
