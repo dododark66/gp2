@@ -3,24 +3,22 @@
     <Style src="project://database/Assets/UI/Theme.uss?fileID=7433441132597879392&amp;guid=8bf226e10f1e53443add3fc1d83a78d2&amp;type=3#Theme"/>
     <ui:VisualElement name="root" style="flex-grow: 1; flex-direction: column;">
         <ui:VisualElement name="header" style="flex-grow: 1; flex-basis: 0; margin-bottom: 30px;">
-            <ui:Label text="The Two Body Problem" name="headerTitle" style="flex-basis: 0; flex-shrink: 1; flex-grow: 1; -unity-text-align: middle-center; font-size: 50px; -unity-font-style: bold;"/>
+            <ui:Label text="The Two Body Problem" name="headerTitle" style="flex-basis: 0; flex-shrink: 1; flex-grow: 1; -unity-text-align: middle-center; font-size: 58px; -unity-font-style: bold; color: rgb(255, 255, 255);"/>
         </ui:VisualElement>
         <ui:VisualElement name="body" style="flex-grow: 4; flex-direction: row; flex-basis: 0;">
             <ui:VisualElement name="bodyButtons" style="flex-grow: 0; margin-right: 0; margin-left: 3%; flex-shrink: 0; width: 20%;">
-                <ui:Instance template="Button" name="newGameButton" style="height: 10%; flex-direction: row; flex-basis: auto;">
-                    <AttributeOverrides element-name="content" source=""/>
+                <ui:Instance template="Button" name="newGameButton" tabindex="74" style="height: 10%; flex-direction: row; flex-basis: auto; flex-shrink: 0;">
+                    <AttributeOverrides element-name="content" source="" text="New Game"/>
                     <AttributeOverrides element-name="text" text="New Game"/>
-                    <ui:VisualElement name="newGameExpansion" class="expansion-hidden">
-                        <ui:Instance template="Button" name="newGameConfirm">
+                    <ui:VisualElement name="newGameExpansion" class="expansion-hidden expansion-expanded" style="padding-left: 0; margin-left: 6px; flex-shrink: 0; height: 100%;">
+                        <ui:Instance template="Button" name="newGameConfirm" style="flex-grow: 1; flex-shrink: 0;">
                             <AttributeOverrides element-name="text" text="Confirm"/>
-                        </ui:Instance>
-                        <ui:Instance template="Button" name="newGameCancel">
-                            <AttributeOverrides element-name="text" text="Cancel"/>
+                            <AttributeOverrides element-name="content" text="Confirm"/>
                         </ui:Instance>
                     </ui:VisualElement>
                 </ui:Instance>
-                <ui:Instance template="Button" style="height: 10%;">
-                    <AttributeOverrides element-name="content" source=""/>
+                <ui:Instance template="Button" style="height: 10%; flex-shrink: 0;">
+                    <AttributeOverrides element-name="content" source="" text="Load Game"/>
                     <AttributeOverrides element-name="text" text="Load Game"/>
                 </ui:Instance>
             </ui:VisualElement>
