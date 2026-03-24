@@ -11,7 +11,7 @@ namespace Tooling.SignalLogic.Senders
         [ Title( "Button Behaviour" ) ]
         [ SerializeField ]
         [ MinValue( 0.1f ), SuffixLabel( "seconds" ) ]
-        public float activeTime;
+        public float activeTime = 1f;
 
         public override bool Value => _buttonPressed;
 

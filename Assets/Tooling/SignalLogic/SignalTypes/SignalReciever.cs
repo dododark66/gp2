@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Tooling.SignalLogic.SignalTypes
 {
-    public abstract class SignalReceiver : MonoBehaviour
+    public abstract class SignalReceiver : SerializedMonoBehaviour
     {
         [ Title( "Input Sockets" ) ]
         [ SerializeField ]
