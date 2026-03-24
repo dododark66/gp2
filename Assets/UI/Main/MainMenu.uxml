@@ -21,7 +21,7 @@
                     <AttributeOverrides element-name="content" source="" text="Load Game"/>
                     <AttributeOverrides element-name="text" text="Load Game"/>
                     <ui:VisualElement name="loadGameExpansion" class="expansion-hidden expansion-expanded" style="padding-left: 0; margin-left: 6px; flex-shrink: 0; height: 600%;">
-                        <ui:ListView name="loadGameListView" style="flex-shrink: 0; flex-grow: 1;"/>
+                        <ui:ListView name="loadGameListView" fixed-item-height="83" style="flex-shrink: 0; flex-grow: 1;"/>
                     </ui:VisualElement>
                 </ui:Instance>
                 <ui:Instance template="Button" name="settingsButton" class="menu-button-parent">

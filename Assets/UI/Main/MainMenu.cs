@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -71,12 +72,38 @@ public class MainMenu : MonoBehaviour
             ExpandMenu( m_quitExpansion );
         } );
 
+        m_newGameConfirm.RegisterCallback<ClickEvent>( ( evt ) =>
+        {
+            OnNewGameButton();
+        } );
+
         m_quitConfirm.RegisterCallback<ClickEvent>( ( evt ) =>
         {
             OnQuitButton();
         } );
 
 
+        List<SaveSO> saves = new();
+        for( int i = 0; i < 50; i++ )
+        {
+            SaveSO newSave = ScriptableObject.CreateInstance<SaveSO>();
+            newSave.m_saveName = $"Save #{i + 1}";
+            saves.Add( newSave );
+        }
+
+        m_loadGameListView.itemsSource = saves;
+        m_loadGameListView.makeItem = () => m_buttonPreset.Instantiate();
+        m_loadGameListView.bindItem = ( element, index ) =>
+        {
+            SaveSO save = saves[ index ];
+
+            element.style.flexGrow = 2;
+            element.style.flexShrink = 0;
+
+            element.Q<Label>( "content" ).text = save.m_saveName;
+        };
+
+        ExpandMenu( null );
     }
 
     void ExpandMenu( VisualElement _element )
@@ -105,6 +132,11 @@ public class MainMenu : MonoBehaviour
     }
 
     bool IsExpanded( VisualElement _element ) => _element.ClassListContains( "expansion-expanded" );
+
+    void OnNewGameButton()
+    {
+        
+    }
 
     void OnQuitButton()
     {
