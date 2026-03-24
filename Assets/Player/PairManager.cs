@@ -22,6 +22,9 @@ public class PairManager : MonoBehaviour
     [ SerializeField ]
     private AnimationCurve swapCurve = AnimationCurve.EaseInOut( 0, 0, 1, 1 );
 
+    [SerializeField]
+    private Transform spawnpoint1, spawnpoint2;
+
     [ ReadOnly ]
     public PlayerMovement activePlayer;
 
@@ -47,8 +50,8 @@ public class PairManager : MonoBehaviour
 
         mainCamera = Camera.main;
 
-        GameObject playerA = Instantiate( m_playerPrefab, new Vector3( 0, 2, 0 ), Quaternion.identity );
-        GameObject playerB = Instantiate( m_playerPrefab, new Vector3( 0, 2, 2 ), Quaternion.identity );
+        GameObject playerA = Instantiate( m_playerPrefab, spawnpoint1.position, Quaternion.identity );
+        GameObject playerB = Instantiate( m_playerPrefab, spawnpoint2.position, Quaternion.identity );
 
         PlayerBodySpawner playerABodySpawner = playerA.GetComponent<PlayerBodySpawner>();
         PlayerBodySpawner playerBBodySpawner = playerB.GetComponent<PlayerBodySpawner>();
@@ -122,7 +125,7 @@ public class PairManager : MonoBehaviour
 
     private void swap()
     {
-        if( isCameraTransitioning )
+        if( isCameraTransitioning || inactivePlayer.thisPlayerBackpacked)
             return;
         PlayerMovement previousActive = activePlayer;
         

@@ -45,6 +45,8 @@ public class PlayerMovement : MonoBehaviour
 
     public Collider playerColl;
 
+    public Collider conductorColl;
+
     [ Header( "Debug" ) ]
     [ ReadOnly ]
     public bool sprinting;
@@ -77,11 +79,17 @@ public class PlayerMovement : MonoBehaviour
     [ ReadOnly ]
     public AugmentBase currentEquipped;
 
+    [ReadOnly]
+    public bool thisPlayerBackpacked;
+
     private Vector3 groundNormal;
+    private LayerMask layerMask;
+    private RaycastHit groundedHit;
 
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
+        layerMask = LayerMask.GetMask("HeldObject");
     }
 
     public void SetupGrab()
@@ -178,10 +186,11 @@ public class PlayerMovement : MonoBehaviour
     {
         Ray ray = new Ray( playerModel.transform.position, Vector3.down );
         
-        bool ground = Physics.Raycast( ray, 1.0f );
+        bool ground = Physics.SphereCast( ray, 0.4f, 0.5f, ~layerMask );
         if( Physics.Raycast(ray, out var hit) )
         {
             groundNormal = hit.normal;
+            groundedHit = hit;
         }
 
         if( !ground )
@@ -274,5 +283,11 @@ public class PlayerMovement : MonoBehaviour
     public void onDeploy( InputAction.CallbackContext ctx )
     {
         detach = ctx.ReadValueAsButton();
+    }
+
+    public void OnDrawGizmos()
+    {
+        Gizmos.color = Color.blue;
+        Gizmos.DrawSphere( groundedHit.point, 0.4f );
     }
 }
