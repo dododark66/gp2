@@ -133,13 +133,15 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce( jumpVec );
             jumped = false;
         }
-
+        
         if( grounded )
         {
+            rb.useGravity = false;
             groundMove();
         }
         else
         {
+            rb.useGravity = true;
             airMove();
         }
 
@@ -149,6 +151,7 @@ public class PlayerMovement : MonoBehaviour
     private void airMove()
     {
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
+        
         moveDir.y = 0.0f;
         
         if( rb.linearVelocity.magnitude < 20 )
@@ -165,6 +168,7 @@ public class PlayerMovement : MonoBehaviour
     private void groundMove()
     {
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
+        
         moveDir.y = 0.0f; 
         
         if( sprinting )
@@ -186,17 +190,17 @@ public class PlayerMovement : MonoBehaviour
     {
         Ray ray = new Ray( playerModel.transform.position, Vector3.down );
         
-        bool ground = Physics.SphereCast( ray, 0.4f, 0.5f, ~layerMask );
-        if( Physics.Raycast(ray, out var hit) )
+        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.5f, ~layerMask ) )
         {
             groundNormal = hit.normal;
             groundedHit = hit;
+            if( Vector3.Dot( groundNormal, Vector3.up ) < 0.5f )
+                return false;
+            
+            return true;
+            
         }
-
-        if( !ground )
-            groundNormal = Vector3.zero;
-
-        return ground;
+        return false;
     }
 
     public void setActive( bool active )
