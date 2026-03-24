@@ -167,7 +167,7 @@ public class PlayerMovement : MonoBehaviour
         
         moveDir.y = 0.0f;
         
-        if( rb.linearVelocity.magnitude < 20 )
+        if( rb.linearVelocity.magnitude < airControlClampValue )
         {
             float maxAccel = airAcceleration * Time.fixedDeltaTime;
             moveDir = moveDir.normalized * moveSpeed;
