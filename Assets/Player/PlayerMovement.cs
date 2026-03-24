@@ -113,7 +113,7 @@ public class PlayerMovement : MonoBehaviour
             else if( !grab.isHolding && backPack.occupied )
             {
                 attach = false;
-                backPack.Drop();
+                backPack.DropToHands();
             }
         }
 
