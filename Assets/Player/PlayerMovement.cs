@@ -85,7 +85,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 groundNormal;
     private LayerMask layerMask;
     private RaycastHit groundedHit;
-
+    private bool activateAugment;
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
@@ -105,17 +105,27 @@ public class PlayerMovement : MonoBehaviour
 
         if( attach )
         {
-            if( grab.isHolding && !backPack.occupied )
+            if( grab.isHolding)
             {
                 attach = false;
                 backPack.tryInsert( grab.grabbedObject );
             }
-            else if( currentEquipped )
+            else if( !grab.isHolding && backPack.occupied )
             {
                 attach = false;
+                backPack.DropToHands();
+            }
+        }
+
+        if( activateAugment )
+        {
+            if( currentEquipped )
+            {
+                activateAugment = false;
                 currentEquipped.Toggle();
             }
         }
+        
 
         if( detach )
         {
@@ -133,13 +143,15 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce( jumpVec );
             jumped = false;
         }
-
+        
         if( grounded )
         {
+            rb.useGravity = false;
             groundMove();
         }
         else
         {
+            rb.useGravity = true;
             airMove();
         }
 
@@ -149,6 +161,7 @@ public class PlayerMovement : MonoBehaviour
     private void airMove()
     {
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
+        
         moveDir.y = 0.0f;
         
         if( rb.linearVelocity.magnitude < 20 )
@@ -165,6 +178,7 @@ public class PlayerMovement : MonoBehaviour
     private void groundMove()
     {
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
+        
         moveDir.y = 0.0f; 
         
         if( sprinting )
@@ -186,17 +200,17 @@ public class PlayerMovement : MonoBehaviour
     {
         Ray ray = new Ray( playerModel.transform.position, Vector3.down );
         
-        bool ground = Physics.SphereCast( ray, 0.4f, 0.5f, ~layerMask );
-        if( Physics.Raycast(ray, out var hit) )
+        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.5f, ~layerMask ) )
         {
             groundNormal = hit.normal;
             groundedHit = hit;
+            if( Vector3.Dot( groundNormal, Vector3.up ) < 0.5f )
+                return false;
+            
+            return true;
+            
         }
-
-        if( !ground )
-            groundNormal = Vector3.zero;
-
-        return ground;
+        return false;
     }
 
     public void setActive( bool active )
@@ -231,6 +245,9 @@ public class PlayerMovement : MonoBehaviour
         m_input.actions[ "Deploy" ].performed += onDeploy;
         m_input.actions[ "Deploy" ].canceled += onDeploy;
         
+        m_input.actions[ "Activate" ].performed += onActivate;
+        m_input.actions[ "Activate" ].canceled += onActivate;
+        
         grab.BindPlayerInput( m_input );
 
     }
@@ -256,6 +273,9 @@ public class PlayerMovement : MonoBehaviour
 
         m_input.actions[ "Deploy" ].performed -= onDeploy;
         m_input.actions[ "Deploy" ].canceled -= onDeploy;
+
+        m_input.actions[ "Activate" ].performed -= onActivate;
+        m_input.actions[ "Activate" ].canceled -= onActivate;
         
         grab.UnbindPlayerInput();
     }
@@ -283,6 +303,11 @@ public class PlayerMovement : MonoBehaviour
     public void onDeploy( InputAction.CallbackContext ctx )
     {
         detach = ctx.ReadValueAsButton();
+    }
+
+    public void onActivate( InputAction.CallbackContext ctx )
+    {
+        activateAugment = ctx.ReadValueAsButton();
     }
 
     public void OnDrawGizmos()
