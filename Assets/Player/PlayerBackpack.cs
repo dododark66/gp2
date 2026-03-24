@@ -26,7 +26,7 @@ public class PlayerBackpack : MonoBehaviour
         player.grab.release();
         if( occupied )
         {
-            Drop();
+            DropToHands();
         }
         item.isKinematic = true;
         var colliders = item.GetComponentsInChildren<Collider>();
@@ -90,10 +90,9 @@ public class PlayerBackpack : MonoBehaviour
         occupied = false;
     }
 
-    public void Drop()
+    public void DropToHands()
     {
-        Ray ray = new Ray( player.transform.position, current.transform.forward );
-        if( Physics.Raycast( ray, player.grab.holdDistance + 0.25f ) )
+        if( player.grab.checkWallRange( player.transform.position, current.transform.forward, player.grab.holdDistance + 0.25f ) )
         {
             return;
         }
