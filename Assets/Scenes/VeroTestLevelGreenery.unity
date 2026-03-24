@@ -11295,9 +11295,8 @@ GameObject:
   - component: {fileID: 162669141}
   - component: {fileID: 162669140}
   - component: {fileID: 162669139}
-  - component: {fileID: 162669138}
   m_Layer: 0
-  m_Name: Walls_53
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11312,29 +11311,12 @@ Transform:
   m_GameObject: {fileID: 162669136}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.5, y: 1, z: 69.5}
+  m_LocalPosition: {x: -8.5, y: 1, z: 65.5}
   m_LocalScale: {x: 2, y: 0.5, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 311453492}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &162669138
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 162669136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9bdff8ad1d454babba7ec54aeeb057f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tooling.Platforms.MovingPlatform
-  _inputs: []
-  acceleration: 2
-  deceleration: 2
-  speed: 2
-  spline: {fileID: 0}
 --- !u!65 &162669139
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22148,7 +22130,6 @@ Transform:
   - {fileID: 929719096}
   - {fileID: 1408267653}
   - {fileID: 806089758}
-  - {fileID: 162669137}
   - {fileID: 1293610676}
   - {fileID: 854945376}
   - {fileID: 481233472}
@@ -27359,7 +27340,7 @@ Transform:
   m_GameObject: {fileID: 375486213}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10, y: 2, z: 19.75}
+  m_LocalPosition: {x: -10.5, y: 2, z: 19.75}
   m_LocalScale: {x: 2, y: 3, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -155902,3 +155883,4 @@ SceneRoots:
   - {fileID: 2054995362}
   - {fileID: 1624596277}
   - {fileID: 149408162}
+  - {fileID: 162669137}
