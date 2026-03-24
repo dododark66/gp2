@@ -123,11 +123,12 @@ MonoBehaviour:
   settings: {fileID: 11400000, guid: e170ec4a3fef4094184adda4367002f0, type: 2}
   moveSpeed: 5
   acceleration: 30
-  airAcceleration: 1
+  airAcceleration: 15
   sprintSpeed: 5
-  jumpForce: 450
+  jumpForce: 300
   forwardForce: 5
   upwardsForce: 12
+  airControlClampValue: 0
   rb: {fileID: 4126571056075283733}
   playerModel: {fileID: 0}
   cameraPosition: {fileID: 0}
@@ -169,6 +170,9 @@ MonoBehaviour:
   isHolding: 0
   grabbedObject: {fileID: 0}
   canGrab: 1
+  heldObjectLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!54 &4126571056075283733
 Rigidbody:
   m_ObjectHideFlags: 0

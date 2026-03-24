@@ -48,10 +48,10 @@ public class PlayerGrab : MonoBehaviour
 
     [ ReadOnly ]
     public bool canGrab = true;
-
+    [ReadOnly]
+    public LayerMask heldObjectLayer;
     private LayerMask wallLayer;
     private LayerMask playerLayer;
-    private LayerMask heldObjectLayer;
     private LayerMask defaultLayer;
     private LayerMask ignoreRaycastLayer;
     

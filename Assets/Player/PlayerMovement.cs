@@ -33,6 +33,9 @@ public class PlayerMovement : MonoBehaviour
     [ SerializeField ]
     private float upwardsForce = 30;
 
+    [ SerializeField ]
+    private float airControlClampValue;
+
     private Vector3 inputDir;
 
     [ Header( "Dependencies" ) ]
@@ -164,10 +167,10 @@ public class PlayerMovement : MonoBehaviour
         
         moveDir.y = 0.0f;
         
-        if( rb.linearVelocity.magnitude < 20 )
+        if( rb.linearVelocity.magnitude < airControlClampValue )
         {
             float maxAccel = airAcceleration * Time.fixedDeltaTime;
-            moveDir = moveDir.normalized * 10;
+            moveDir = moveDir.normalized * moveSpeed;
             Vector3 desired = Vector3.ProjectOnPlane( moveDir - rb.linearVelocity, Vector3.up );
             Vector3 accelVec = Vector3.ClampMagnitude( desired, maxAccel );
             rb.linearVelocity += new Vector3( accelVec.x, 0.0f, accelVec.z );
