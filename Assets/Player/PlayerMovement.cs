@@ -45,6 +45,8 @@ public class PlayerMovement : MonoBehaviour
 
     public Collider playerColl;
 
+    public Collider conductorColl;
+
     [ Header( "Debug" ) ]
     [ ReadOnly ]
     public bool sprinting;
@@ -76,6 +78,9 @@ public class PlayerMovement : MonoBehaviour
 
     [ ReadOnly ]
     public AugmentBase currentEquipped;
+
+    [ReadOnly]
+    public bool thisPlayerBackpacked;
 
     private Vector3 groundNormal;
     private LayerMask layerMask;
