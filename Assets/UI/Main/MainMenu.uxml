@@ -7,19 +7,34 @@
         </ui:VisualElement>
         <ui:VisualElement name="body" style="flex-grow: 4; flex-direction: row; flex-basis: 0;">
             <ui:VisualElement name="bodyButtons" style="flex-grow: 0; margin-right: 0; margin-left: 3%; flex-shrink: 0; width: 20%;">
-                <ui:Instance template="Button" name="newGameButton" tabindex="74" style="height: 10%; flex-direction: row; flex-basis: auto; flex-shrink: 0;">
+                <ui:Instance template="Button" name="newGameButton" tabindex="74" class="menu-button-parent">
                     <AttributeOverrides element-name="content" source="" text="New Game"/>
                     <AttributeOverrides element-name="text" text="New Game"/>
-                    <ui:VisualElement name="newGameExpansion" class="expansion-hidden expansion-expanded" style="padding-left: 0; margin-left: 6px; flex-shrink: 0; height: 100%;">
+                    <ui:VisualElement name="newGameExpansion" class="expansion-hidden" style="padding-left: 0; margin-left: 6px; flex-shrink: 0; height: 100%;">
                         <ui:Instance template="Button" name="newGameConfirm" style="flex-grow: 1; flex-shrink: 0;">
                             <AttributeOverrides element-name="text" text="Confirm"/>
                             <AttributeOverrides element-name="content" text="Confirm"/>
                         </ui:Instance>
                     </ui:VisualElement>
                 </ui:Instance>
-                <ui:Instance template="Button" style="height: 10%; flex-shrink: 0;">
+                <ui:Instance template="Button" name="loadGameButton" class="menu-button-parent">
                     <AttributeOverrides element-name="content" source="" text="Load Game"/>
                     <AttributeOverrides element-name="text" text="Load Game"/>
+                    <ui:VisualElement name="loadGameExpansion" class="expansion-hidden expansion-expanded" style="padding-left: 0; margin-left: 6px; flex-shrink: 0; height: 600%;">
+                        <ui:ListView name="loadGameListView" style="flex-shrink: 0; flex-grow: 1;"/>
+                    </ui:VisualElement>
+                </ui:Instance>
+                <ui:Instance template="Button" name="settingsButton" class="menu-button-parent">
+                    <AttributeOverrides element-name="content" text="Settings"/>
+                </ui:Instance>
+                <ui:Instance template="Button" name="quitButton" class="menu-button-parent">
+                    <AttributeOverrides element-name="content" text="Quit"/>
+                    <ui:VisualElement name="quitExpansion" class="expansion-hidden" style="padding-left: 0; margin-left: 6px; flex-shrink: 0; height: 100%;">
+                        <ui:Instance template="Button" name="quitConfirm" style="flex-grow: 1; flex-shrink: 0;">
+                            <AttributeOverrides element-name="text" text="Confirm"/>
+                            <AttributeOverrides element-name="content" text="Confirm"/>
+                        </ui:Instance>
+                    </ui:VisualElement>
                 </ui:Instance>
             </ui:VisualElement>
         </ui:VisualElement>

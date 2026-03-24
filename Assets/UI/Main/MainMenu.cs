@@ -5,6 +5,9 @@ using UnityEngine.UIElements;
 [RequireComponent( typeof( UIDocument ) )]
 public class MainMenu : MonoBehaviour
 {
+    [SerializeField]
+    VisualTreeAsset m_buttonPreset;
+
     UIDocument m_document;
     VisualElement m_root;
 
@@ -12,34 +15,92 @@ public class MainMenu : MonoBehaviour
     VisualElement m_newGameExpansion;
     Button m_newGameConfirm;
 
+
+    Button m_loadGameButton;
+    VisualElement m_loadGameExpansion;
+    ListView m_loadGameListView;
+
+    Button m_settingsButton;
+    // VisualElement m_settingsExpansion;
+
+    Button m_quitButton;
+    VisualElement m_quitExpansion;
+    Button m_quitConfirm;
+
     void Start()
     {
         m_document = GetComponent<UIDocument>();
         m_root = m_document.rootVisualElement;
 
         VisualElement newGameRoot = m_root.Q<VisualElement>( "newGameButton" );
+        VisualElement loadGameRoot = m_root.Q<VisualElement>( "loadGameButton" );
+        VisualElement settingsRoot = m_root.Q<VisualElement>( "settingsButton" );
+        VisualElement quitRoot = m_root.Q<VisualElement>( "quitButton" );
+
         m_newGameButton = newGameRoot.Q<Button>( "rootButton" );
+        m_loadGameButton = loadGameRoot.Q<Button>( "rootButton" );
+        m_settingsButton = settingsRoot.Q<Button>( "rootButton" );
+        m_quitButton = quitRoot.Q<Button>( "rootButton" );
+
         m_newGameExpansion = newGameRoot.Q<VisualElement>( "newGameExpansion" );
+        m_loadGameExpansion = loadGameRoot.Q<VisualElement>( "loadGameExpansion" );
+        // m_settingsExpansion = settingsRoot.Q<VisualElement>( "settingsExpansion" );
+        m_quitExpansion = quitRoot.Q<VisualElement>( "quitExpansion" );
+
         m_newGameConfirm = m_newGameExpansion.Q<VisualElement>( "newGameConfirm" ).Q<Button>( "rootButton" );
+        m_loadGameListView = m_loadGameExpansion.Q<ListView>( "loadGameListView" );
+        m_quitConfirm = m_quitExpansion.Q<VisualElement>( "quitConfirm" ).Q<Button>( "rootButton" );
 
         m_newGameButton.RegisterCallback<ClickEvent>( ( evt ) =>
         {
             ExpandMenu( m_newGameExpansion );
         } );
 
-        m_newGameConfirm.RegisterCallback<ClickEvent>( ( evt ) =>
+        m_loadGameButton.RegisterCallback<ClickEvent>( ( evt ) =>
+        {
+            ExpandMenu( m_loadGameExpansion );
+        } );
+
+        m_settingsButton.RegisterCallback<ClickEvent>( ( evt ) =>
+        {
+            ExpandMenu( null );
+        } );
+
+        m_quitButton.RegisterCallback<ClickEvent>( ( evt ) =>
+        {
+            ExpandMenu( m_quitExpansion );
+        } );
+
+        m_quitConfirm.RegisterCallback<ClickEvent>( ( evt ) =>
         {
             OnQuitButton();
         } );
+
+
     }
 
     void ExpandMenu( VisualElement _element )
     {
-        _element.ToggleInClassList( "expansion-expanded" );
+        _element?.ToggleInClassList( "expansion-expanded" );
 
         if( _element != m_newGameExpansion && IsExpanded( m_newGameExpansion ) )
         {
             m_newGameExpansion.ToggleInClassList( "expansion-expanded" );
+        }
+
+        if( _element != m_loadGameExpansion && IsExpanded( m_loadGameExpansion ) )
+        {
+            m_loadGameExpansion.ToggleInClassList( "expansion-expanded" );
+        }
+
+        // if( _element != m_settingsExpansion && IsExpanded( m_settingsExpansion ) )
+        // {
+        //     m_settingsExpansion.ToggleInClassList( "expansion-expanded" );
+        // }
+
+        if( _element != m_quitExpansion && IsExpanded( m_quitExpansion ) )
+        {
+            m_quitExpansion.ToggleInClassList( "expansion-expanded" );
         }
     }
 
