@@ -34,31 +34,45 @@ public class PlayerGrab : MonoBehaviour
     private float rotationDamping;
 
     [ Header( "Debug" ) ]
-    
     [ ReadOnly ]
     public bool pressed;
 
     [ ReadOnly ]
     public bool isHolding;
-    [ReadOnly]
+
+    [ ReadOnly ]
     public Rigidbody grabbedObject;
+
     private Collider grabbedObjectColl;
     private Quaternion relativeRot;
     private PlayerMovement player;
-    [ReadOnly]
+
+    [ ReadOnly ]
     public bool canGrab = true;
+
+    private LayerMask wallLayer;
+    private LayerMask playerLayer;
+    private LayerMask heldObjectLayer;
+    private LayerMask defaultLayer;
+    private LayerMask ignoreRaycastLayer;
+    
 
     private enum TargetType
     {
         None = default,
         Grabbable,
-        Pressable, 
+        Pressable,
         Player
     }
 
     private void Start()
     {
         player = GetComponent<PlayerMovement>();
+        wallLayer = LayerMask.GetMask( "Wall" );
+        playerLayer = LayerMask.NameToLayer( "Player" );
+        heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
+        defaultLayer = LayerMask.NameToLayer( "Default" ); 
+        ignoreRaycastLayer = LayerMask.NameToLayer( "Ignore Raycast" );
     }
 
     void Update()
@@ -67,12 +81,13 @@ public class PlayerGrab : MonoBehaviour
         {
             return;
         }
+
         TargetType target = checkTarget( out RaycastHit hit );
 
         if( pressed )
         {
             pressed = false;
-            if( !grabbedObject)
+            if( !grabbedObject )
             {
                 tryInteract( hit, target );
             }
@@ -86,6 +101,13 @@ public class PlayerGrab : MonoBehaviour
     private void FixedUpdate()
     {
         if( !grabbedObject ) return;
+        Vector3 grabbedToCamera = cameraPosition.position - grabbedObject.position;
+
+        if( Physics.Raycast( grabbedObject.position, grabbedToCamera.normalized, grabbedToCamera.magnitude, wallLayer ) )
+        {
+            release();
+            return;
+        }
 
         Vector3 targetPos = cameraPosition.position + cameraPosition.forward * holdDistance;
 
@@ -122,21 +144,28 @@ public class PlayerGrab : MonoBehaviour
             {
                 player.other.grab.release();
             }
+
             grabbedObject = rb;
             grabbedObjectColl = hit.collider;
+            grabbedObject.gameObject.layer = heldObjectLayer;
+            Transform child = grabbedObject.transform.Find( "InfluenceArea" );
+            if( child is not null )
+            {
+                child.gameObject.layer = heldObjectLayer;
+            }
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
-            Physics.IgnoreCollision( grabbedObjectColl, playerColl, true );
         }
 
         if( target == TargetType.Player )
         {
-            if( !canGrab ) 
+            if( !canGrab )
                 return;
             grabbedObject = player.other.rb;
             player.other.grab.canGrab = false;
+            player.other.conductorColl.enabled = false;
             grabbedObjectColl = player.other.playerColl;
+            grabbedObjectColl.gameObject.layer = heldObjectLayer;
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
-            Physics.IgnoreCollision( grabbedObjectColl, playerColl, true );
         }
 
         if( target == TargetType.Pressable )
@@ -155,8 +184,18 @@ public class PlayerGrab : MonoBehaviour
         if( grabbedObject == player.other.rb )
         {
             player.other.grab.canGrab = true;
+            player.other.conductorColl.enabled = true;
+            grabbedObjectColl.gameObject.layer = playerLayer;
         }
-        Physics.IgnoreCollision( grabbedObjectColl, playerColl, false );
+        else
+        {
+            grabbedObject.gameObject.layer = defaultLayer;
+            Transform child = grabbedObject.transform.Find( "InfluenceArea" );
+            if( child is not null )
+            {
+                child.gameObject.layer = ignoreRaycastLayer;
+            }
+        }
         grabbedObject.angularVelocity = Vector3.zero;
         grabbedObject.linearVelocity = Vector3.zero;
         grabbedObject = null;
