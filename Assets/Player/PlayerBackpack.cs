@@ -92,8 +92,7 @@ public class PlayerBackpack : MonoBehaviour
 
     public void Drop()
     {
-        Ray ray = new Ray( player.transform.position, current.transform.forward );
-        if( Physics.Raycast( ray, player.grab.holdDistance + 0.25f ) )
+        if( player.grab.checkWallRange( player.transform.position, current.transform.forward, player.grab.holdDistance + 0.25f ) )
         {
             return;
         }
