@@ -17,9 +17,8 @@ public class PlayerGrab : MonoBehaviour
     [ Header( "Grab Settings" ) ]
     [ SerializeField ]
     private float maxReach;
-
-    [ SerializeField ]
-    private float holdDistance;
+    
+    public float holdDistance;
 
     [ SerializeField ]
     private float followStrength;
@@ -103,7 +102,7 @@ public class PlayerGrab : MonoBehaviour
         if( !grabbedObject ) return;
         Vector3 grabbedToCamera = cameraPosition.position - grabbedObject.position;
 
-        if( Physics.Raycast( grabbedObject.position, grabbedToCamera.normalized, grabbedToCamera.magnitude, wallLayer ) )
+        if( checkWallRange( grabbedObject.position, grabbedToCamera.normalized, grabbedToCamera.magnitude ) )
         {
             release();
             return;
@@ -240,5 +239,10 @@ public class PlayerGrab : MonoBehaviour
     public void onInteract( InputAction.CallbackContext ctx )
     {
         pressed = ctx.ReadValueAsButton();
+    }
+
+    public bool checkWallRange(Vector3 origin, Vector3 direction, float distance)
+    {
+        return Physics.Raycast( origin, direction, distance, wallLayer );
     }
 }
