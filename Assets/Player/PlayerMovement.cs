@@ -85,7 +85,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 groundNormal;
     private LayerMask layerMask;
     private RaycastHit groundedHit;
-
+    private bool activateAugment;
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
@@ -105,17 +105,27 @@ public class PlayerMovement : MonoBehaviour
 
         if( attach )
         {
-            if( grab.isHolding && !backPack.occupied )
+            if( grab.isHolding)
             {
                 attach = false;
                 backPack.tryInsert( grab.grabbedObject );
             }
-            else if( currentEquipped )
+            else if( !grab.isHolding && backPack.occupied )
             {
                 attach = false;
+                backPack.Drop();
+            }
+        }
+
+        if( activateAugment )
+        {
+            if( currentEquipped )
+            {
+                activateAugment = false;
                 currentEquipped.Toggle();
             }
         }
+        
 
         if( detach )
         {
@@ -235,6 +245,9 @@ public class PlayerMovement : MonoBehaviour
         m_input.actions[ "Deploy" ].performed += onDeploy;
         m_input.actions[ "Deploy" ].canceled += onDeploy;
         
+        m_input.actions[ "Activate" ].performed += onActivate;
+        m_input.actions[ "Activate" ].canceled += onActivate;
+        
         grab.BindPlayerInput( m_input );
 
     }
@@ -260,6 +273,9 @@ public class PlayerMovement : MonoBehaviour
 
         m_input.actions[ "Deploy" ].performed -= onDeploy;
         m_input.actions[ "Deploy" ].canceled -= onDeploy;
+
+        m_input.actions[ "Activate" ].performed -= onActivate;
+        m_input.actions[ "Activate" ].canceled -= onActivate;
         
         grab.UnbindPlayerInput();
     }
@@ -287,6 +303,11 @@ public class PlayerMovement : MonoBehaviour
     public void onDeploy( InputAction.CallbackContext ctx )
     {
         detach = ctx.ReadValueAsButton();
+    }
+
+    public void onActivate( InputAction.CallbackContext ctx )
+    {
+        activateAugment = ctx.ReadValueAsButton();
     }
 
     public void OnDrawGizmos()

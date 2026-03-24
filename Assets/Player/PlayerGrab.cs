@@ -17,9 +17,8 @@ public class PlayerGrab : MonoBehaviour
     [ Header( "Grab Settings" ) ]
     [ SerializeField ]
     private float maxReach;
-
-    [ SerializeField ]
-    private float holdDistance;
+    
+    public float holdDistance;
 
     [ SerializeField ]
     private float followStrength;
