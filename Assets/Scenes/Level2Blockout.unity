@@ -61399,7 +61399,7 @@ MonoBehaviour:
     m_Knots:
     - Position:
         x: 0
-        y: 0
+        y: 14.75
         z: 0
       TangentIn:
         x: 0
@@ -61417,7 +61417,7 @@ MonoBehaviour:
           w: 1
     - Position:
         x: 0
-        y: -14
+        y: 0.75
         z: 0
       TangentIn:
         x: 0
@@ -61458,7 +61458,7 @@ Transform:
   m_GameObject: {fileID: 633796963}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -22, y: 14.75, z: -5}
+  m_LocalPosition: {x: -22, y: 0, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -129696,9 +129696,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1340549186}
+  - component: {fileID: 1340549187}
   - component: {fileID: 1340549185}
   - component: {fileID: 1340549184}
-  - component: {fileID: 1340549187}
   - component: {fileID: 1340549182}
   m_Layer: 6
   m_Name: Moving Platform
@@ -129836,7 +129836,7 @@ MonoBehaviour:
   _inputs:
   - {fileID: 160502458}
   startStopTiming: {x: 0.5, y: 0.5}
-  speed: 4
+  speed: 5
   shouldPingPong: 0
   pingPongTime: 0
   spline: {fileID: 633796964}
