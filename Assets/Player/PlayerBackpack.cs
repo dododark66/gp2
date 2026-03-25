@@ -4,10 +4,12 @@ using UnityEngine;
 
 public class PlayerBackpack : MonoBehaviour
 {
-    [ReadOnly]
+    [ ReadOnly ]
     public bool occupied;
+
     private PlayerMovement player;
-    [NonSerialized]
+
+    [ NonSerialized ]
     public Rigidbody current;
 
     public bool playerDeployed = false;
@@ -17,20 +19,27 @@ public class PlayerBackpack : MonoBehaviour
         player = GetComponent<PlayerMovement>();
     }
 
-    public void tryInsert(Rigidbody item)
+    public static event Action<GameObject> OnBackpacked;
+
+    public void tryInsert( Rigidbody item )
     {
-        if( occupied ) return;
         player.grab.release();
+        if( occupied )
+        {
+            DropToHands();
+        }
         item.isKinematic = true;
         var colliders = item.GetComponentsInChildren<Collider>();
         foreach( var col in colliders )
         {
             col.enabled = false;
         }
+
         item.transform.SetParent( player.backPackPos );
         if( item == player.other.rb )
         {
             player.other.grab.canGrab = false;
+            player.other.thisPlayerBackpacked = true;
         }
 
         var augment = item.GetComponent<AugmentBase>();
@@ -39,38 +48,83 @@ public class PlayerBackpack : MonoBehaviour
             player.currentEquipped = augment;
             augment.Equip( player );
         }
+
         item.transform.localRotation = player.backPackPos.localRotation;
         item.transform.localPosition = Vector3.zero;
         current = item;
         occupied = true;
+        OnBackpacked?.Invoke( item.gameObject );
     }
 
-    public void Deploy(Vector3 force)
+    public void Deploy( Vector3 force )
     {
         Ray ray = new Ray( player.transform.position, -current.transform.forward );
         if( Physics.Raycast( ray, 1.0f ) )
         {
             return;
         }
+
         current.transform.SetParent( null );
         current.transform.position = new Vector3( current.transform.position.x, current.transform.position.y + 1.5f,
             current.transform.position.z );
         current.isKinematic = false;
         current.AddForce( force, ForceMode.VelocityChange );
-        var colliders = current.GetComponentsInChildren<Collider>();
-        foreach( var col in colliders )
-        {
-            col.enabled = true;
-        }
         if( current == player.other.rb )
         {
             player.other.grab.canGrab = true;
             playerDeployed = true;
+            player.other.thisPlayerBackpacked = false;
+            player.other.playerColl.enabled = true;
+            player.other.conductorColl.enabled = true;
+        }
+        else
+        {
+            current.GetComponent<Collider>().enabled = true;
+        }
+
+        if( player.currentEquipped )
+        {
+            player.currentEquipped.UnEquip();
+        }
+
+        occupied = false;
+    }
+
+    public void DropToHands()
+    {
+        if( player.grab.checkWallRange( player.transform.position, current.transform.forward, player.grab.holdDistance + 0.25f ) )
+        {
+            return;
+        }
+        current.transform.SetParent( null );
+        current.transform.position = player.cameraPosition.position + player.cameraPosition.forward * 1.5f;
+        current.isKinematic = false;
+        if( current == player.other.rb )
+        {
+            player.other.grab.canGrab = true;
+            player.other.thisPlayerBackpacked = false;
+            player.other.playerColl.enabled = true;
+            player.other.conductorColl.enabled = true;
+        }
+        else
+        {
+            current.GetComponent<Collider>().enabled = true;
         }
         if( player.currentEquipped )
         {
             player.currentEquipped.UnEquip();
         }
+        
+        current.gameObject.layer = player.grab.heldObjectLayer;
+        Transform child = current.transform.Find( "InfluenceArea" );
+        if( child is not null )
+        {
+            child.gameObject.layer = player.grab.heldObjectLayer;
+        }
+
+        player.grab.grabbedObject = current;
+
         occupied = false;
+        
     }
 }
