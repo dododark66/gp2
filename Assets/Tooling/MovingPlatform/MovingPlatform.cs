@@ -70,6 +70,10 @@ namespace Tooling.MovingPlatform
         private bool _signaledForward = true;
         private int _targetKnot;
 
+        private float _cachedSplineLength;
+        private float AccelRate => speed / Mathf.Max( AccelTime, 0.001f );
+        private float DecelRate => speed / Mathf.Max( DecelTime, 0.001f );
+
         private ValueDropdownList<int> GetKnotIndices()
         {
             var list = new ValueDropdownList<int>();
@@ -86,7 +90,15 @@ namespace Tooling.MovingPlatform
 
         private void OnValidate()
         {
+            if( spline != null )
+                _cachedSplineLength = spline.Spline.GetLength();
             SnapToClosest();
+        }
+
+        private void Start()
+        {
+            if( spline != null )
+                _cachedSplineLength = spline.Spline.GetLength();
         }
 
         private void SnapToClosest()
@@ -111,18 +123,17 @@ namespace Tooling.MovingPlatform
             var risingEdge = AnyActive && !_wasActive;
             var fallingEdge = !AnyActive && _wasActive;
 
-            float accelRate = speed / Mathf.Max( AccelTime, 0.001f );
-            float decelRate = speed / Mathf.Max( DecelTime, 0.001f );
+
             float totalLength = spline.Spline.GetLength();
 
             switch( Behaviour )
             {
-                case WhileSignaledBehaviour persistent:
+                case WhileSignaledBehaviour whileSignaled:
                 {
                     if( _pingPongTimer > 0 )
                     {
                         _pingPongTimer -= Time.deltaTime;
-                        _currentSpeed = Mathf.MoveTowards( _currentSpeed, 0f, decelRate * Time.deltaTime );
+                        _currentSpeed = Mathf.MoveTowards( _currentSpeed, 0f, DecelRate * Time.deltaTime );
                         _currentDistance += _currentSpeed * Time.deltaTime;
                         break;
                     }
@@ -131,11 +142,11 @@ namespace Tooling.MovingPlatform
 
                     if( AnyActive )
                     {
-                        targetVelocity = persistent.movingForward ? speed : -speed;
+                        targetVelocity = whileSignaled.movingForward ? speed : -speed;
                     }
                     else
                     {
-                        switch( persistent.onSignalLoss )
+                        switch( whileSignaled.onSignalLoss )
                         {
                             case WhileSignaledBehaviour.OnSignalLoss.Hold:
                                 targetVelocity = 0f;
@@ -149,14 +160,14 @@ namespace Tooling.MovingPlatform
                         }
                     }
 
-                    float activeRate = Mathf.Abs( targetVelocity ) > Mathf.Abs( _currentSpeed ) ? accelRate : decelRate;
+                    float activeRate = Mathf.Abs( targetVelocity ) > Mathf.Abs( _currentSpeed ) ? AccelRate : DecelRate;
                     _currentSpeed = Mathf.MoveTowards( _currentSpeed, targetVelocity, activeRate * Time.deltaTime );
                     _currentDistance += _currentSpeed * Time.deltaTime;
 
 
-                    if( persistent.onSignalLoss == WhileSignaledBehaviour.OnSignalLoss.Hold && fallingEdge )
+                    if( whileSignaled.onSignalLoss == WhileSignaledBehaviour.OnSignalLoss.Hold && fallingEdge )
                     {
-                        persistent.movingForward = !persistent.movingForward;
+                        whileSignaled.movingForward = !whileSignaled.movingForward;
                     }
 
                     if( spline.Spline.Closed )
@@ -173,7 +184,7 @@ namespace Tooling.MovingPlatform
 
                             if( shouldPingPong )
                             {
-                                persistent.movingForward = !persistent.movingForward;
+                                whileSignaled.movingForward = !whileSignaled.movingForward;
                                 _pingPongTimer = pingPongTime;
                             }
                         }
@@ -185,49 +196,62 @@ namespace Tooling.MovingPlatform
                 {
                     if( risingEdge && !_isMoving )
                     {
-                        if( _signaledForward )
+                        if( spline.Spline.Closed )
                         {
-                            if( _targetKnot < spline.Spline.Count - 1 )
-                            {
-                                _targetKnot++;
-                                _isMoving = true;
-                            }
-                            else
-                            {
-                                _signaledForward = false;
-                                _targetKnot--;
-                                _isMoving = true;
-                            }
+                            _targetKnot = (_targetKnot + 1) % spline.Spline.Count;
+                            _isMoving = true;
+                            _signaledForward = true;
                         }
                         else
                         {
-                            if( _targetKnot > 0 )
+                            if( _signaledForward )
                             {
-                                _targetKnot--;
-                                _isMoving = true;
+                                if( _targetKnot < spline.Spline.Count - 1 )
+                                {
+                                    _targetKnot++;
+                                    _isMoving = true;
+                                }
+                                else
+                                {
+                                    _signaledForward = false;
+                                    _targetKnot--;
+                                    _isMoving = true;
+                                }
                             }
                             else
                             {
-                                _signaledForward = true;
-                                _targetKnot++;
-                                _isMoving = true;
+                                if( _targetKnot > 0 )
+                                {
+                                    _targetKnot--;
+                                    _isMoving = true;
+                                }
+                                else
+                                {
+                                    _signaledForward = true;
+                                    _targetKnot++;
+                                    _isMoving = true;
+                                }
                             }
                         }
                     }
 
                     if( _isMoving )
                     {
-                        int knotSpan = spline.Spline.Count - 1;
+                        int knotSpan = spline.Spline.Closed ? spline.Spline.Count : spline.Spline.Count - 1;
                         float knotTargetT = knotSpan > 0 ? ( float ) _targetKnot / knotSpan : 0f;
                         float targetDistance = knotTargetT * totalLength;
 
                         float distanceRemaining = targetDistance - _currentDistance;
+
+                        if( spline.Spline.Closed && distanceRemaining < 0f )
+                            distanceRemaining += totalLength;
+
                         float direction = Mathf.Sign( distanceRemaining );
 
-                        float stoppingDistance = (_currentSpeed * _currentSpeed) / (2f * decelRate);
+                        float stoppingDistance = (_currentSpeed * _currentSpeed) / (2f * DecelRate);
 
                         float targetVelocity;
-                        if( MathF.Abs( distanceRemaining ) <= stoppingDistance )
+                        if( Mathf.Abs( distanceRemaining ) <= stoppingDistance )
                         {
                             targetVelocity = 0f;
                         }
@@ -236,9 +260,12 @@ namespace Tooling.MovingPlatform
                             targetVelocity = speed * direction;
                         }
 
-                        float rate = Mathf.Abs( targetVelocity ) > Mathf.Abs( _currentSpeed ) ? accelRate : decelRate;
+                        float rate = Mathf.Abs( targetVelocity ) > Mathf.Abs( _currentSpeed ) ? AccelRate : DecelRate;
                         _currentSpeed = Mathf.MoveTowards( _currentSpeed, targetVelocity, rate * Time.deltaTime );
                         _currentDistance += _currentSpeed * Time.deltaTime;
+
+                        if( spline.Spline.Closed && _currentDistance >= totalLength )
+                            _currentDistance -= totalLength;
 
                         bool arrivedByDistance = Mathf.Abs( distanceRemaining ) < 0.01f;
                         bool arrivedByBraking = _currentSpeed == 0f && Mathf.Abs( distanceRemaining ) < stoppingDistance;
