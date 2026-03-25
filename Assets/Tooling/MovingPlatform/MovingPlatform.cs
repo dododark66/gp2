@@ -29,6 +29,7 @@ namespace Tooling.MovingPlatform
         public float speed;
 
         [ BoxGroup( "Movement Values" ) ]
+        [ HideIf( "@Behaviour is SignaledOnceBehaviour" ) ]
         [ HideLabel, SuffixLabel( "Reverse traversal direction on end of spline" ) ]
         public bool shouldPingPong = false;
 
@@ -191,12 +192,24 @@ namespace Tooling.MovingPlatform
                                 _targetKnot++;
                                 _isMoving = true;
                             }
+                            else
+                            {
+                                _signaledForward = false;
+                                _targetKnot--;
+                                _isMoving = true;
+                            }
                         }
                         else
                         {
                             if( _targetKnot > 0 )
                             {
                                 _targetKnot--;
+                                _isMoving = true;
+                            }
+                            else
+                            {
+                                _signaledForward = true;
+                                _targetKnot++;
                                 _isMoving = true;
                             }
                         }
