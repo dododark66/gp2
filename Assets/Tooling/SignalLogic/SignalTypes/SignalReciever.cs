@@ -31,7 +31,7 @@ namespace Tooling.SignalLogic.SignalTypes
 
         protected abstract void OnSignalUpdate();
 
-        private void Update() => OnSignalUpdate();
+        private void FixedUpdate() => OnSignalUpdate();
 
 #if UNITY_EDITOR
         private void OnDrawGizmos()
