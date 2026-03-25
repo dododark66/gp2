@@ -114,8 +114,12 @@ public class PlayerBackpack : MonoBehaviour
         {
             player.currentEquipped.UnEquip();
         }
+
+        if( current != player.other.rb )
+            current.gameObject.layer = player.grab.heldObjectLayer;
+        else
+            player.other.playerColl.gameObject.layer = player.grab.heldObjectLayer;
         
-        current.gameObject.layer = player.grab.heldObjectLayer;
         Transform child = current.transform.Find( "InfluenceArea" );
         if( child is not null )
         {

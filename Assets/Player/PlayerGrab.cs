@@ -185,6 +185,11 @@ public class PlayerGrab : MonoBehaviour
             player.other.grab.canGrab = true;
             player.other.conductorColl.enabled = true;
             grabbedObjectColl.gameObject.layer = playerLayer;
+            Transform child = grabbedObject.transform.Find( "InfluenceArea" );
+            if( child is not null )
+            {
+                child.gameObject.layer = ignoreRaycastLayer;
+            }
         }
         else
         {

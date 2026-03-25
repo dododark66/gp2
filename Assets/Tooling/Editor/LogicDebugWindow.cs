@@ -5,7 +5,7 @@ using Tooling.SignalLogic.SignalTypes;
 using UnityEditor;
 using UnityEngine;
 
-namespace Tooling.Editor.LogicDebugWindow
+namespace Tooling.Editor
 {
     public class LogicDebugWindow : EditorWindow
     {
@@ -71,7 +71,7 @@ namespace Tooling.Editor.LogicDebugWindow
             GUILayout.Label( "Signals", EditorStyles.boldLabel );
             EditorGUILayout.Space( 3 );
 
-            var sources = FindObjectsByType<SignalSource>( FindObjectsSortMode.None )
+            var sources = FindObjectsByType<SignalSource>()
                 .Where( s => string.IsNullOrEmpty( _search ) ||
                              s.gameObject.name.ToLower().Contains( _search.ToLower() ) )
                 .ToArray();
@@ -100,7 +100,7 @@ namespace Tooling.Editor.LogicDebugWindow
 
             EditorGUILayout.Space( 3 );
 
-            var conductors = FindObjectsByType<Conductor>( FindObjectsSortMode.None )
+            var conductors = FindObjectsByType<Conductor>()
                 .Where( c => string.IsNullOrEmpty( _search ) ||
                              c.gameObject.name.ToLower().Contains( _search.ToLower() ) )
                 .ToArray();
@@ -147,7 +147,7 @@ namespace Tooling.Editor.LogicDebugWindow
 
         private int GetConnectionCount( SignalSource source )
         {
-            var receivers = FindObjectsByType<SignalReceiver>( FindObjectsSortMode.None );
+            var receivers = FindObjectsByType<SignalReceiver>();
             var count = 0;
             foreach( var receiver in receivers )
                 if( receiver.Inputs.Contains( source ) )
