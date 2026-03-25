@@ -1,10 +1,11 @@
 ﻿#if UNITY_EDITOR
 using Sirenix.OdinInspector.Editor.Validation;
+using Tooling.Editor.Validators;
 using Tooling.SignalLogic.Logic;
 
 [ assembly: RegisterValidator( typeof(LogicOperationValidator) ) ]
 
-namespace Tooling.SignalLogic.Logic
+namespace Tooling.Editor.Validators
 {
     public class LogicOperationValidator : ValueValidator<LogicNode>
     {
