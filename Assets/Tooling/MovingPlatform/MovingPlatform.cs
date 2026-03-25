@@ -26,7 +26,7 @@ namespace Tooling.MovingPlatform
 
         [ BoxGroup( "Movement Values" ) ]
         [ Range( 0.1f, 10f ), SuffixLabel( "Meters per second" ) ]
-        public float speed;
+        public float speed = 0.1f;
 
         [ BoxGroup( "Movement Values" ) ]
         [ HideIf( "@Behaviour is SignaledOnceBehaviour" ) ]
@@ -182,7 +182,13 @@ namespace Tooling.MovingPlatform
                             _currentDistance = Mathf.Clamp( _currentDistance, 0f, totalLength );
                             _currentSpeed = 0f;
 
-                            if( shouldPingPong )
+                            if( _currentDistance <= 0f &&
+                                !AnyActive &&
+                                whileSignaled.onSignalLoss == WhileSignaledBehaviour.OnSignalLoss.Retreat )
+                            {
+                                whileSignaled.movingForward = true;
+                            }
+                            else if( shouldPingPong && AnyActive )
                             {
                                 whileSignaled.movingForward = !whileSignaled.movingForward;
                                 _pingPongTimer = pingPongTime;
