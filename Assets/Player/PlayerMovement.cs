@@ -2,6 +2,7 @@ using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -46,7 +47,7 @@ public class PlayerMovement : MonoBehaviour
 
     public Transform cameraPosition;
 
-    public Collider playerColl;
+    public CapsuleCollider playerColl;
 
     public Collider conductorColl;
 
@@ -81,18 +82,25 @@ public class PlayerMovement : MonoBehaviour
 
     [ ReadOnly ]
     public AugmentBase currentEquipped;
-
+    
     [ReadOnly]
-    public bool thisPlayerBackpacked;
+    public bool thisPlayerSwitchable;
 
-    private Vector3 groundNormal;
+    public bool onPlatform;
+    public bool crouch;
+    
     private LayerMask layerMask;
     private RaycastHit groundedHit;
+    private GameObject platform;
+    private Vector3 groundNormal;
+    private Vector3 platformLastPos;
+    private Vector3 platformVel;
     private bool activateAugment;
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
         layerMask = LayerMask.GetMask("HeldObject");
+        platformLastPos = Vector3.zero;
     }
 
     public void SetupGrab()
@@ -100,10 +108,15 @@ public class PlayerMovement : MonoBehaviour
         grab = GetComponent<PlayerGrab>();
         grab.cameraPosition = cameraPosition;
         grab.playerColl = playerColl;
+        thisPlayerSwitchable = true;
     }
 
     void FixedUpdate()
     {
+        if( !thisPlayerSwitchable )
+        {
+            return;
+        }
         grounded = groundCheck();
 
         if( attach )
@@ -128,7 +141,6 @@ public class PlayerMovement : MonoBehaviour
                 currentEquipped.Toggle();
             }
         }
-        
 
         if( detach )
         {
@@ -141,10 +153,32 @@ public class PlayerMovement : MonoBehaviour
 
         if( jumped && grounded )
         {
-            rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
+            if( onPlatform )
+            {
+                rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, 0.0f, rb.linearVelocity.z + platformVel.z );
+            }
+            else
+            {
+                rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
+            }
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce, 0.0f );
             rb.AddForce( jumpVec );
             jumped = false;
+        }
+
+        if( crouch )
+        {
+            playerColl.height = 1.5f;
+            playerColl.center = new Vector3( playerColl.center.x, -0.25f, playerColl.center.z );
+            cameraPosition.localPosition =
+                new Vector3( cameraPosition.localPosition.x, 0.0f, cameraPosition.localPosition.z );
+        }
+        else if(!crouch && headCheck())
+        {
+            playerColl.height = 2f;
+            playerColl.center = new Vector3( playerColl.center.x, 0f, playerColl.center.z );
+            cameraPosition.localPosition =
+                new Vector3( cameraPosition.localPosition.x, 0.5f, cameraPosition.localPosition.z );
         }
         
         if( grounded )
@@ -157,7 +191,11 @@ public class PlayerMovement : MonoBehaviour
             rb.useGravity = true;
             airMove();
         }
-
+        if( onPlatform && grounded )
+        {
+            moveOnPlatform();
+        }
+        
         transform.rotation = playerModel.rotation;
     }
 
@@ -209,11 +247,46 @@ public class PlayerMovement : MonoBehaviour
             groundedHit = hit;
             if( Vector3.Dot( groundNormal, Vector3.up ) < 0.5f )
                 return false;
+            if( hit.collider.CompareTag( "Platform" ) )
+            {
+                platform = hit.transform.gameObject;
+                onPlatform = true;
+            }
+            else
+            {
+                platform = null;
+                platformLastPos = Vector3.zero;
+                onPlatform = false;
+            }
             
             return true;
-            
         }
+        platform = null;
+        platformLastPos = Vector3.zero;
+        onPlatform = false;
         return false;
+    }
+
+    private bool headCheck()
+    {
+        Ray ray = new Ray( playerModel.transform.position, Vector3.up );
+        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.5f ) )
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private void moveOnPlatform()
+    {
+        if( platformLastPos == Vector3.zero )
+            platformLastPos = platform.transform.position;
+        Vector3 platformDelta = platform.transform.position - platformLastPos;
+        platformVel = platformDelta / Time.fixedDeltaTime;
+        platformLastPos = platform.transform.position;
+        
+        rb.MovePosition( rb.position + platformDelta );
     }
 
     public void setActive( bool active )
@@ -222,9 +295,11 @@ public class PlayerMovement : MonoBehaviour
         if(!active)
         {
             other.inputDir = inputDir;
+            other.crouch = crouch;
             UnbindPlayerInput();
             inputDir = Vector3.zero;
             playerModel.transform.localRotation = Quaternion.identity;
+            crouch = false;
         }
     }
 
@@ -250,6 +325,9 @@ public class PlayerMovement : MonoBehaviour
         
         m_input.actions[ "Activate" ].performed += onActivate;
         m_input.actions[ "Activate" ].canceled += onActivate;
+        
+        m_input.actions[ "Crouch" ].performed += onCrouch;
+        m_input.actions[ "Crouch" ].canceled += onCrouch;
         
         grab.BindPlayerInput( m_input );
 
@@ -279,6 +357,10 @@ public class PlayerMovement : MonoBehaviour
 
         m_input.actions[ "Activate" ].performed -= onActivate;
         m_input.actions[ "Activate" ].canceled -= onActivate;
+
+        m_input.actions[ "Crouch" ].performed -= onCrouch;
+        m_input.actions[ "Crouch" ].canceled -= onCrouch;
+
         
         grab.UnbindPlayerInput();
     }
@@ -311,6 +393,11 @@ public class PlayerMovement : MonoBehaviour
     public void onActivate( InputAction.CallbackContext ctx )
     {
         activateAugment = ctx.ReadValueAsButton();
+    }
+
+    public void onCrouch( InputAction.CallbackContext ctx )
+    {
+        crouch = ctx.ReadValueAsButton();
     }
 
     public void OnDrawGizmos()
