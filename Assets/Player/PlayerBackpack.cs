@@ -23,8 +23,11 @@ public class PlayerBackpack : MonoBehaviour
 
     public void tryInsert( Rigidbody item )
     {
-        if( occupied ) return;
         player.grab.release();
+        if( occupied )
+        {
+            DropToHands();
+        }
         item.isKinematic = true;
         var colliders = item.GetComponentsInChildren<Collider>();
         foreach( var col in colliders )
@@ -85,5 +88,47 @@ public class PlayerBackpack : MonoBehaviour
         }
 
         occupied = false;
+    }
+
+    public void DropToHands()
+    {
+        if( player.grab.checkWallRange( player.transform.position, current.transform.forward, player.grab.holdDistance + 0.25f ) )
+        {
+            return;
+        }
+        current.transform.SetParent( null );
+        current.transform.position = player.cameraPosition.position + player.cameraPosition.forward * 1.5f;
+        current.isKinematic = false;
+        if( current == player.other.rb )
+        {
+            player.other.grab.canGrab = true;
+            player.other.thisPlayerBackpacked = false;
+            player.other.playerColl.enabled = true;
+            player.other.conductorColl.enabled = true;
+        }
+        else
+        {
+            current.GetComponent<Collider>().enabled = true;
+        }
+        if( player.currentEquipped )
+        {
+            player.currentEquipped.UnEquip();
+        }
+
+        if( current != player.other.rb )
+            current.gameObject.layer = player.grab.heldObjectLayer;
+        else
+            player.other.playerColl.gameObject.layer = player.grab.heldObjectLayer;
+        
+        Transform child = current.transform.Find( "InfluenceArea" );
+        if( child is not null )
+        {
+            child.gameObject.layer = player.grab.heldObjectLayer;
+        }
+
+        player.grab.grabbedObject = current;
+
+        occupied = false;
+        
     }
 }

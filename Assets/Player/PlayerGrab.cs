@@ -18,8 +18,7 @@ public class PlayerGrab : MonoBehaviour
     [ SerializeField ]
     private float maxReach;
 
-    [ SerializeField ]
-    private float holdDistance;
+    public float holdDistance;
 
     [ SerializeField ]
     private float followStrength;
@@ -50,12 +49,14 @@ public class PlayerGrab : MonoBehaviour
     [ ReadOnly ]
     public bool canGrab = true;
 
+    [ ReadOnly ]
+    public LayerMask heldObjectLayer;
+
     private LayerMask wallLayer;
     private LayerMask playerLayer;
-    private LayerMask heldObjectLayer;
     private LayerMask defaultLayer;
     private LayerMask ignoreRaycastLayer;
-    
+
 
     private enum TargetType
     {
@@ -71,7 +72,7 @@ public class PlayerGrab : MonoBehaviour
         wallLayer = LayerMask.GetMask( "Wall" );
         playerLayer = LayerMask.NameToLayer( "Player" );
         heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
-        defaultLayer = LayerMask.NameToLayer( "Default" ); 
+        defaultLayer = LayerMask.NameToLayer( "Default" );
         ignoreRaycastLayer = LayerMask.NameToLayer( "Ignore Raycast" );
     }
 
@@ -103,7 +104,7 @@ public class PlayerGrab : MonoBehaviour
         if( !grabbedObject ) return;
         Vector3 grabbedToCamera = cameraPosition.position - grabbedObject.position;
 
-        if( Physics.Raycast( grabbedObject.position, grabbedToCamera.normalized, grabbedToCamera.magnitude, wallLayer ) )
+        if( checkWallRange( grabbedObject.position, grabbedToCamera.normalized, grabbedToCamera.magnitude ) )
         {
             release();
             return;
@@ -153,6 +154,7 @@ public class PlayerGrab : MonoBehaviour
             {
                 child.gameObject.layer = heldObjectLayer;
             }
+
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
@@ -186,6 +188,11 @@ public class PlayerGrab : MonoBehaviour
             player.other.grab.canGrab = true;
             player.other.conductorColl.enabled = true;
             grabbedObjectColl.gameObject.layer = playerLayer;
+            Transform child = grabbedObject.transform.Find( "InfluenceArea" );
+            if( child is not null )
+            {
+                child.gameObject.layer = ignoreRaycastLayer;
+            }
         }
         else
         {
@@ -196,6 +203,7 @@ public class PlayerGrab : MonoBehaviour
                 child.gameObject.layer = ignoreRaycastLayer;
             }
         }
+
         grabbedObject.angularVelocity = Vector3.zero;
         grabbedObject.linearVelocity = Vector3.zero;
         grabbedObject = null;
@@ -240,5 +248,10 @@ public class PlayerGrab : MonoBehaviour
     public void onInteract( InputAction.CallbackContext ctx )
     {
         pressed = ctx.ReadValueAsButton();
+    }
+
+    public bool checkWallRange( Vector3 origin, Vector3 direction, float distance )
+    {
+        return Physics.Raycast( origin, direction, distance, wallLayer );
     }
 }
