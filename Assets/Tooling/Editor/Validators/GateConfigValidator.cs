@@ -1,9 +1,11 @@
 ﻿#if UNITY_EDITOR
 using Sirenix.OdinInspector.Editor.Validation;
+using Tooling.Editor.Validators;
+using Tooling.Gates;
 
-[ assembly: RegisterValidator( typeof(Tooling.Gates.GateConfigValidator) ) ]
+[ assembly: RegisterValidator( typeof(GateConfigValidator) ) ]
 
-namespace Tooling.Gates
+namespace Tooling.Editor.Validators
 {
     public class GateConfigValidator : ValueValidator<GateConfig>
     {
