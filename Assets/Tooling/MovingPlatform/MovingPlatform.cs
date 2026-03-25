@@ -15,7 +15,7 @@ namespace Tooling.MovingPlatform
         [ OdinSerialize ]
         public PlatformBehaviour Behaviour;
 
-        
+
         [ BoxGroup( "Movement Values" ) ]
         [ Range( 0.1f, 3f ), SuffixLabel( "multiplier" ) ]
         public float acceleration;
@@ -27,6 +27,10 @@ namespace Tooling.MovingPlatform
         [ BoxGroup( "Movement Values" ) ]
         [ Range( 0.1f, 1f ) ]
         public float speed;
+
+        [ BoxGroup( "Movement Values" ) ]
+        [ HideLabel, SuffixLabel( "Reverse traversal direction on end of spline" ) ]
+        public bool shouldPingPong = false;
 
         [ Title( "Movement path" ) ]
         [ Required( "Add a movement path for the platform (spline)" ) ]
@@ -65,7 +69,7 @@ namespace Tooling.MovingPlatform
 
             switch( Behaviour )
             {
-                case PersistentSignalBehaviour persistent:
+                case WhileSignaledBehaviour persistent:
                 {
                     if( AnyActive )
                     {
@@ -77,7 +81,7 @@ namespace Tooling.MovingPlatform
                     {
                         switch( persistent.onSignalLoss )
                         {
-                            case PersistentSignalBehaviour.OnSignalLoss.Hold:
+                            case WhileSignaledBehaviour.OnSignalLoss.Hold:
                                 _currentSpeed = Mathf.MoveTowards( _currentSpeed
                                     , 0f
                                     , deceleration * Time.deltaTime );
@@ -85,7 +89,7 @@ namespace Tooling.MovingPlatform
                                     persistent.movingForward = !persistent.movingForward;
                                 break;
 
-                            case PersistentSignalBehaviour.OnSignalLoss.Retreat:
+                            case WhileSignaledBehaviour.OnSignalLoss.Retreat:
                                 if( spline.Spline.Closed ) break; // Disallowed on closed splines
                                 _currentSpeed = Mathf.MoveTowards( _currentSpeed
                                     , -speed
