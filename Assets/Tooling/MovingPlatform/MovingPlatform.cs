@@ -15,15 +15,15 @@ namespace Tooling.MovingPlatform
         public PlatformBehaviour Behaviour;
 
         [ BoxGroup( "Movement Values" ) ]
-        [ MinValue( 0f ), SuffixLabel( "Time before speed reached" ) ]
+        [ Range( 0.1f, 3f ), SuffixLabel( "multiplier" ) ]
         public float acceleration;
 
         [ BoxGroup( "Movement Values" ) ]
-        [ MinValue( 0f ), SuffixLabel( "Time slowing down" ) ]
+        [ Range( 0.1f, 3f ), SuffixLabel( "multiplier" ) ]
         public float deceleration;
 
         [ BoxGroup( "Movement Values" ) ]
-        [ MinValue( 0f ), SuffixLabel( "Traversal speed" ) ]
+        [ Range( 0.1f, 1f ) ]
         public float speed;
 
         [ Title( "Movement path" ) ]
@@ -86,6 +86,21 @@ namespace Tooling.MovingPlatform
                     }
 
                     _currentT = Mathf.Clamp01( _currentT + _currentSpeed * Time.deltaTime );
+                    if( spline.Spline.Closed )
+                    {
+                        if( _currentT >= 1f ) _currentT = 0f;
+                        else if( _currentT <= 0f ) _currentT = 1f;
+                    }
+                    else
+                    {
+                        if( _currentT is >= 1f or <= 0f )
+                        {
+                            _currentT = Mathf.Clamp01( _currentT );
+                            persistent.movingForward = !persistent.movingForward;
+                            _currentSpeed = 0f;
+                        }
+                    }
+
                     break;
                 }
                 case SignaledOnceBehaviour:
