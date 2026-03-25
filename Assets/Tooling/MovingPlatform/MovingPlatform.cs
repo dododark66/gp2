@@ -1,4 +1,5 @@
-﻿using Sirenix.OdinInspector;
+﻿using System;
+using Sirenix.OdinInspector;
 using Sirenix.Serialization;
 using Tooling.SignalLogic.SignalTypes;
 using Unity.Mathematics;
@@ -14,6 +15,7 @@ namespace Tooling.MovingPlatform
         [ OdinSerialize ]
         public PlatformBehaviour Behaviour;
 
+
         [ BoxGroup( "Movement Values" ) ]
         [ Range( 0.1f, 3f ), SuffixLabel( "multiplier" ) ]
         public float acceleration;
@@ -26,6 +28,10 @@ namespace Tooling.MovingPlatform
         [ Range( 0.1f, 1f ) ]
         public float speed;
 
+        [ BoxGroup( "Movement Values" ) ]
+        [ HideLabel, SuffixLabel( "Reverse traversal direction on end of spline" ) ]
+        public bool shouldPingPong = false;
+
         [ Title( "Movement path" ) ]
         [ Required( "Add a movement path for the platform (spline)" ) ]
         public SplineContainer spline;
@@ -34,8 +40,14 @@ namespace Tooling.MovingPlatform
         private float _currentSpeed;
         private bool _wasActive;
         private int _targetKnot;
+        private bool _signaledForward = true;
 
         private void OnValidate()
+        {
+            SnapToClosest();
+        }
+
+        private void SnapToClosest()
         {
             if( spline == null || spline.Spline is not { Count: > 0 } ) return;
             var localPos = spline.transform.InverseTransformPoint( transform.position );
@@ -57,7 +69,7 @@ namespace Tooling.MovingPlatform
 
             switch( Behaviour )
             {
-                case PersistentSignalBehaviour persistent:
+                case WhileSignaledBehaviour persistent:
                 {
                     if( AnyActive )
                     {
@@ -69,7 +81,7 @@ namespace Tooling.MovingPlatform
                     {
                         switch( persistent.onSignalLoss )
                         {
-                            case PersistentSignalBehaviour.OnSignalLoss.Hold:
+                            case WhileSignaledBehaviour.OnSignalLoss.Hold:
                                 _currentSpeed = Mathf.MoveTowards( _currentSpeed
                                     , 0f
                                     , deceleration * Time.deltaTime );
@@ -77,11 +89,13 @@ namespace Tooling.MovingPlatform
                                     persistent.movingForward = !persistent.movingForward;
                                 break;
 
-                            case PersistentSignalBehaviour.OnSignalLoss.Retreat:
+                            case WhileSignaledBehaviour.OnSignalLoss.Retreat:
+                                if( spline.Spline.Closed ) break; // Disallowed on closed splines
                                 _currentSpeed = Mathf.MoveTowards( _currentSpeed
                                     , -speed
                                     , deceleration * Time.deltaTime );
                                 break;
+                            default: break;
                         }
                     }
 
@@ -107,20 +121,37 @@ namespace Tooling.MovingPlatform
                 {
                     if( risingEdge )
                     {
-                        _targetKnot = Mathf.Min( _targetKnot + 1, spline.Spline.Count - 1 );
+                        if( _signaledForward )
+                        {
+                            _targetKnot++;
+                            if( _targetKnot >= spline.Spline.Count - 1 )
+                            {
+                                _targetKnot = spline.Spline.Count - 1;
+                                _signaledForward = false;
+                            }
+                        }
+                        else
+                        {
+                            _targetKnot--;
+                            if( _targetKnot <= 0 )
+                            {
+                                _targetKnot = 0;
+                                _signaledForward = true;
+                            }
+                        }
                     }
 
                     var targetT = ( float ) _targetKnot / (spline.Spline.Count - 1);
+                    var movingToward = _signaledForward ? _currentT < targetT : _currentT > targetT;
 
-                    if( _currentT < targetT )
+                    if( movingToward )
                     {
                         _currentSpeed = Mathf.MoveTowards( _currentSpeed
-                            , speed
+                            , _signaledForward ? speed : -speed
                             , acceleration * Time.deltaTime );
 
                         float nextT = _currentT + _currentSpeed * Time.deltaTime;
-
-                        if( nextT >= targetT )
+                        if( _signaledForward ? nextT >= targetT : nextT <= targetT )
                         {
                             _currentT = targetT;
                             _currentSpeed = 0f;
@@ -135,7 +166,6 @@ namespace Tooling.MovingPlatform
                         _currentSpeed = Mathf.MoveTowards( _currentSpeed
                             , 0f
                             , deceleration * Time.deltaTime );
-
                         _currentT = Mathf.Clamp01( _currentT + _currentSpeed * Time.deltaTime );
                     }
 
