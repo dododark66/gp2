@@ -39,7 +39,7 @@ public class PlayerBackpack : MonoBehaviour
         if( item == player.other.rb )
         {
             player.other.grab.canGrab = false;
-            player.other.thisPlayerBackpacked = true;
+            player.other.thisPlayerSwitchable = false;
         }
 
         var augment = item.GetComponent<AugmentBase>();
@@ -73,7 +73,7 @@ public class PlayerBackpack : MonoBehaviour
         {
             player.other.grab.canGrab = true;
             playerDeployed = true;
-            player.other.thisPlayerBackpacked = false;
+            player.other.thisPlayerSwitchable = true;
             player.other.playerColl.enabled = true;
             player.other.conductorColl.enabled = true;
         }
@@ -102,7 +102,6 @@ public class PlayerBackpack : MonoBehaviour
         if( current == player.other.rb )
         {
             player.other.grab.canGrab = false;
-            player.other.thisPlayerBackpacked = false;
             player.other.playerColl.enabled = true;
             player.other.conductorColl.enabled = true;
             player.other.playerColl.gameObject.layer = player.grab.heldObjectLayer;

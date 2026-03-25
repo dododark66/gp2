@@ -74,8 +74,8 @@ public class PairManager : MonoBehaviour
         inactivePlayer.cameraPosition = playerBBodyRefs.m_cameraPosition.transform;
         activePlayer.playerModel = playerABodyRefs.m_body.transform;
         inactivePlayer.playerModel = playerBBodyRefs.m_body.transform;
-        activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<Collider>();
-        inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<Collider>();
+        activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<CapsuleCollider>();
+        inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<CapsuleCollider>();
         activePlayer.backPackPos = playerABodyRefs.m_backPack.transform;
         inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
         activePlayer.other = inactivePlayer;
@@ -125,7 +125,7 @@ public class PairManager : MonoBehaviour
 
     private void swap()
     {
-        if( isCameraTransitioning || inactivePlayer.thisPlayerBackpacked)
+        if( isCameraTransitioning || !inactivePlayer.thisPlayerSwitchable)
             return;
         PlayerMovement previousActive = activePlayer;
         
@@ -133,7 +133,7 @@ public class PairManager : MonoBehaviour
         activePlayer = inactivePlayer;
         inactivePlayer = previousActive;
         activePlayer.BindPlayerInput( PlayerInputHolder.Instance.m_input);
-
+        
         StartCoroutine( SwapCamera( previousActive, activePlayer ) );
     }
 
