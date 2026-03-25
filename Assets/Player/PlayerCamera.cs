@@ -1,6 +1,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 public class PlayerCamera : MonoBehaviour
@@ -17,45 +18,53 @@ public class PlayerCamera : MonoBehaviour
     [ FormerlySerializedAs( "Sensitivity" ) ]
     [ SerializeField ]
     private float sensitivity;
-    
+
     [ Header( "Dependencies" ) ]
     public Transform cameraPosition;
+
     public Transform playerRotation;
     public PairManager pairManager;
-    
+
     private Vector2 lookDir;
-    [Header("Debug")]
-    [ReadOnly]
+
+    [ Header( "Debug" ) ]
+    [ ReadOnly ]
     public float currentX;
-    [ReadOnly]
+
+    [ ReadOnly ]
     public float currentY;
 
     private Camera mainCamera;
-    
-    
+
+
     void Start()
     {
         mainCamera = Camera.main;
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+
+        if( SceneManager.GetActiveScene().name != "MainScene" )
+        {
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
+        }
     }
 
     void LateUpdate()
     {
         PlayerMovement active = pairManager.activePlayer;
-        
-        if(!active.isActivePlayer)
+
+        if( !active || !active.isActivePlayer )
         {
             return;
         }
+
         currentX += lookDir.x * sensitivity;
         currentY -= lookDir.y * sensitivity;
 
         currentY = Mathf.Clamp( currentY, yMinValue, yMaxValue );
-        
-       
+
+
         mainCamera.transform.position = cameraPosition.position;
-            
+
         Quaternion playerRot = Quaternion.Euler( 0.0f, currentX, 0.0f );
         playerRotation.rotation = playerRot;
 
@@ -65,6 +74,7 @@ public class PlayerCamera : MonoBehaviour
     }
 
     private PlayerInput m_input;
+
     public void BindPlayerInput( PlayerInput _playerInput )
     {
         m_input = _playerInput;
@@ -78,11 +88,11 @@ public class PlayerCamera : MonoBehaviour
         {
             return;
         }
-        
+
         m_input.actions[ "Look" ].performed -= onLook;
         m_input.actions[ "Look" ].canceled -= onLook;
     }
-    
+
     public void onLook( InputAction.CallbackContext ctx )
     {
         lookDir = ctx.ReadValue<Vector2>();
