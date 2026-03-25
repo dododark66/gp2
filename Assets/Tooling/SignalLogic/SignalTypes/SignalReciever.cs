@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Tooling.SignalLogic.SignalTypes
 {
-    public abstract class SignalReceiver : MonoBehaviour
+    public abstract class SignalReceiver : SerializedMonoBehaviour
     {
         [ Title( "Input Sockets" ) ]
         [ SerializeField ]
@@ -31,7 +31,7 @@ namespace Tooling.SignalLogic.SignalTypes
 
         protected abstract void OnSignalUpdate();
 
-        private void Update() => OnSignalUpdate();
+        private void FixedUpdate() => OnSignalUpdate();
 
 #if UNITY_EDITOR
         private void OnDrawGizmos()
