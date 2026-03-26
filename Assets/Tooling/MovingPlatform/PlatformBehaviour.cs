@@ -11,7 +11,7 @@ namespace Tooling.MovingPlatform
     }
 
     [ Serializable ]
-    public class PersistentSignalBehaviour : PlatformBehaviour
+    public class WhileSignaledBehaviour : PlatformBehaviour
     {
         public enum OnSignalLoss
         {
