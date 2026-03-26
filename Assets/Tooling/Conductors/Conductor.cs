@@ -48,13 +48,13 @@ namespace Tooling.Conductors
         [ ToggleGroup( "useInfluence" ) ]
         [ BoxGroup( "useInfluence/Settings" ) ]
         [ ShowIf( "influenceType", InfluenceTypes.Sphere ) ]
-        [ MinValue( 0.001f ), MaxValue( 5.0f ), SuffixLabel( "added scale" ) ]
+        [ MinValue( 0.001f ), MaxValue( 10.0f ), SuffixLabel( "added scale" ) ]
         public float sphereScale = 1.0f;
 
         [ ToggleGroup( "useInfluence" ) ]
         [ BoxGroup( "useInfluence/Settings" ) ]
         [ ShowIf( "influenceType", InfluenceTypes.Capsule ) ]
-        [ MinValue( -0.5f ), MaxValue( 5.0f ), SuffixLabel( "x = radius, y = height" ) ]
+        [ MinValue( -0.5f ), MaxValue( 10.0f ), SuffixLabel( "x = radius, y = height" ) ]
         public Vector2 capsuleScale = Vector2.zero;
 
         [ Title( "Static Links" ) ]
