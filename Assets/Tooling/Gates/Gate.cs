@@ -23,8 +23,11 @@ namespace Tooling.Gates
         {
             _animator = GetComponent<Animator>();
             if( gateConfig == null ) return;
-            _animator.SetFloat( OpenSpeed, gateConfig.openSpeed );
-            _animator.SetFloat( CloseSpeed, gateConfig.closeSpeed );
+            var openClipDuration = GetClipDuration( "Open" );
+            var closeClipDuration = GetClipDuration( "Close" );
+
+            _animator.SetFloat( OpenSpeed, openClipDuration / gateConfig.openSpeed );
+            _animator.SetFloat( CloseSpeed, closeClipDuration / gateConfig.openSpeed );
         }
 
         private bool EvaluateBehaviour( GateBehaviour behaviour ) => behaviour switch
@@ -63,6 +66,14 @@ namespace Tooling.Gates
             };
 
             _animator.SetBool( OpenAnimator, shouldOpen );
+        }
+
+        private float GetClipDuration( string clipName )
+        {
+            foreach( var clip in _animator.runtimeAnimatorController.animationClips )
+                if( clip.name == clipName )
+                    return clip.length;
+            return 0f;
         }
     }
 }
