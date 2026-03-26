@@ -26,7 +26,7 @@ namespace Tooling.Gates
             _currentNormalizedTime = gateConfig.openByDefault ? 0.5f : 0f;
             _animator.SetFloat( NormalizedTimeHash, _currentNormalizedTime );
         }
-
+        
         private bool EvaluateBehaviour( GateBehaviour behaviour ) => behaviour switch
         {
             WhileSignaledBehaviour => AnyActive,
