@@ -69,6 +69,7 @@ namespace Tooling.MovingPlatform
         private bool _isMoving;
         private bool _signaledForward = true;
         private int _targetKnot;
+        private int _homeKnotIndex;
 
         private float _cachedSplineLength;
         private float AccelRate => speed / Mathf.Max( AccelTime, 0.001f );
@@ -92,6 +93,7 @@ namespace Tooling.MovingPlatform
         {
             if( spline != null )
                 _cachedSplineLength = spline.Spline.GetLength();
+            _homeKnotIndex = targetKnotIndex;
             SnapToClosest();
         }
 
@@ -99,6 +101,7 @@ namespace Tooling.MovingPlatform
         {
             if( spline != null )
                 _cachedSplineLength = spline.Spline.GetLength();
+            _homeKnotIndex = targetKnotIndex;
         }
 
         private void SnapToClosest()
@@ -154,7 +157,25 @@ namespace Tooling.MovingPlatform
 
                             case WhileSignaledBehaviour.OnSignalLoss.Retreat:
                                 if( !spline.Spline.Closed )
-                                    targetVelocity = -speed;
+                                {
+                                    int knotSpan = spline.Spline.Count - 1;
+                                    float homeT = knotSpan > 0 ? ( float ) _homeKnotIndex / knotSpan : 0f;
+                                    float homeDistance = homeT * totalLength;
+
+                                    float distanceToHome = homeDistance - _currentDistance;
+                                    float directionToHome = Mathf.Sign( distanceToHome );
+
+                                    float stoppingDistance = (_currentSpeed * _currentSpeed) / (2f * DecelRate);
+                                    if( Mathf.Abs( distanceToHome ) <= stoppingDistance )
+                                    {
+                                        targetVelocity = 0f;
+                                    }
+                                    else
+                                    {
+                                        targetVelocity = speed * directionToHome;
+                                    }
+                                }
+
                                 break;
                             default: break;
                         }
