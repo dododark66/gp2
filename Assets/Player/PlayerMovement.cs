@@ -208,7 +208,7 @@ public class PlayerMovement : MonoBehaviour
         if( rb.linearVelocity.magnitude < airControlClampValue )
         {
             float maxAccel = airAcceleration * Time.fixedDeltaTime;
-            moveDir = moveDir.normalized * moveSpeed;
+            moveDir = moveDir.normalized * tempSpeed;
             Vector3 desired = Vector3.ProjectOnPlane( moveDir - rb.linearVelocity, Vector3.up );
             Vector3 accelVec = Vector3.ClampMagnitude( desired, maxAccel );
             rb.linearVelocity += new Vector3( accelVec.x, 0.0f, accelVec.z );
@@ -272,6 +272,7 @@ public class PlayerMovement : MonoBehaviour
         Ray ray = new Ray( playerModel.transform.position - new Vector3( 0, 0.5f, 0 ), Vector3.up );
         if( Physics.SphereCast( ray, 0.4f, out var hit, 1.0f ) )
         {
+            tempSpeed = crouchSpeed;
             return false;
         }
 
