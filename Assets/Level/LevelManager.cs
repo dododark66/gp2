@@ -8,5 +8,5 @@ public class LevelManager : Singleton<LevelManager>
     [ SerializeField, AssetsOnly ]
     List<GameObject> m_levelPrefabs = new();
 
-    
+
 }
