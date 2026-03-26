@@ -74,9 +74,21 @@ namespace Tooling.Conductors
 
         public bool IsPowered { get; private set; }
 
-        public void SetPowerSuppressed( bool isSuppressed )
+        public void SetPowerSuppressed( bool suppressed )
         {
-            _powerSuppressed = isSuppressed;
+            _powerSuppressed = suppressed;
+
+            var influenceChild = transform.Find( "InfluenceArea" );
+            if( influenceChild is not null )
+                influenceChild.gameObject.SetActive( !suppressed );
+
+            if( !suppressed ) return;
+            foreach( var other in _touching )
+            {
+                other.ForceDisconnectFrom( this );
+                _touching.Clear();
+                IsPowered = false;
+            }
         }
 
         private readonly HashSet<Conductor> _touching = new();
@@ -321,28 +333,22 @@ namespace Tooling.Conductors
             _staticLinks.Remove( conductor );
         }
 
-        public void SetPowered( bool powered )
-        {
-            IsPowered = _powerSuppressed ? false : powered;
-        }
+        public void SetPowered( bool powered ) => IsPowered = powered;
 
         private void OnCollisionStay( Collision collision )
         {
-            if( _powerSuppressed ) return;
             if( collision.gameObject.TryGetComponent<Conductor>( out var other ) )
                 _touching.Add( other );
         }
 
         private void OnCollisionExit( Collision collision )
         {
-            if( _powerSuppressed ) return;
             if( collision.gameObject.TryGetComponent<Conductor>( out var other ) )
                 _touching.Remove( other );
         }
 
         private void OnTriggerStay( Collider other )
         {
-            if( _powerSuppressed ) return;
             var conductor = other.GetComponent<Conductor>()
                             ?? other.GetComponentInParent<Conductor>();
             if( conductor is not null && conductor != this )
@@ -351,7 +357,6 @@ namespace Tooling.Conductors
 
         private void OnTriggerExit( Collider other )
         {
-            if( _powerSuppressed ) return;
             var conductor = other.GetComponent<Conductor>()
                             ?? other.GetComponentInParent<Conductor>();
             if( conductor is not null && conductor != this )
