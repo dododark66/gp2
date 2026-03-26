@@ -1,10 +1,11 @@
-﻿using Sirenix.OdinInspector;
+﻿using System.Collections;
+using Sirenix.OdinInspector;
 using Tooling.SignalLogic.SignalTypes;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Tooling.Gates
 {
+    [ RequireComponent( typeof(Animator) ) ]
     public class Gate : SignalReceiver
     {
         [ Title( "Configuration" ) ]
@@ -12,20 +13,18 @@ namespace Tooling.Gates
         [ InlineEditor ]
         public GateConfig gateConfig;
 
-        [ Title( "Movement" ) ]
-        [ SerializeField ]
-        private Vector3 openTo;
-
-        [ SerializeField ]
-        private float moveSpeed = 2f;
-
-        private Vector3 _closedPosition;
-        private Vector3 _openPosition;
+        private Animator _animator;
+        private static readonly int OpenAnimator = Animator.StringToHash( "Open" );
+        private static readonly int ReactAnimator = Animator.StringToHash( "React" );
+        private static readonly int OpenSpeed = Animator.StringToHash( "OpenSpeed" );
+        private static readonly int CloseSpeed = Animator.StringToHash( "CloseSpeed" );
 
         private void Start()
         {
-            _closedPosition = transform.position;
-            _openPosition = _closedPosition + openTo;
+            _animator = GetComponent<Animator>();
+            if( gateConfig == null ) return;
+            _animator.SetFloat( OpenSpeed, gateConfig.openSpeed );
+            _animator.SetFloat( CloseSpeed, gateConfig.closeSpeed );
         }
 
         private bool EvaluateBehaviour( GateBehaviour behaviour ) => behaviour switch
@@ -36,6 +35,18 @@ namespace Tooling.Gates
             null => false,
             _ => false
         };
+
+        public void DoorReact()
+        {
+            _animator.SetBool( ReactAnimator, true );
+            StartCoroutine( ResetDoorReact() );
+        }
+
+        private IEnumerator ResetDoorReact()
+        {
+            yield return null;
+            _animator.SetBool( ReactAnimator, false );
+        }
 
         protected override void OnSignalUpdate()
         {
@@ -51,8 +62,7 @@ namespace Tooling.Gates
                 _ => false
             };
 
-            var targetPos = shouldOpen ? _openPosition : _closedPosition;
-            transform.position = Vector3.Lerp( transform.position, targetPos, Time.deltaTime * moveSpeed );
+            _animator.SetBool( OpenAnimator, shouldOpen );
         }
     }
 }
