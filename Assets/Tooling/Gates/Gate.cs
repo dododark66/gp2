@@ -22,14 +22,12 @@ namespace Tooling.Gates
         private void Start()
         {
             _animator = GetComponent<Animator>();
-            if( gateConfig != null )
-            {
-                float openClipDuration = GetClipDuration( "DoorOpen" );
-                float closeClipDuration = GetClipDuration( "DoorClose" );
+            if( gateConfig == null ) return;
+            var openClipDuration = GetClipDuration( "Open" );
+            var closeClipDuration = GetClipDuration( "Close" );
 
-                _animator.SetFloat( OpenSpeed, openClipDuration / gateConfig.openSpeed );
-                _animator.SetFloat( CloseSpeed, closeClipDuration / gateConfig.openSpeed );
-            }
+            _animator.SetFloat( OpenSpeed, openClipDuration / gateConfig.openSpeed );
+            _animator.SetFloat( CloseSpeed, closeClipDuration / gateConfig.openSpeed );
         }
 
         private bool EvaluateBehaviour( GateBehaviour behaviour ) => behaviour switch
