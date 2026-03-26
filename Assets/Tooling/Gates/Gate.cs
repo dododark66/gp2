@@ -30,8 +30,8 @@ namespace Tooling.Gates
 
         private bool EvaluateBehaviour( GateBehaviour behaviour ) => behaviour switch
         {
-            HoldGateBehaviour => AnyActive,
-            PermaOpenGateBehaviour => AnyActive,
+            WhileSignaledBehaviour => AnyActive,
+            SignaledOnceBehaviour => AnyActive,
             TimedGateBehaviour => AnyActive,
             null => false,
             _ => false
@@ -43,8 +43,8 @@ namespace Tooling.Gates
 
             var shouldOpen = gateConfig.gateBehaviour switch
             {
-                HoldGateBehaviour => AnyActive,
-                PermaOpenGateBehaviour => AnyActive,
+                WhileSignaledBehaviour => AnyActive,
+                SignaledOnceBehaviour => AnyActive,
                 TimedGateBehaviour => AnyActive,
                 MultiSignalGateBehaviour multi => ActiveInputCount >= multi.requiredSignals
                                                   && EvaluateBehaviour( multi.ThenBehaveAs ),

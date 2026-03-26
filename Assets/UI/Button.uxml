@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss?fileID=7433441132597879392&amp;guid=8bf226e10f1e53443add3fc1d83a78d2&amp;type=3#Theme"/>
+    <ui:Button text="" name="rootButton" class="menu-button-base" style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-bottom: 0; height: 100%; padding-bottom: 8px; flex-basis: 0;">
+        <ui:Image name="leftBracket" source="project://database/Assets/UI/Text.aseprite?fileID=-781209054648108216&amp;guid=21ec3a94d10bb7a488fdde1cbcb686e3&amp;type=3#Bracket" scale-mode="StretchToFill" style="width: 5%; flex-basis: 5%; flex-shrink: 0;"/>
+        <ui:Label text="Label" name="content" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; flex-grow: 1; font-size: 58px; color: rgb(255, 255, 255);"/>
+        <ui:Image name="rightBracket" source="project://database/Assets/UI/Text.aseprite?fileID=-781209054648108216&amp;guid=21ec3a94d10bb7a488fdde1cbcb686e3&amp;type=3#Bracket" scale-mode="StretchToFill" style="scale: -1 1; width: 5%; flex-basis: 5%; flex-shrink: 0;"/>
+    </ui:Button>
+</ui:UXML>
