@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2f59ea792a934e0d8a0c4cb2fac1565c, type: 3}
-  m_Name: holdGate1SO
+  m_Name: holdGateDefOpenSO
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.Gates.GateConfig
   serializationData:
     SerializedFormat: 2
@@ -27,5 +27,6 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+  openByDefault: 1
   openSpeed: 1
-  closeSpeed: 7
+  closeSpeed: 1
