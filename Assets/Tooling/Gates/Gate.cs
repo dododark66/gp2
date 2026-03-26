@@ -22,6 +22,7 @@ namespace Tooling.Gates
         private void Start()
         {
             _animator = GetComponent<Animator>();
+            _animator.SetBool( OpenAnimator, gateConfig != null && gateConfig.openByDefault );
             if( gateConfig == null ) return;
             var openClipDuration = GetClipDuration( "Open" );
             var closeClipDuration = GetClipDuration( "Close" );
@@ -64,6 +65,9 @@ namespace Tooling.Gates
                                                   && EvaluateBehaviour( multi.ThenBehaveAs ),
                 _ => false
             };
+            
+            if(gateConfig.openByDefault)
+                shouldOpen = !shouldOpen;
 
             _animator.SetBool( OpenAnimator, shouldOpen );
         }
