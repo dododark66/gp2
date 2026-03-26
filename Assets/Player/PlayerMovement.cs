@@ -89,10 +89,15 @@ public class PlayerMovement : MonoBehaviour
     private LayerMask layerMask;
     private RaycastHit groundedHit;
     private bool activateAugment;
+    public bool onPlatform;
+    private GameObject platform;
+    private Vector3 platformLastPos;
+    private Vector3 platformVel;
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
         layerMask = LayerMask.GetMask("HeldObject");
+        platformLastPos = Vector3.zero;
     }
 
     public void SetupGrab()
@@ -141,11 +146,20 @@ public class PlayerMovement : MonoBehaviour
 
         if( jumped && grounded )
         {
-            rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
+            if( onPlatform )
+            {
+                rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, 0.0f, rb.linearVelocity.z + platformVel.z );
+            }
+            else
+            {
+                rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
+            }
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce, 0.0f );
             rb.AddForce( jumpVec );
             jumped = false;
         }
+
+       
         
         if( grounded )
         {
@@ -157,7 +171,11 @@ public class PlayerMovement : MonoBehaviour
             rb.useGravity = true;
             airMove();
         }
-
+        if( onPlatform && grounded )
+        {
+            moveOnPlatform();
+            Debug.Log( rb.linearVelocity.magnitude );
+        }
         transform.rotation = playerModel.rotation;
     }
 
@@ -209,11 +227,35 @@ public class PlayerMovement : MonoBehaviour
             groundedHit = hit;
             if( Vector3.Dot( groundNormal, Vector3.up ) < 0.5f )
                 return false;
+            if( hit.collider.CompareTag( "Platform" ) )
+            {
+                platform = hit.transform.gameObject;
+                onPlatform = true;
+            }
+            else
+            {
+                platform = null;
+                platformLastPos = Vector3.zero;
+                onPlatform = false;
+            }
             
             return true;
-            
         }
+        platform = null;
+        platformLastPos = Vector3.zero;
+        onPlatform = false;
         return false;
+    }
+
+    private void moveOnPlatform()
+    {
+        if( platformLastPos == Vector3.zero )
+            platformLastPos = platform.transform.position;
+        Vector3 platformDelta = platform.transform.position - platformLastPos;
+        platformVel = platformDelta / Time.fixedDeltaTime;
+        platformLastPos = platform.transform.position;
+        
+        rb.MovePosition( rb.position + platformDelta );
     }
 
     public void setActive( bool active )

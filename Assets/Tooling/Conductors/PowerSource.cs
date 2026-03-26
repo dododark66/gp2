@@ -11,6 +11,10 @@ namespace Tooling.Conductors
         private void Awake()
         {
             _conductor = GetComponent<Conductor>();
+        }
+
+        private void OnEnable()
+        {
             ElectricityManager.Instance.RegisterPowerSource( this );
         }
 

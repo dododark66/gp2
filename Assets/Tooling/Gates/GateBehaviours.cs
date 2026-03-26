@@ -29,12 +29,12 @@ namespace Tooling.Gates
     }
 
     [ Serializable ]
-    public class HoldGateBehaviour : GateBehaviour
+    public class WhileSignaledBehaviour : GateBehaviour
     {
     }
 
     [ Serializable ]
-    public class PermaOpenGateBehaviour : GateBehaviour
+    public class SignaledOnceBehaviour : GateBehaviour
     {
     }
 }

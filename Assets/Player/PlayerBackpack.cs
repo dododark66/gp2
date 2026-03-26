@@ -101,21 +101,22 @@ public class PlayerBackpack : MonoBehaviour
         current.isKinematic = false;
         if( current == player.other.rb )
         {
-            player.other.grab.canGrab = true;
+            player.other.grab.canGrab = false;
             player.other.thisPlayerBackpacked = false;
             player.other.playerColl.enabled = true;
             player.other.conductorColl.enabled = true;
+            player.other.playerColl.gameObject.layer = player.grab.heldObjectLayer;
         }
         else
         {
             current.GetComponent<Collider>().enabled = true;
+            current.gameObject.layer = player.grab.heldObjectLayer;
         }
         if( player.currentEquipped )
         {
             player.currentEquipped.UnEquip();
         }
         
-        current.gameObject.layer = player.grab.heldObjectLayer;
         Transform child = current.transform.Find( "InfluenceArea" );
         if( child is not null )
         {

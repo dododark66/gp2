@@ -1,8 +1,9 @@
 ﻿using System;
-using Sirenix.Serialization;
 using Sirenix.OdinInspector;
+using Sirenix.Serialization;
+using UnityEngine;
 
-namespace Tooling.Platforms
+namespace Tooling.MovingPlatform
 {
     [ Serializable ]
     public abstract class PlatformBehaviour
@@ -10,7 +11,7 @@ namespace Tooling.Platforms
     }
 
     [ Serializable ]
-    public class PersistentSignalBehaviour : PlatformBehaviour
+    public class WhileSignaledBehaviour : PlatformBehaviour
     {
         public enum OnSignalLoss
         {
@@ -20,6 +21,9 @@ namespace Tooling.Platforms
 
         [ OdinSerialize ]
         public OnSignalLoss onSignalLoss;
+
+        [ HideInInspector ]
+        public bool movingForward;
     }
 
     [ Serializable ]
