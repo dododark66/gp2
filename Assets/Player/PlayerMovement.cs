@@ -165,8 +165,8 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce( jumpVec );
             jumped = false;
         }
-
-        if( crouch )
+        
+        if( crouch)
         {
             playerColl.height = 1.5f;
             playerColl.center = new Vector3( playerColl.center.x, -0.25f, playerColl.center.z );
@@ -222,7 +222,7 @@ public class PlayerMovement : MonoBehaviour
         
         moveDir.y = 0.0f; 
         
-        if( crouch )
+        if( crouch || !headCheck() )
         {
             tempSpeed = crouchSpeed;
         }
