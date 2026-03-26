@@ -128,7 +128,7 @@ MonoBehaviour:
   jumpForce: 300
   forwardForce: 5
   upwardsForce: 12
-  airControlClampValue: 0
+  airControlClampValue: 10
   rb: {fileID: 4126571056075283733}
   playerModel: {fileID: 0}
   cameraPosition: {fileID: 0}
@@ -145,6 +145,7 @@ MonoBehaviour:
   backPack: {fileID: 0}
   currentEquipped: {fileID: 0}
   thisPlayerBackpacked: 0
+  onPlatform: 0
 --- !u!114 &2451877381695928533
 MonoBehaviour:
   m_ObjectHideFlags: 0
