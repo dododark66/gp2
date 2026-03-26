@@ -124,7 +124,7 @@ MonoBehaviour:
   moveSpeed: 5
   acceleration: 30
   airAcceleration: 15
-  sprintSpeed: 5
+  crouchSpeed: 2.5
   jumpForce: 300
   forwardForce: 5
   upwardsForce: 12
@@ -134,7 +134,7 @@ MonoBehaviour:
   cameraPosition: {fileID: 0}
   playerColl: {fileID: 0}
   conductorColl: {fileID: 6492644074249117806}
-  sprinting: 0
+  crouch: 0
   jumped: 0
   attach: 0
   detach: 0
@@ -144,7 +144,7 @@ MonoBehaviour:
   backPackPos: {fileID: 0}
   backPack: {fileID: 0}
   currentEquipped: {fileID: 0}
-  thisPlayerBackpacked: 0
+  thisPlayerSwitchable: 0
   onPlatform: 0
 --- !u!114 &2451877381695928533
 MonoBehaviour:

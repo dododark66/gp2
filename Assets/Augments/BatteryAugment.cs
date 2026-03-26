@@ -12,20 +12,26 @@ public class BatteryAugment : AugmentBase
         powerSource = GetComponent<PowerSource>();
         conductor = GetComponent<Conductor>();
         powerSource.enabled = false;
-        conductor.useInfluence = false;
+        conductor.SetPowerSuppressed( true );
     }
 
     // Update is called once per frame
     void Update()
     {
         powerSource.enabled = isActive;
-        conductor.useInfluence = isActive;
+        conductor.SetPowerSuppressed( !isActive );
     }
 
     public override void UnEquip()
     {
         base.UnEquip();
-        conductor.useInfluence = false;
+        conductor.SetPowerSuppressed( true );
         powerSource.enabled = false;
+    }
+
+    public override void Equip( PlayerMovement newOwner )
+    {
+        base.Equip(newOwner);
+        conductor.SetPowerSuppressed( false );
     }
 }

@@ -22,7 +22,7 @@ public class PlayerMovement : MonoBehaviour
     private float airAcceleration;
 
     [ SerializeField ]
-    private float sprintSpeed;
+    private float crouchSpeed;
 
     [ SerializeField ]
     private float jumpForce;
@@ -53,7 +53,7 @@ public class PlayerMovement : MonoBehaviour
 
     [ Header( "Debug" ) ]
     [ ReadOnly ]
-    public bool sprinting;
+    public bool crouch;
 
     [ ReadOnly ]
     public bool jumped;
@@ -87,7 +87,7 @@ public class PlayerMovement : MonoBehaviour
     public bool thisPlayerSwitchable;
 
     public bool onPlatform;
-    public bool crouch;
+    
     
     private LayerMask layerMask;
     private RaycastHit groundedHit;
@@ -222,9 +222,9 @@ public class PlayerMovement : MonoBehaviour
         
         moveDir.y = 0.0f; 
         
-        if( sprinting )
+        if( crouch )
         {
-            tempSpeed = sprintSpeed;
+            tempSpeed = crouchSpeed;
         }
         else
         {
@@ -269,8 +269,8 @@ public class PlayerMovement : MonoBehaviour
 
     private bool headCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position, Vector3.up );
-        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.5f ) )
+        Ray ray = new Ray( playerModel.transform.position - new Vector3( 0, 0.5f, 0 ), Vector3.up );
+        if( Physics.SphereCast( ray, 0.4f, out var hit, 1.0f ) )
         {
             return false;
         }
@@ -314,9 +314,6 @@ public class PlayerMovement : MonoBehaviour
         m_input.actions[ "Jump" ].performed += onJump;
         m_input.actions[ "Jump" ].canceled += onJump;
 
-        m_input.actions[ "Sprint" ].performed += onSprint;
-        m_input.actions[ "Sprint" ].canceled += onSprint;
-
         m_input.actions[ "Attach" ].performed += onAttach;
         m_input.actions[ "Attach" ].canceled += onAttach;
 
@@ -346,9 +343,6 @@ public class PlayerMovement : MonoBehaviour
         m_input.actions[ "Jump" ].performed -= onJump;
         m_input.actions[ "Jump" ].canceled -= onJump;
         
-        m_input.actions[ "Sprint" ].performed -= onSprint;
-        m_input.actions[ "Sprint" ].canceled -= onSprint;
-        
         m_input.actions[ "Attach" ].performed -= onAttach;
         m_input.actions[ "Attach" ].canceled -= onAttach;
 
@@ -368,11 +362,6 @@ public class PlayerMovement : MonoBehaviour
     public void onMove( InputAction.CallbackContext ctx )
     {
         inputDir = new Vector3( ctx.ReadValue<Vector2>().x, 0.0f, ctx.ReadValue<Vector2>().y );
-    }
-
-    public void onSprint( InputAction.CallbackContext ctx )
-    {
-        sprinting = ctx.ReadValueAsButton();
     }
 
     public void onJump( InputAction.CallbackContext ctx )

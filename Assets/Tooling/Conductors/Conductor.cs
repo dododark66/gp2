@@ -323,7 +323,7 @@ namespace Tooling.Conductors
 
         public void SetPowered( bool powered )
         {
-            IsPowered = !_powerSuppressed && powered;
+            IsPowered = _powerSuppressed ? false : powered;
         }
 
         private void OnCollisionStay( Collision collision )
