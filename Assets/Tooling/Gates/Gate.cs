@@ -1,4 +1,5 @@
-﻿using Sirenix.OdinInspector;
+﻿using System.Collections;
+using Sirenix.OdinInspector;
 using Tooling.SignalLogic.SignalTypes;
 using UnityEngine;
 
@@ -13,18 +14,21 @@ namespace Tooling.Gates
         public GateConfig gateConfig;
 
         private Animator _animator;
-        private static readonly int NormalizedTimeHash = Animator.StringToHash( "OpenCloseBlend" );
-        private static readonly int ReactTriggerHash = Animator.StringToHash( "ReactTrigger" );
-
-        private float _currentNormalizedTime;
-        private bool _isSignaledToOpen;
+        private static readonly int OpenAnimator = Animator.StringToHash( "Open" );
+        private static readonly int ReactAnimator = Animator.StringToHash( "React" );
+        private static readonly int OpenSpeed = Animator.StringToHash( "OpenSpeed" );
+        private static readonly int CloseSpeed = Animator.StringToHash( "CloseSpeed" );
 
         private void Start()
         {
             _animator = GetComponent<Animator>();
+            _animator.SetBool( OpenAnimator, gateConfig != null && gateConfig.openByDefault );
             if( gateConfig == null ) return;
-            _currentNormalizedTime = gateConfig.openByDefault ? 0.5f : 0f;
-            _animator.SetFloat( NormalizedTimeHash, _currentNormalizedTime );
+            var openClipDuration = GetClipDuration( "Open" );
+            var closeClipDuration = GetClipDuration( "Close" );
+
+            _animator.SetFloat( OpenSpeed, openClipDuration / gateConfig.openSpeed );
+            _animator.SetFloat( CloseSpeed, closeClipDuration / gateConfig.openSpeed );
         }
 
         private bool EvaluateBehaviour( GateBehaviour behaviour ) => behaviour switch
@@ -38,14 +42,21 @@ namespace Tooling.Gates
 
         public void DoorReact()
         {
-            _animator?.SetTrigger( ReactTriggerHash );
+            _animator.SetBool( ReactAnimator, true );
+            StartCoroutine( ResetDoorReact() );
+        }
+
+        private IEnumerator ResetDoorReact()
+        {
+            yield return null;
+            _animator.SetBool( ReactAnimator, false );
         }
 
         protected override void OnSignalUpdate()
         {
             if( gateConfig?.gateBehaviour == null ) return;
 
-            _isSignaledToOpen = gateConfig.gateBehaviour switch
+            var shouldOpen = gateConfig.gateBehaviour switch
             {
                 WhileSignaledBehaviour => AnyActive,
                 SignaledOnceBehaviour => AnyActive,
@@ -54,33 +65,19 @@ namespace Tooling.Gates
                                                   && EvaluateBehaviour( multi.ThenBehaveAs ),
                 _ => false
             };
+            
+            if(gateConfig.openByDefault)
+                shouldOpen = !shouldOpen;
+
+            _animator.SetBool( OpenAnimator, shouldOpen );
         }
 
-        private void Update()
+        private float GetClipDuration( string clipName )
         {
-            if( gateConfig == null ) return;
-
-            var shouldBeOpen = gateConfig.openByDefault ? !_isSignaledToOpen : _isSignaledToOpen;
-
-            float targetTime;
-            float travelSpeed;
-
-            if( shouldBeOpen )
-            {
-                if( _currentNormalizedTime >= 1f )
-                    _currentNormalizedTime = 0f;
-
-                targetTime = 0.5f;
-                travelSpeed = 0.5f / Mathf.Max( gateConfig.openSpeed, 0.001f );
-            }
-            else
-            {
-                targetTime = _currentNormalizedTime < 0.5f ? 0f : 1f;
-                travelSpeed = 0.5f / Mathf.Max( gateConfig.closeSpeed, 0.001f );
-            }
-
-            _currentNormalizedTime = Mathf.MoveTowards( _currentNormalizedTime, targetTime, travelSpeed * Time.deltaTime );
-            _animator.SetFloat( NormalizedTimeHash, _currentNormalizedTime );
+            foreach( var clip in _animator.runtimeAnimatorController.animationClips )
+                if( clip.name == clipName )
+                    return clip.length;
+            return 0f;
         }
     }
 }
