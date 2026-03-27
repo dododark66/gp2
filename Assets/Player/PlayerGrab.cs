@@ -164,7 +164,6 @@ public class PlayerGrab : MonoBehaviour
                 return;
             grabbedObject = player.other.rb;
             player.other.grab.canGrab = false;
-            player.other.conductorColl.enabled = false;
             grabbedObjectColl = player.other.playerColl;
             grabbedObjectColl.gameObject.layer = heldObjectLayer;
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;

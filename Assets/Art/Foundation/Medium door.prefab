@@ -106,9 +106,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2834033841324634914}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1636851942188905618}
     - targetCorrespondingSourceObject: {fileID: -1418236722947599238, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7738831403739744925}
@@ -132,10 +129,22 @@ PrefabInstance:
       addedObject: {fileID: 1579962641987400064}
     - targetCorrespondingSourceObject: {fileID: -3568125556563837156, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6914714204589398615}
+      addedObject: {fileID: 8503763587456856728}
+    - targetCorrespondingSourceObject: {fileID: -3568125556563837156, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2102889885562799372}
+    - targetCorrespondingSourceObject: {fileID: -3568125556563837156, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 156140076250432148}
     - targetCorrespondingSourceObject: {fileID: 8891818365996116047, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3258156107303448395}
+      addedObject: {fileID: 2529384408539918861}
+    - targetCorrespondingSourceObject: {fileID: 8891818365996116047, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 391282942523359065}
+    - targetCorrespondingSourceObject: {fileID: 8891818365996116047, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5019116810897610398}
   m_SourcePrefab: {fileID: 100100000, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
 --- !u!1 &1146001747701924289 stripped
 GameObject:
@@ -265,28 +274,9 @@ MonoBehaviour:
     SerializationNodes: []
   _inputs: []
   gateConfig: {fileID: 0}
---- !u!64 &1636851942188905618
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2444564591143396919}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  jamDelay: 0.05
+  reactWhenJammed: 0
+  reactionTimer: 0.5
 --- !u!1 &4718882269473787676 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1418236722947599238, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
@@ -344,8 +334,35 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8891818365996116047, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
   m_PrefabInstance: {fileID: 3255468502442875750}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &3258156107303448395
-BoxCollider:
+--- !u!54 &2529384408539918861
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218251639928304425}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!64 &391282942523359065
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -362,16 +379,56 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.13900742, y: 1.7147152, z: 3.1158547}
-  m_Center: {x: 0.47221875, y: 0.9645513, z: -2}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3124626624513456292, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+--- !u!114 &5019116810897610398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218251639928304425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04b0342a4c2848afa06ec34e8a73be1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tooling.Gates.GateDoorHalf
 --- !u!1 &7158128477777978490 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3568125556563837156, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
   m_PrefabInstance: {fileID: 3255468502442875750}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &6914714204589398615
-BoxCollider:
+--- !u!54 &8503763587456856728
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7158128477777978490}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
+--- !u!64 &2102889885562799372
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -388,9 +445,22 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.25040966, y: 2.1209757, z: 3.018966}
-  m_Center: {x: 0.46816316, y: 2.2060823, z: -1.9999999}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5508164220619222059, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+--- !u!114 &156140076250432148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7158128477777978490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04b0342a4c2848afa06ec34e8a73be1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tooling.Gates.GateDoorHalf
 --- !u!1 &7775135843377426788 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5101289201391872514, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
