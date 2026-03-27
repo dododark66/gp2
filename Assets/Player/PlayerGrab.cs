@@ -1,4 +1,4 @@
-using System;
+
 using Interactable;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -164,6 +164,7 @@ public class PlayerGrab : MonoBehaviour
                 return;
             grabbedObject = player.other.rb;
             player.other.grab.canGrab = false;
+            player.other.thisPlayerSwitchable = false;
             grabbedObjectColl = player.other.playerColl;
             grabbedObjectColl.gameObject.layer = heldObjectLayer;
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
@@ -186,7 +187,8 @@ public class PlayerGrab : MonoBehaviour
         {
             player.other.grab.canGrab = true;
             player.other.conductorColl.enabled = true;
-            grabbedObjectColl.gameObject.layer = playerLayer;
+            player.other.thisPlayerSwitchable = true;
+            player.other.playerColl.gameObject.layer = playerLayer;
             Transform child = grabbedObject.transform.Find( "InfluenceArea" );
             if( child is not null )
             {

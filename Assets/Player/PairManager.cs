@@ -3,7 +3,8 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PairManager : MonoBehaviour
+[ RequireComponent( typeof(PlayerCamera) ) ]
+public class PairManager : Singleton<PairManager>
 {
     [ Header( "References" ) ]
     [ SerializeField, AssetsOnly ]
@@ -22,9 +23,14 @@ public class PairManager : MonoBehaviour
     [ SerializeField ]
     private AnimationCurve swapCurve = AnimationCurve.EaseInOut( 0, 0, 1, 1 );
 
-    [SerializeField]
+    [ SerializeField ]
     private Transform spawnpoint1, spawnpoint2;
 
+    [ Header( "Settings" ) ]
+    [ SerializeField ]
+    private bool autoSpawnPlayers = true;
+
+    [ Header( "Debug" ) ]
     [ ReadOnly ]
     public PlayerMovement activePlayer;
 
@@ -48,42 +54,63 @@ public class PairManager : MonoBehaviour
         playerCamera = GetComponent<PlayerCamera>();
         playerCamera.BindPlayerInput( playerInput );
 
+        if( autoSpawnPlayers )
+        {
+            SpawnPlayers();
+        }
+
         mainCamera = Camera.main;
+    }
 
-        GameObject playerA = Instantiate( m_playerPrefab, spawnpoint1.position, Quaternion.identity );
-        GameObject playerB = Instantiate( m_playerPrefab, spawnpoint2.position, Quaternion.identity );
+    void Update()
+    {
+        if( pressed )
+        {
+            pressed = false;
+            swap();
+        }
 
+        if( activePlayer && activePlayer.backPack.playerDeployed )
+        {
+            activePlayer.backPack.playerDeployed = false;
+            swap();
+        }
+    }
+
+    public void SpawnPlayers()
+    {
+        GameObject playerA = Instantiate( m_playerPrefab, spawnpoint1 ? spawnpoint1.position : new Vector3(),
+            Quaternion.identity );
         PlayerBodySpawner playerABodySpawner = playerA.GetComponent<PlayerBodySpawner>();
-        PlayerBodySpawner playerBBodySpawner = playerB.GetComponent<PlayerBodySpawner>();
-
         playerABodySpawner.m_model = m_playerModelA;
-        playerBBodySpawner.m_model = m_playerModelB;
-
         playerABodySpawner.SpawnBody();
-        playerBBodySpawner.SpawnBody();
-
         PlayerBodyRefs playerABodyRefs = playerA.GetComponentInChildren<PlayerBodyRefs>();
+
+        GameObject playerB = Instantiate( m_playerPrefab, spawnpoint2 ? spawnpoint2.position : new Vector3(),
+            Quaternion.identity );
+        PlayerBodySpawner playerBBodySpawner = playerB.GetComponent<PlayerBodySpawner>();
+        playerBBodySpawner.m_model = m_playerModelB;
+        playerBBodySpawner.SpawnBody();
         PlayerBodyRefs playerBBodyRefs = playerB.GetComponentInChildren<PlayerBodyRefs>();
 
         activePlayer = playerA.GetComponent<PlayerMovement>();
         inactivePlayer = playerB.GetComponent<PlayerMovement>();
-        
-
 
         activePlayer.cameraPosition = playerABodyRefs.m_cameraPosition.transform;
-        inactivePlayer.cameraPosition = playerBBodyRefs.m_cameraPosition.transform;
         activePlayer.playerModel = playerABodyRefs.m_body.transform;
-        inactivePlayer.playerModel = playerBBodyRefs.m_body.transform;
-        activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<Collider>();
-        inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<Collider>();
+        activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<CapsuleCollider>();
         activePlayer.backPackPos = playerABodyRefs.m_backPack.transform;
-        inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
         activePlayer.other = inactivePlayer;
+
+        inactivePlayer.cameraPosition = playerBBodyRefs.m_cameraPosition.transform;
+        inactivePlayer.playerModel = playerBBodyRefs.m_body.transform;
+        inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<CapsuleCollider>();
+        inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
         inactivePlayer.other = activePlayer;
 
         activePlayer.SetupGrab();
         inactivePlayer.SetupGrab();
-        
+
         activePlayer.backPack = playerA.GetComponent<PlayerBackpack>();
         inactivePlayer.backPack = playerB.GetComponent<PlayerBackpack>();
 
@@ -95,21 +122,6 @@ public class PairManager : MonoBehaviour
         playerCamera.playerRotation = activePlayer.playerModel;
 
         AttachInstant( activePlayer );
-    }
-
-    void Update()
-    {
-        if( pressed )
-        {
-            pressed = false;
-            swap();
-        }
-
-        if( activePlayer.backPack.playerDeployed )
-        {
-            activePlayer.backPack.playerDeployed = false;
-            swap();
-        }
     }
 
     private void AttachInstant( PlayerMovement player )
@@ -125,14 +137,14 @@ public class PairManager : MonoBehaviour
 
     private void swap()
     {
-        if( isCameraTransitioning || inactivePlayer.thisPlayerBackpacked)
+        if( isCameraTransitioning || !inactivePlayer.thisPlayerSwitchable )
             return;
         PlayerMovement previousActive = activePlayer;
-        
+
         previousActive.setActive( false );
         activePlayer = inactivePlayer;
         inactivePlayer = previousActive;
-        activePlayer.BindPlayerInput( PlayerInputHolder.Instance.m_input);
+        activePlayer.BindPlayerInput( PlayerInputHolder.Instance.m_input );
 
         StartCoroutine( SwapCamera( previousActive, activePlayer ) );
     }
