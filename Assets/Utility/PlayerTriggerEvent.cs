@@ -1,0 +1,39 @@
+using System;
+using UnityEngine;
+using UnityEngine.Events;
+
+public class PlayerTriggerEvent : MonoBehaviour
+{
+    public UnityEvent<GameObject> m_onTriggerEnter = new();
+    public UnityEvent<GameObject> m_onTriggerStay = new();
+    public UnityEvent<GameObject> m_onTriggerExit = new();
+
+    private bool IsPlayer( GameObject _gameObject )
+    {
+        return _gameObject.CompareTag( "Player" );
+    }
+
+    private void OnTriggerEnter( Collider _other )
+    {
+        if( IsPlayer( _other.gameObject ) )
+        {
+            m_onTriggerEnter?.Invoke( _other.gameObject );
+        }
+    }
+
+    private void OnTriggerStay( Collider _other )
+    {
+        if( IsPlayer( _other.gameObject ) )
+        {
+            m_onTriggerStay?.Invoke( _other.gameObject );
+        }
+    }
+
+    private void OnTriggerExit( Collider _other )
+    {
+        if( IsPlayer( _other.gameObject ) )
+        {
+            m_onTriggerExit?.Invoke( _other.gameObject );
+        }
+    }
+}
