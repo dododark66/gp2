@@ -20,21 +20,21 @@ public class LevelManager : Singleton<LevelManager>
 
     int m_currentLevel = -1;
     Transform m_endAnchor;
+    SemaphoreSlim m_semaphore = new( 1, 1 );
 
     void Start()
     {
-        SpawnNextLevel();
-        SpawnNextLevel();
-        SpawnNextLevel();
+        for ( int i = 0; i < m_levelPrefabs.Count; i++ )
+        {
+            SpawnNextLevel();
+        }
     }
 
     public void SpawnNextLevel()
     {
-        SpawnLevel( m_currentLevel + 1 );
+        m_currentLevel++;
+        SpawnLevel( m_currentLevel );
     }
-
-
-    SemaphoreSlim m_semaphore = new(1, 1);
 
     public async void SpawnLevel( int _index )
     {
@@ -49,7 +49,7 @@ public class LevelManager : Singleton<LevelManager>
         }
         finally
         {
-            await Awaitable.WaitForSecondsAsync( 1f );
+            await Awaitable.WaitForSecondsAsync( 0.1f );
             m_semaphore.Release();
         }
     }
@@ -59,17 +59,14 @@ public class LevelManager : Singleton<LevelManager>
         try
         {
             GameObject[] result = await InstantiateAsync( _levelPrefab );
-            Debug.Log( result.Length );
+            result[ 0 ].name = $"Level {_index + 1}";
 
             PlaceLevelAtEnd( result[ 0 ] );
-            Debug.Log( _levelPrefab.name );
 
             LevelRefs levelRefs = result[ 0 ].GetComponent<LevelRefs>();
 
             m_spawnPoints[ 0 ] = levelRefs.m_firstSpawnPoint;
             m_spawnPoints[ 1 ] = levelRefs.m_secondSpawnPoint;
-
-            m_currentLevel = _index;
         }
         catch( Exception e )
         {
@@ -83,11 +80,11 @@ public class LevelManager : Singleton<LevelManager>
 
         Transform startAnchor = levelRefs.m_startAnchor.transform;
 
-        _level.transform.SetParent( startAnchor );
-        _level.transform.SetLocalPositionAndRotation( Vector3.zero, startAnchor.rotation );
+        startAnchor.SetParent( null );
+        _level.transform.SetParent( startAnchor, true );
 
         startAnchor.SetParent( m_endAnchor );
-        startAnchor.SetLocalPositionAndRotation( Vector3.zero, m_endAnchor?.rotation ?? startAnchor.rotation );
+        startAnchor.SetLocalPositionAndRotation( Vector3.zero, startAnchor.rotation );
 
         _level.transform.SetParent( null );
         Destroy( startAnchor.gameObject );
