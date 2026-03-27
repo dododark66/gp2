@@ -59,14 +59,17 @@ public class LevelManager : Singleton<LevelManager>
         try
         {
             GameObject[] result = await InstantiateAsync( _levelPrefab );
-            result[ 0 ].name = $"Level {_index + 1}";
+            GameObject spawnedLevel = result[ 0 ];
+            spawnedLevel.name = $"Level {_index + 1}";
 
-            PlaceLevelAtEnd( result[ 0 ] );
+            PlaceLevelAtEnd( spawnedLevel );
 
-            LevelRefs levelRefs = result[ 0 ].GetComponent<LevelRefs>();
+            LevelRefs levelRefs = spawnedLevel.GetComponent<LevelRefs>();
 
             m_spawnPoints[ 0 ] = levelRefs.m_firstSpawnPoint;
             m_spawnPoints[ 1 ] = levelRefs.m_secondSpawnPoint;
+
+            OnLevelSpawned.Invoke( _index, spawnedLevel );
         }
         catch( Exception e )
         {
