@@ -137,7 +137,7 @@ public class PairManager : Singleton<PairManager>
 
     private void swap()
     {
-        if( isCameraTransitioning || !inactivePlayer.thisPlayerSwitchable)
+        if( isCameraTransitioning || !inactivePlayer.thisPlayerSwitchable )
             return;
         PlayerMovement previousActive = activePlayer;
 

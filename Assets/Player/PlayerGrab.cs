@@ -1,4 +1,4 @@
-using System;
+
 using Interactable;
 using Sirenix.OdinInspector;
 using UnityEngine;
