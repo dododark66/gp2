@@ -21,6 +21,8 @@ public class Singleton<T> : MonoBehaviour where T : Singleton<T>
         else
         {
             _instance = this as T;
+            transform.SetParent( null );
+            transform.position = new Vector3( 0f, 0f, 0f );
             DontDestroyOnLoad( gameObject );
         }
     }
