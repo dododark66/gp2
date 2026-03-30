@@ -1,4 +1,4 @@
-using System;
+
 using Interactable;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -164,7 +164,6 @@ public class PlayerGrab : MonoBehaviour
                 return;
             grabbedObject = player.other.rb;
             player.other.grab.canGrab = false;
-            player.other.conductorColl.enabled = false;
             player.other.thisPlayerSwitchable = false;
             grabbedObjectColl = player.other.playerColl;
             grabbedObjectColl.gameObject.layer = heldObjectLayer;
