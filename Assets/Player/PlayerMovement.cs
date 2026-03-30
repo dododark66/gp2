@@ -16,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
 
     [ SerializeField ]
     private float acceleration;
-    
+
     [ SerializeField ]
     private float airAcceleration;
 
@@ -56,9 +56,10 @@ public class PlayerMovement : MonoBehaviour
 
     [ ReadOnly ]
     public bool jumped;
-    
+
     [ ReadOnly ]
     public bool attach;
+
     [ ReadOnly ]
     public bool detach;
 
@@ -70,7 +71,8 @@ public class PlayerMovement : MonoBehaviour
     public PlayerMovement other;
 
     private float tempSpeed;
-    [ReadOnly]
+
+    [ ReadOnly ]
     public PlayerGrab grab;
 
     [ ReadOnly ]
@@ -82,7 +84,7 @@ public class PlayerMovement : MonoBehaviour
     [ ReadOnly ]
     public AugmentBase currentEquipped;
 
-    [ReadOnly]
+    [ ReadOnly ]
     public bool thisPlayerBackpacked;
 
     private Vector3 groundNormal;
@@ -93,10 +95,11 @@ public class PlayerMovement : MonoBehaviour
     private GameObject platform;
     private Vector3 platformLastPos;
     private Vector3 platformVel;
+
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
-        layerMask = LayerMask.GetMask("HeldObject");
+        layerMask = LayerMask.GetMask( "HeldObject", "Ignore Raycast" );
         platformLastPos = Vector3.zero;
     }
 
@@ -113,7 +116,7 @@ public class PlayerMovement : MonoBehaviour
 
         if( attach )
         {
-            if( grab.isHolding)
+            if( grab.isHolding )
             {
                 attach = false;
                 backPack.tryInsert( grab.grabbedObject );
@@ -133,14 +136,15 @@ public class PlayerMovement : MonoBehaviour
                 currentEquipped.Toggle();
             }
         }
-        
+
 
         if( detach )
         {
             if( backPack.occupied )
             {
                 detach = false;
-                backPack.Deploy( (playerModel.transform.forward * forwardForce) + (playerModel.transform.up *  upwardsForce) );
+                backPack.Deploy( (playerModel.transform.forward * forwardForce) +
+                                 (playerModel.transform.up * upwardsForce) );
             }
         }
 
@@ -148,19 +152,20 @@ public class PlayerMovement : MonoBehaviour
         {
             if( onPlatform )
             {
-                rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, 0.0f, rb.linearVelocity.z + platformVel.z );
+                rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, 0.0f,
+                    rb.linearVelocity.z + platformVel.z );
             }
             else
             {
                 rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
             }
+
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce, 0.0f );
             rb.AddForce( jumpVec );
             jumped = false;
         }
 
-       
-        
+
         if( grounded )
         {
             rb.useGravity = false;
@@ -171,20 +176,22 @@ public class PlayerMovement : MonoBehaviour
             rb.useGravity = true;
             airMove();
         }
+
         if( onPlatform && grounded )
         {
             moveOnPlatform();
             Debug.Log( rb.linearVelocity.magnitude );
         }
+
         transform.rotation = playerModel.rotation;
     }
 
     private void airMove()
     {
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
-        
+
         moveDir.y = 0.0f;
-        
+
         if( rb.linearVelocity.magnitude < airControlClampValue )
         {
             float maxAccel = airAcceleration * Time.fixedDeltaTime;
@@ -193,15 +200,14 @@ public class PlayerMovement : MonoBehaviour
             Vector3 accelVec = Vector3.ClampMagnitude( desired, maxAccel );
             rb.linearVelocity += new Vector3( accelVec.x, 0.0f, accelVec.z );
         }
-        
     }
 
     private void groundMove()
     {
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
-        
-        moveDir.y = 0.0f; 
-        
+
+        moveDir.y = 0.0f;
+
         if( sprinting )
         {
             tempSpeed = sprintSpeed;
@@ -210,8 +216,8 @@ public class PlayerMovement : MonoBehaviour
         {
             tempSpeed = moveSpeed;
         }
-        
-        moveDir = Vector3.ProjectOnPlane(moveDir, groundNormal).normalized * tempSpeed;
+
+        moveDir = Vector3.ProjectOnPlane( moveDir, groundNormal ).normalized * tempSpeed;
         float maxAcceleration = acceleration * Time.fixedDeltaTime;
         Vector3 accelerationVec = Vector3.ClampMagnitude( moveDir - rb.linearVelocity, maxAcceleration );
         rb.linearVelocity += accelerationVec;
@@ -220,7 +226,7 @@ public class PlayerMovement : MonoBehaviour
     private bool groundCheck()
     {
         Ray ray = new Ray( playerModel.transform.position, Vector3.down );
-        
+
         if( Physics.SphereCast( ray, 0.4f, out var hit, 0.5f, ~layerMask ) )
         {
             groundNormal = hit.normal;
@@ -238,9 +244,10 @@ public class PlayerMovement : MonoBehaviour
                 platformLastPos = Vector3.zero;
                 onPlatform = false;
             }
-            
+
             return true;
         }
+
         platform = null;
         platformLastPos = Vector3.zero;
         onPlatform = false;
@@ -254,14 +261,14 @@ public class PlayerMovement : MonoBehaviour
         Vector3 platformDelta = platform.transform.position - platformLastPos;
         platformVel = platformDelta / Time.fixedDeltaTime;
         platformLastPos = platform.transform.position;
-        
+
         rb.MovePosition( rb.position + platformDelta );
     }
 
     public void setActive( bool active )
     {
         isActivePlayer = active;
-        if(!active)
+        if( !active )
         {
             other.inputDir = inputDir;
             UnbindPlayerInput();
@@ -289,12 +296,11 @@ public class PlayerMovement : MonoBehaviour
 
         m_input.actions[ "Deploy" ].performed += onDeploy;
         m_input.actions[ "Deploy" ].canceled += onDeploy;
-        
+
         m_input.actions[ "Activate" ].performed += onActivate;
         m_input.actions[ "Activate" ].canceled += onActivate;
-        
-        grab.BindPlayerInput( m_input );
 
+        grab.BindPlayerInput( m_input );
     }
 
     public void UnbindPlayerInput()
@@ -309,10 +315,10 @@ public class PlayerMovement : MonoBehaviour
 
         m_input.actions[ "Jump" ].performed -= onJump;
         m_input.actions[ "Jump" ].canceled -= onJump;
-        
+
         m_input.actions[ "Sprint" ].performed -= onSprint;
         m_input.actions[ "Sprint" ].canceled -= onSprint;
-        
+
         m_input.actions[ "Attach" ].performed -= onAttach;
         m_input.actions[ "Attach" ].canceled -= onAttach;
 
@@ -321,7 +327,7 @@ public class PlayerMovement : MonoBehaviour
 
         m_input.actions[ "Activate" ].performed -= onActivate;
         m_input.actions[ "Activate" ].canceled -= onActivate;
-        
+
         grab.UnbindPlayerInput();
     }
 
