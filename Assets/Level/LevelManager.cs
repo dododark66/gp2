@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Sirenix.OdinInspector;
@@ -8,6 +9,10 @@ using UnityEngine.Events;
 
 public class LevelManager : Singleton<LevelManager>
 {
+    [ Space ]
+    [ SerializeField ]
+    bool m_spawnAllLevelsOnStart = false;
+
     [ Space ]
     [ SerializeField, AssetsOnly ]
     List<GameObject> m_levelPrefabs = new();
@@ -18,15 +23,19 @@ public class LevelManager : Singleton<LevelManager>
     [ HideInInspector ]
     public GameObject[] m_spawnPoints = new GameObject[ 2 ];
 
+    List<GameObject> m_spawnedLevels = new();
     int m_currentLevel = -1;
     Transform m_endAnchor;
-    SemaphoreSlim m_semaphore = new( 1, 1 );
+    SemaphoreSlim m_semaphore = new(1, 1);
 
     void Start()
     {
-        for ( int i = 0; i < m_levelPrefabs.Count; i++ )
+        if( m_spawnAllLevelsOnStart )
         {
-            SpawnNextLevel();
+            for( int i = 0; i < m_levelPrefabs.Count; i++ )
+            {
+                SpawnNextLevel();
+            }
         }
     }
 
@@ -49,9 +58,28 @@ public class LevelManager : Singleton<LevelManager>
         }
         finally
         {
-            await Awaitable.WaitForSecondsAsync( 0.1f );
             m_semaphore.Release();
         }
+    }
+
+    public void DespawnOldestLevel()
+    {
+        if( m_spawnedLevels.Count == 0 )
+        {
+            return;
+        }
+
+        GameObject level = m_spawnedLevels.First();
+        m_spawnedLevels.Remove( level );
+        if( level != null )
+        {
+            Destroy( level );
+        }
+    }
+
+    public Task WaitForSpawningFinished()
+    {
+        return m_semaphore.WaitAsync();
     }
 
     private async Task SpawnLevel( GameObject _levelPrefab, int _index )
@@ -69,6 +97,7 @@ public class LevelManager : Singleton<LevelManager>
             m_spawnPoints[ 0 ] = levelRefs.m_firstSpawnPoint;
             m_spawnPoints[ 1 ] = levelRefs.m_secondSpawnPoint;
 
+            m_spawnedLevels.Add( spawnedLevel );
             OnLevelSpawned.Invoke( _index, spawnedLevel );
         }
         catch( Exception e )
@@ -77,7 +106,7 @@ public class LevelManager : Singleton<LevelManager>
         }
     }
 
-    private void PlaceLevelAtEnd( GameObject _level, bool _destroyStartAnchor = false )
+    private void PlaceLevelAtEnd( GameObject _level )
     {
         LevelRefs levelRefs = _level.GetComponent<LevelRefs>();
 
