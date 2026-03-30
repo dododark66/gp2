@@ -100,12 +100,21 @@ public class PlayerMovement : MonoBehaviour
     private bool activateAugment;
     private bool currentlyCrouched;
     private bool crouchLastFrame;
+    private bool flipping;
+    private Quaternion startFlipRot;
+    private Quaternion targetFlipRot;
+    private float fliptimer;
+    public float camrotangle;
+    public bool isFlipped;
+    public Vector3 gravityDir;
+    private float targetAngle;
 
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
         heldObjectLayer = LayerMask.GetMask( "HeldObject" );
         platformLastPos = Vector3.zero;
+        gravityDir = Vector3.down;
     }
 
     public void SetupGrab()
@@ -151,6 +160,21 @@ public class PlayerMovement : MonoBehaviour
             moveOnPlatform();
         }
 
+        if( flipping )
+        {
+            fliptimer += Time.deltaTime;
+            float t = fliptimer / 0.25f;
+            t = Mathf.Clamp01( t );
+            camrotangle = Mathf.Lerp( camrotangle, targetAngle, t);
+            playerModel.rotation = Quaternion.Lerp( startFlipRot, targetFlipRot, t );
+            if( t >= 1 )
+            {
+                flipping = false;
+                playerModel.rotation = targetFlipRot;
+                fliptimer = 0.0f;
+            }
+        }
+
         transform.rotation = playerModel.rotation;
     }
 
@@ -189,8 +213,8 @@ public class PlayerMovement : MonoBehaviour
                 rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
             }
 
-            Vector3 jumpVec = new Vector3( 0.0f, jumpForce, 0.0f );
-            rb.AddForce( jumpVec );
+            Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
+            rb.AddForce( jumpVec);
             jumped = false;
         }
 
@@ -202,13 +226,13 @@ public class PlayerMovement : MonoBehaviour
 
     private bool groundCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position, Vector3.down );
+        Ray ray = new Ray( playerModel.transform.position, gravityDir );
 
         if( Physics.SphereCast( ray, 0.4f, out var hit, 0.5f, ~heldObjectLayer ) )
         {
             groundNormal = hit.normal;
             groundedHit = hit;
-            if( Vector3.Dot( groundNormal, Vector3.up ) < 0.5f )
+            if( Vector3.Dot( groundNormal, -gravityDir ) < 0.5f )
                 return false;
             if( hit.collider.CompareTag( "Platform" ) )
             {
@@ -233,7 +257,7 @@ public class PlayerMovement : MonoBehaviour
 
     private bool headCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position - new Vector3( 0, 0.5f, 0 ), Vector3.up );
+        Ray ray = new Ray( playerModel.transform.position - new Vector3( 0, 0.5f, 0 ), -gravityDir );
         if( Physics.SphereCast( ray, 0.4f, out var _, 1.0f ) )
         {
             tempSpeed = crouchSpeed;
@@ -266,6 +290,19 @@ public class PlayerMovement : MonoBehaviour
             playerModel.transform.localRotation = Quaternion.identity;
             crouch = false;
         }
+    }
+
+    public void TryFlip(Vector3 toDir, float target)
+    {
+        if( flipping )
+            return;
+        startFlipRot = playerModel.rotation;
+        Vector3 curForward = playerModel.forward;
+        targetFlipRot = Quaternion.LookRotation( curForward, -toDir );
+        //transform.rotation = targetFlipRot;
+        gravityDir = toDir;
+        targetAngle = target;
+        flipping = true;
     }
 
     private void TryAttach()
