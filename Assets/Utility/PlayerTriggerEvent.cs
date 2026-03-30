@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -35,5 +34,15 @@ public class PlayerTriggerEvent : MonoBehaviour
         {
             m_onTriggerExit?.Invoke( _other.gameObject );
         }
+    }
+
+    public void SpawnNextLevel()
+    {
+        LevelManager.Instance.SpawnNextLevel();
+    }
+
+    public void DespawnOldestLevel()
+    {
+        LevelManager.Instance.DespawnOldestLevel();
     }
 }
