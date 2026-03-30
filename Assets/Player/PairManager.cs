@@ -2,6 +2,7 @@ using System.Collections;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 [ RequireComponent( typeof(PlayerCamera) ) ]
 public class PairManager : Singleton<PairManager>
@@ -98,13 +99,13 @@ public class PairManager : Singleton<PairManager>
 
         activePlayer.cameraPosition = playerABodyRefs.m_cameraPosition.transform;
         activePlayer.playerModel = playerABodyRefs.m_body.transform;
-        activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<Collider>();
+        activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<CapsuleCollider>();
         activePlayer.backPackPos = playerABodyRefs.m_backPack.transform;
         activePlayer.other = inactivePlayer;
 
         inactivePlayer.cameraPosition = playerBBodyRefs.m_cameraPosition.transform;
         inactivePlayer.playerModel = playerBBodyRefs.m_body.transform;
-        inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<Collider>();
+        inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<CapsuleCollider>();
         inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
         inactivePlayer.other = activePlayer;
 
@@ -143,7 +144,7 @@ public class PairManager : Singleton<PairManager>
 
     private void swap()
     {
-        if( isCameraTransitioning || inactivePlayer.thisPlayerBackpacked )
+        if( isCameraTransitioning || !inactivePlayer.thisPlayerSwitchable )
             return;
         PlayerMovement previousActive = activePlayer;
 

@@ -23,9 +23,10 @@ MonoBehaviour:
     SerializationNodes:
     - Name: gateBehaviour
       Entry: 7
-      Data: 0|Tooling.Gates.HoldGateBehaviour, Assembly-CSharp
+      Data: 0|Tooling.Gates.WhileSignaledBehaviour, Assembly-CSharp
     - Name: 
       Entry: 8
       Data: 
-  openSpeed: 1
-  closeSpeed: 1
+  openByDefault: 1
+  openSpeed: 2
+  closeSpeed: 2

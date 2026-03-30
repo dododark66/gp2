@@ -68,10 +68,28 @@ namespace Tooling.Conductors
         private Vector3 _lastBoxScale;
         private float _lastSphereScale;
         private Vector2 _lastCapsuleScale;
+        private bool _powerSuppressed = false;
 
         public IReadOnlyCollection<Conductor> StaticLinks => _staticLinks;
 
         public bool IsPowered { get; private set; }
+
+        public void SetPowerSuppressed( bool suppressed )
+        {
+            _powerSuppressed = suppressed;
+
+            var influenceChild = transform.Find( "InfluenceArea" );
+            if( influenceChild is not null )
+                influenceChild.gameObject.SetActive( !suppressed );
+
+            if( !suppressed ) return;
+            foreach( var other in _touching )
+            {
+                other.ForceDisconnectFrom( this );
+                _touching.Clear();
+                IsPowered = false;
+            }
+        }
 
         private readonly HashSet<Conductor> _touching = new();
 
