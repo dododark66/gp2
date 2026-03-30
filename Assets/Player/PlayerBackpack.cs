@@ -32,6 +32,8 @@ public class PlayerBackpack : MonoBehaviour
         var colliders = item.GetComponentsInChildren<Collider>();
         foreach( var col in colliders )
         {
+            if (col.gameObject.CompareTag( "Battery" ))
+                continue;
             col.enabled = false;
         }
 
