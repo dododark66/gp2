@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Tooling.SignalLogic.SignalTypes;
 using UnityEngine;
@@ -19,18 +18,11 @@ namespace Tooling.Gates
         public float jamDelay = 0.05f;
 
         [ HideLabel ]
-        [ Range( 0.5f, 1f ), SuffixLabel( "Contact normal threshold" ) ]
+        [ Range( 0.0f, 1f ), SuffixLabel( "Contact normal threshold" ) ]
         public float jamNormalThreshold = 0.75f;
 
-        public bool reactWhenJammed;
-
-        [ ShowIf( "reactWhenJammed" ) ]
-        [ Range( 1f, 2f ), SuffixLabel( "Seconds cd" ) ]
-        public float reactionTimer = 1.5f;
-        
         private readonly HashSet<GameObject> _jammedHalves = new();
         private float _jamTimer;
-        private float _jamReactionTime;
 
         private Animator _animator;
         private static readonly int NormalizedTimeHash = Animator.StringToHash( "OpenCloseBlend" );
@@ -73,21 +65,15 @@ namespace Tooling.Gates
 
             var shouldBeOpen = gateConfig.openByDefault ? !_isSignaledToOpen : _isSignaledToOpen;
 
-            float targetTime;
-            float travelSpeed;
-
             if( _jammedHalves.Count >= 2 )
-            {
                 _jamTimer += Time.deltaTime;
-                _jamReactionTime += Time.deltaTime;
-            }
             else
-            {
                 _jamTimer = 0f;
-                _jamReactionTime = 0f;
-            }
 
             var isJammed = _jamTimer >= jamDelay && _currentNormalizedTime is > 0f and < 1f;
+
+            float targetTime;
+            float travelSpeed;
 
             if( shouldBeOpen )
             {
@@ -101,12 +87,6 @@ namespace Tooling.Gates
             {
                 targetTime = _currentNormalizedTime < 0.5f ? 0f : 1f;
                 travelSpeed = isJammed ? 0f : 0.5f / Mathf.Max( gateConfig.closeSpeed, 0.001f );
-            }
-
-            if( isJammed && reactWhenJammed && _jamReactionTime >= reactionTimer )
-            {
-                DoorReact();
-                _jamReactionTime = 0f;
             }
 
             _currentNormalizedTime = Mathf.MoveTowards( _currentNormalizedTime, targetTime, travelSpeed * Time.deltaTime );
