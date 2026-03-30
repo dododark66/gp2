@@ -117,7 +117,7 @@ public class PlayerBackpack : MonoBehaviour
         {
             player.currentEquipped.UnEquip();
         }
-        
+
         Transform child = current.transform.Find( "InfluenceArea" );
         if( child is not null )
         {
