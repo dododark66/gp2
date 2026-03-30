@@ -49,16 +49,28 @@ public class LevelManager : Singleton<LevelManager>
     {
         try
         {
+            if( _index > m_levelPrefabs.Count - 1 )
+            {
+                return;
+            }
             await m_semaphore.WaitAsync();
-            await SpawnLevel( m_levelPrefabs[ _index ], _index );
+
+            try
+            {
+                await SpawnLevel( m_levelPrefabs[ _index ], _index );
+            }
+            catch( Exception e )
+            {
+                Debug.LogError( e.Message );
+            }
+            finally
+            {
+                m_semaphore.Release();
+            }
         }
-        catch( Exception e )
+        catch( Exception _ )
         {
-            Debug.LogError( e.Message );
-        }
-        finally
-        {
-            m_semaphore.Release();
+            // ignored
         }
     }
 
@@ -77,9 +89,11 @@ public class LevelManager : Singleton<LevelManager>
         }
     }
 
-    public Task WaitForSpawningFinished()
+    public async Task WaitForSpawningFinished()
     {
-        return m_semaphore.WaitAsync();
+        await m_semaphore.WaitAsync();
+
+        m_semaphore.Release();
     }
 
     private async Task SpawnLevel( GameObject _levelPrefab, int _index )
