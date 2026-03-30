@@ -2,6 +2,7 @@ using System.Collections;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 [ RequireComponent( typeof(PlayerCamera) ) ]
 public class PairManager : Singleton<PairManager>
