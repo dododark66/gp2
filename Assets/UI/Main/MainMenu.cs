@@ -1,12 +1,13 @@
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-[RequireComponent( typeof( UIDocument ) )]
+[ RequireComponent( typeof(UIDocument) ) ]
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField]
+    [ SerializeField ]
     VisualTreeAsset m_buttonPreset;
 
     UIDocument m_document;
@@ -52,35 +53,17 @@ public class MainMenu : MonoBehaviour
         m_loadGameListView = m_loadGameExpansion.Q<ListView>( "loadGameListView" );
         m_quitConfirm = m_quitExpansion.Q<VisualElement>( "quitConfirm" ).Q<Button>( "rootButton" );
 
-        m_newGameButton.RegisterCallback<ClickEvent>( ( evt ) =>
-        {
-            ExpandMenu( m_newGameExpansion );
-        } );
+        m_newGameButton.RegisterCallback<ClickEvent>( ( _ ) => { ExpandMenu( m_newGameExpansion ); } );
 
-        m_loadGameButton.RegisterCallback<ClickEvent>( ( evt ) =>
-        {
-            ExpandMenu( m_loadGameExpansion );
-        } );
+        m_loadGameButton.RegisterCallback<ClickEvent>( ( _ ) => { ExpandMenu( m_loadGameExpansion ); } );
 
-        m_settingsButton.RegisterCallback<ClickEvent>( ( evt ) =>
-        {
-            ExpandMenu( null );
-        } );
+        m_settingsButton.RegisterCallback<ClickEvent>( ( _ ) => { ExpandMenu( null ); } );
 
-        m_quitButton.RegisterCallback<ClickEvent>( ( evt ) =>
-        {
-            ExpandMenu( m_quitExpansion );
-        } );
+        m_quitButton.RegisterCallback<ClickEvent>( ( _ ) => { ExpandMenu( m_quitExpansion ); } );
 
-        m_newGameConfirm.RegisterCallback<ClickEvent>( ( evt ) =>
-        {
-            OnNewGameButton();
-        } );
+        m_newGameConfirm.RegisterCallback<ClickEvent>( ( _ ) => { OnNewGameButton(); } );
 
-        m_quitConfirm.RegisterCallback<ClickEvent>( ( evt ) =>
-        {
-            OnQuitButton();
-        } );
+        m_quitConfirm.RegisterCallback<ClickEvent>( ( _ ) => { OnQuitButton(); } );
 
 
         List<SaveSO> saves = new();
@@ -133,9 +116,23 @@ public class MainMenu : MonoBehaviour
 
     bool IsExpanded( VisualElement _element ) => _element.ClassListContains( "expansion-expanded" );
 
-    void OnNewGameButton()
+    async void OnNewGameButton()
     {
-        
+        try
+        {
+            m_document.enabled = false;
+            LevelManager.Instance.SpawnNextLevel();
+            await LevelManager.Instance.WaitForSpawningFinished();
+            PairManager.Instance.SetSpawnpoints(
+                LevelManager.Instance.m_spawnPoints[ 0 ].transform,
+                LevelManager.Instance.m_spawnPoints[ 1 ].transform
+            );
+            PairManager.Instance.SpawnPlayers();
+        }
+        catch( Exception _ )
+        {
+            // ignored
+        }
     }
 
     void OnQuitButton()
