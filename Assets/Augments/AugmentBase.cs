@@ -15,6 +15,12 @@ public abstract class AugmentBase : MonoBehaviour
    protected virtual void Awake()
    {
       rb = GetComponent<Rigidbody>();
+      onAwake();
+   }
+
+   protected virtual void onAwake()
+   {
+      
    }
 
    private void Start()
