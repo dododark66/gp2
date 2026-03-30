@@ -193,8 +193,8 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce( jumpVec );
             jumped = false;
         }
-        
-        moveDir = Vector3.ProjectOnPlane(moveDir, groundNormal).normalized * tempSpeed;
+
+        moveDir = Vector3.ProjectOnPlane( moveDir, groundNormal ).normalized * tempSpeed;
         float maxAcceleration = acceleration * Time.fixedDeltaTime;
         Vector3 accelerationVec = Vector3.ClampMagnitude( moveDir - rb.linearVelocity, maxAcceleration );
         rb.linearVelocity += accelerationVec;
