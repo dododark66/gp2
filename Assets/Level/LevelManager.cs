@@ -68,9 +68,9 @@ public class LevelManager : Singleton<LevelManager>
                 m_semaphore.Release();
             }
         }
-        catch( Exception _ )
+        catch( Exception e )
         {
-            // ignored
+            Debug.LogError( e.Message );
         }
     }
 
