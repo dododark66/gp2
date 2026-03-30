@@ -104,7 +104,6 @@ public class PlayerBackpack : MonoBehaviour
         if( current == player.other.rb )
         {
             player.other.grab.canGrab = false;
-            player.other.thisPlayerBackpacked = false;
             player.other.playerColl.enabled = true;
             player.other.conductorColl.enabled = true;
             player.other.playerColl.gameObject.layer = player.grab.heldObjectLayer;
