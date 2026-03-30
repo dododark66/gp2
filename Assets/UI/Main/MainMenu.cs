@@ -129,9 +129,9 @@ public class MainMenu : MonoBehaviour
             );
             PairManager.Instance.SpawnPlayers();
         }
-        catch( Exception _ )
+        catch( Exception e )
         {
-            // ignored
+            Debug.LogError( e.Message );
         }
     }
 
