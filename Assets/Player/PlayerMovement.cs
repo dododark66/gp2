@@ -1,4 +1,4 @@
-
+using FMODUnity;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -101,6 +101,13 @@ public class PlayerMovement : MonoBehaviour
     private bool currentlyCrouched;
     private bool crouchLastFrame;
 
+    private StudioEventEmitter footstepEmitter;
+
+    private void Start()
+    {
+        footstepEmitter = AudioManager.Instance.CreateEventEmitter( FMODEvents.Instance.m_playerFootsteps, gameObject );
+    }
+
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
@@ -119,7 +126,10 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         if( !thisPlayerSwitchable )
+        {
+            UpdateSound();
             return;
+        }
 
         grounded = groundCheck();
 
@@ -150,6 +160,8 @@ public class PlayerMovement : MonoBehaviour
         {
             moveOnPlatform();
         }
+
+        UpdateSound();
 
         transform.rotation = playerModel.rotation;
     }
@@ -326,6 +338,22 @@ public class PlayerMovement : MonoBehaviour
         }
 
         crouchLastFrame = currentlyCrouched;
+    }
+
+    private void UpdateSound()
+    {
+        if( isActivePlayer && grounded && rb.linearVelocity.magnitude > 0f )
+        {
+            //s
+            if( !footstepEmitter.IsPlaying() )
+            {
+                footstepEmitter.Play();
+            }
+        }
+        else
+        {
+            footstepEmitter.Stop();
+        }
     }
 
     private PlayerInput m_input;

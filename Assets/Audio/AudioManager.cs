@@ -1,9 +1,25 @@
+using System.Collections.Generic;
 using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
 
 public class AudioManager : Singleton<AudioManager>
 {
+    List<EventInstance> m_eventInstances;
+    List<StudioEventEmitter> m_eventEmitters;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        m_eventInstances = new List<EventInstance>();
+        m_eventEmitters = new List<StudioEventEmitter>();
+    }
+
+    private void OnDestroy()
+    {
+        CleanUp();
+    }
+
     public void PlayOneShot( EventReference _sound, Vector3 _position )
     {
         RuntimeManager.PlayOneShot( _sound, _position );
@@ -12,6 +28,29 @@ public class AudioManager : Singleton<AudioManager>
     public EventInstance CreateEventInstance( EventReference _sound )
     {
         EventInstance eventInstance = RuntimeManager.CreateInstance( _sound );
+        m_eventInstances.Add( eventInstance );
         return eventInstance;
+    }
+
+    public StudioEventEmitter CreateEventEmitter( EventReference _sound, GameObject _gameObject )
+    {
+        StudioEventEmitter emitter = _gameObject.AddComponent<StudioEventEmitter>();
+        emitter.EventReference = _sound;
+        m_eventEmitters.Add( emitter );
+        return emitter;
+    }
+
+    private void CleanUp()
+    {
+        foreach( EventInstance eventInstance in m_eventInstances )
+        {
+            eventInstance.stop( STOP_MODE.IMMEDIATE );
+            eventInstance.release();
+        }
+
+        foreach( StudioEventEmitter emitter in m_eventEmitters )
+        {
+            emitter.Stop();
+        }
     }
 }
