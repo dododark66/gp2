@@ -86744,10 +86744,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6005687642049505615, guid: 6a517ef126645ae45a701d152fe42c94, type: 3}
-      propertyPath: sensitivity
-      value: 0.025
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -106209,6 +106205,51 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &993869548
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 993869550}
+  - component: {fileID: 993869549}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &993869549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 993869548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e3051fea976505468fd2c60906dab29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+--- !u!4 &993869550
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 993869548}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1217807040}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &995524413
 GameObject:
   m_ObjectHideFlags: 0
@@ -130128,6 +130169,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1201549287}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1202372254
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1738250395845454369, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_Name
+      value: Volume Prefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.29657
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.3588
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
 --- !u!1 &1202396487
 GameObject:
   m_ObjectHideFlags: 0
@@ -132467,6 +132565,134 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1217312744}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1217807039
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1217807040}
+  - component: {fileID: 1217807041}
+  m_Layer: 0
+  m_Name: FMODEvents
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1217807040
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217807039}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 993869550}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1217807041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1217807039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6fe063b6e607eb45979d2e6c7c64bf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FMODEvents
+  m_ambience:
+    Guid:
+      Data1: 495980165
+      Data2: 1232630754
+      Data3: -313906015
+      Data4: -1314247149
+    Path: event:/Ambience/Soundscapes/Soundscape 2
+  m_playerFootsteps:
+    Guid:
+      Data1: 1506157302
+      Data2: 1274787841
+      Data3: -377457250
+      Data4: -2085604602
+    Path: event:/Foley/Character/Temporary Footsteps
+  m_playerJump:
+    Guid:
+      Data1: 1694760970
+      Data2: 1242708762
+      Data3: 1965933454
+      Data4: -973489534
+    Path: event:/Foley/Character/Jumps
+  m_playerLand:
+    Guid:
+      Data1: -81613113
+      Data2: 1202147435
+      Data3: 157657486
+      Data4: -664072989
+    Path: event:/Foley/Character/Landings
+  m_gateOpen:
+    Guid:
+      Data1: -1967006433
+      Data2: 1092763722
+      Data3: -910937178
+      Data4: -2041588720
+    Path: event:/Foley/Gate/Gate Open
+  m_gateClose:
+    Guid:
+      Data1: -1734555065
+      Data2: 1294507694
+      Data3: 1787015306
+      Data4: 921943003
+    Path: event:/Foley/Gate/Gate Close
+  m_magnetEnabled:
+    Guid:
+      Data1: -1249534610
+      Data2: 1223347225
+      Data3: 1950194064
+      Data4: -807958201
+    Path: event:/Foley/Augments/Magnet On
+  m_magnetDisabled:
+    Guid:
+      Data1: 875321980
+      Data2: 1173696299
+      Data3: 337988263
+      Data4: -239018030
+    Path: event:/Foley/Augments/Magnet Off
+  m_magnetActive:
+    Guid:
+      Data1: 1477403687
+      Data2: 1149870591
+      Data3: -665994063
+      Data4: -1085918707
+    Path: event:/Foley/Augments/Magnet Augment
+  m_circuitryEnabled:
+    Guid:
+      Data1: -1466890417
+      Data2: 1253634949
+      Data3: 1604746400
+      Data4: -677270827
+    Path: event:/Foley/Circuitry/Circuitry On
+  m_circuitryDisabled:
+    Guid:
+      Data1: -2125963281
+      Data2: 1276013547
+      Data3: 1675738754
+      Data4: 1803519921
+    Path: event:/Foley/Circuitry/Circuitry Off
+  m_circuitryHum:
+    Guid:
+      Data1: 2027616905
+      Data2: 1126957606
+      Data3: -1920000870
+      Data4: -124636248
+    Path: event:/Foley/Circuitry/Circuitry Hum
 --- !u!4 &1218514326 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4858393590177809480, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
@@ -146562,25 +146788,10 @@ MonoBehaviour:
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
-    SerializationNodes:
-    - Name: Behaviour
-      Entry: 7
-      Data: 0|Tooling.MovingPlatform.WhileSignaledBehaviour, Assembly-CSharp
-    - Name: onSignalLoss
-      Entry: 3
-      Data: 1
-    - Name: movingForward
-      Entry: 5
-      Data: false
-    - Name: 
-      Entry: 8
-      Data: 
+    SerializationNodes: []
   _inputs:
   - {fileID: 160502458}
-  startStopTiming: {x: 0.5, y: 0.5}
-  speed: 5
-  shouldPingPong: 0
-  pingPongTime: 0
+  config: {fileID: 0}
   spline: {fileID: 633796964}
   targetKnotIndex: 0
 --- !u!1 &1343414720
@@ -235169,3 +235380,5 @@ SceneRoots:
   - {fileID: 915822154}
   - {fileID: 396567222}
   - {fileID: 1096312686}
+  - {fileID: 1202372254}
+  - {fileID: 993869550}

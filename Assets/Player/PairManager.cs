@@ -56,15 +56,15 @@ public class PairManager : Singleton<PairManager>
         playerCamera = GetComponent<PlayerCamera>();
         playerCamera.BindPlayerInput( playerInput );
 
-        if( autoSpawnPlayers )
-        {
-            SpawnPlayers();
-        }
-
         mainCamera = Camera.main;
         if( mainCamera != null )
         {
             studioListener = mainCamera.gameObject.GetComponent<StudioListener>();
+        }
+
+        if( autoSpawnPlayers )
+        {
+            SpawnPlayers();
         }
     }
 
