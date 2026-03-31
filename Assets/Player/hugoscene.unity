@@ -786,7 +786,7 @@ MonoBehaviour:
   influenceType: 1
   debugShowInfluenceInEditor: 0
   boxScale: {x: 0, y: 0, z: 0}
-  sphereScale: 5
+  sphereScale: 8
   capsuleScale: {x: 0, y: 0}
   _staticLinks: []
 --- !u!54 &301045053
@@ -2311,7 +2311,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 5.8660254
+  m_Radius: 8.866025
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1279349287
 GameObject:
@@ -2692,6 +2692,7 @@ GameObject:
   - component: {fileID: 1545851421}
   - component: {fileID: 1545851420}
   - component: {fileID: 1545851423}
+  - component: {fileID: 1545851424}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2912,6 +2913,43 @@ MonoBehaviour:
       data1: 0
       data2: 0
   defaultFrameSettings: 0
+--- !u!114 &1545851424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1545851419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26d6499a6bd256e47b859377446493a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.HighDefinition.Runtime::UnityEngine.Rendering.HighDefinition.CustomPassVolume
+  m_IsGlobal: 1
+  fadeRadius: 0
+  priority: 0
+  customPasses:
+  - rid: 844030914585165898
+  injectionPoint: 2
+  m_TargetCamera: {fileID: 1545851421}
+  useTargetCamera: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 844030914585165898
+      type: {class: FullScreenCustomPass, ns: UnityEngine.Rendering.HighDefinition, asm: Unity.RenderPipelines.HighDefinition.Runtime}
+      data:
+        m_Name: Custom Pass
+        enabled: 1
+        targetColorBuffer: 0
+        targetDepthBuffer: 0
+        clearFlags: 0
+        passFoldout: 0
+        m_Version: 0
+        fullscreenPassMaterial: {fileID: 2100000, guid: 9d38b0fcbbfded34baaa75b5230292cc, type: 2}
+        materialPassIndex: 0
+        materialPassName: Custom Pass 0
+        fetchColorBuffer: 1
 --- !u!1001 &1617966935
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3261,7 +3299,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
@@ -3278,6 +3316,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fab3604eb6f74cd4a83271c5bb4d5974, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GravityAugment
+  timeBetweenFlip: 2
 --- !u!65 &1670474858
 BoxCollider:
   m_ObjectHideFlags: 0
