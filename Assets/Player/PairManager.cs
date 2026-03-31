@@ -1,5 +1,6 @@
 using System.Collections;
 using Sirenix.OdinInspector;
+using Tooling.DevConsole;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -123,6 +124,12 @@ public class PairManager : Singleton<PairManager>
         playerCamera.playerRotation = activePlayer.playerModel;
 
         AttachInstant( activePlayer );
+    }
+
+    public void SetSpawnpoints( Transform _spawnpoint1, Transform _spawnpoint2 )
+    {
+        spawnpoint1 = _spawnpoint1;
+        spawnpoint2 = _spawnpoint2;
     }
 
     private void AttachInstant( PlayerMovement player )
