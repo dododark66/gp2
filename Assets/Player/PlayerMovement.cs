@@ -413,7 +413,7 @@ public class PlayerMovement : MonoBehaviour
         crouch = ctx.ReadValueAsButton();
     }
 
-    public void OnDrawGizmos()
+    public void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.blue;
         Gizmos.DrawSphere( groundedHit.point, 0.4f );
