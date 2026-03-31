@@ -1,4 +1,3 @@
-
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -160,13 +159,14 @@ public class PlayerMovement : MonoBehaviour
             moveOnPlatform();
         }
 
+        transform.rotation = playerModel.rotation;
         if( flipping )
         {
             fliptimer += Time.deltaTime;
             float t = fliptimer / 0.25f;
             t = Mathf.Clamp01( t );
-            camrotangle = Mathf.Lerp( camrotangle, targetAngle, t);
-            playerModel.rotation = Quaternion.Lerp( startFlipRot, targetFlipRot, t );
+            playerModel.rotation = Quaternion.Slerp( startFlipRot, targetFlipRot, t );
+            camrotangle = Mathf.Lerp( camrotangle, targetAngle, t );
             if( t >= 1 )
             {
                 flipping = false;
@@ -175,7 +175,6 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        transform.rotation = playerModel.rotation;
     }
 
     private void airMove()
@@ -214,7 +213,7 @@ public class PlayerMovement : MonoBehaviour
             }
 
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
-            rb.AddForce( jumpVec);
+            rb.AddForce( jumpVec );
             jumped = false;
         }
 
@@ -228,7 +227,7 @@ public class PlayerMovement : MonoBehaviour
     {
         Ray ray = new Ray( playerModel.transform.position, gravityDir );
 
-        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.5f, ~heldObjectLayer ) )
+        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.45f, ~heldObjectLayer ) )
         {
             groundNormal = hit.normal;
             groundedHit = hit;
@@ -292,7 +291,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    public void TryFlip(Vector3 toDir, float target)
+    public void TryFlip( Vector3 toDir, float target )
     {
         if( flipping )
             return;
