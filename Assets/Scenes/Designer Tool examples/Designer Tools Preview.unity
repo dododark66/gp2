@@ -5535,23 +5535,27 @@ MonoBehaviour:
   fadeRadius: 0
   priority: 0
   customPasses:
-  - rid: 7316284125297508422
+  - rid: 4481666603769921606
   injectionPoint: 2
   m_TargetCamera: {fileID: 0}
   useTargetCamera: 0
   references:
     version: 2
     RefIds:
-    - rid: 7316284125297508422
-      type: {class: GhostScanPass, ns: Rendering, asm: Assembly-CSharp}
+    - rid: 4481666603769921606
+      type: {class: FullScreenCustomPass, ns: UnityEngine.Rendering.HighDefinition, asm: Unity.RenderPipelines.HighDefinition.Runtime}
       data:
-        m_Name: GhostHighlightEffect
+        m_Name: ScanEffectPass
         enabled: 1
         targetColorBuffer: 0
         targetDepthBuffer: 0
         clearFlags: 0
         passFoldout: 0
         m_Version: 0
+        fullscreenPassMaterial: {fileID: 2100000, guid: 0139b97ee48ffd74987af38896f7a20c, type: 2}
+        materialPassIndex: 0
+        materialPassName: Custom Pass 0
+        fetchColorBuffer: 0
 --- !u!4 &1539105823
 Transform:
   m_ObjectHideFlags: 0
