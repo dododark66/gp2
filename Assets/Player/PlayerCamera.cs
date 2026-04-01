@@ -57,20 +57,32 @@ public class PlayerCamera : MonoBehaviour
             return;
         }
 
-        currentX += lookDir.x * sensitivity;
-        currentY -= lookDir.y * sensitivity;
+        if( active.isFlipped )
+        {
+            currentX -= lookDir.x * sensitivity;
+            currentY += lookDir.y * sensitivity;
+        }
+        else
+        {
+            currentX += lookDir.x * sensitivity;
+            currentY -= lookDir.y * sensitivity;
+        }
+        
 
         currentY = Mathf.Clamp( currentY, yMinValue, yMaxValue );
 
 
         mainCamera.transform.position = cameraPosition.position;
 
-        Quaternion playerRot = Quaternion.Euler( 0.0f, currentX, 0.0f );
+        
+        
+        Quaternion playerRot = Quaternion.Euler( 0.0f, currentX, active.camrotangle );
         playerRotation.rotation = playerRot;
-
-        Quaternion rotation = Quaternion.Euler( currentY, currentX, 0.0f );
+        Quaternion rotation = Quaternion.Euler( currentY, currentX, active.camrotangle );
         mainCamera.transform.rotation = rotation;
         cameraPosition.rotation = rotation;
+
+        
     }
 
     private PlayerInput m_input;

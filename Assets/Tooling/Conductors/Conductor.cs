@@ -77,7 +77,7 @@ namespace Tooling.Conductors
         public void SetPowerSuppressed( bool suppressed )
         {
             _powerSuppressed = suppressed;
-
+            
             var influenceChild = transform.Find( "InfluenceArea" );
             if( influenceChild is not null )
                 influenceChild.gameObject.SetActive( !suppressed );
@@ -86,9 +86,10 @@ namespace Tooling.Conductors
             foreach( var other in _touching )
             {
                 other.ForceDisconnectFrom( this );
-                _touching.Clear();
-                IsPowered = false;
             }
+
+            _touching.Clear();
+            IsPowered = false;
         }
 
         private readonly HashSet<Conductor> _touching = new();
