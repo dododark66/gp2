@@ -6,6 +6,7 @@ using UnityEngine.Rendering.HighDefinition;
 public sealed class LensDirt : CustomPostProcessVolumeComponent, IPostProcessComponent
 {
     public TextureParameter dirtTexture = new TextureParameter( null );
+    public FloatParameter intensity = new FloatParameter( 0, false );
 
     private Material _material;
 
@@ -27,6 +28,7 @@ public sealed class LensDirt : CustomPostProcessVolumeComponent, IPostProcessCom
             return;
         _material.SetTexture( "_MainTex", dirtTexture.value );
         _material.SetTexture( "_InputTex", source );
+        _material.SetFloat( "_Brightness", intensity.value );
         
         HDUtils.DrawFullScreen( cmd, _material, destination );
     }

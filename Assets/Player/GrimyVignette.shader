@@ -45,6 +45,7 @@ Shader "Shader/GrimyVignette"
     SAMPLER(sampler_MainTex);
     float4 _EmissionColor;
     TEXTURE2D_X(_InputTex);
+    float _Brightness;
     
 
     float4 CustomPostProcess(Varyings input) : SV_Target
@@ -57,16 +58,17 @@ Shader "Shader/GrimyVignette"
         uv *= 1.0 - uv.yx;
         float vignette = uv.x * uv.y * 15.0f;
         vignette = pow(vignette, 0.15);
-        float mask = smoothstep(0.45, 0.9, length(uv - float2(0.5,0.5)));
+        float mask = smoothstep(0.4, 0.9, length(uv - float2(0.5,0.5)));
         float3 vignetteColor = (noise * mask);
         //vignetteColor *= mask;
         
 
 
         float3 color = lerp(sourceColor, Luminance(sourceColor), _Intensity);
-        float3 finalcolor = color + (vignetteColor * Luminance(color) * 100);
+        float3 leakage = pow(Luminance(color), 3.0);
+        float3 finalcolor = color + (vignetteColor * leakage  * _Brightness);
 
-        return float4((finalcolor) * vignette, 1);
+        return float4((finalcolor) , 1);
     }
 
     ENDHLSL
