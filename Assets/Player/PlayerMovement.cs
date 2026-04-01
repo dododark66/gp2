@@ -1,4 +1,4 @@
-using FMODUnity;
+using FMOD.Studio;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -101,11 +101,11 @@ public class PlayerMovement : MonoBehaviour
     private bool currentlyCrouched;
     private bool crouchLastFrame;
 
-    private StudioEventEmitter footstepEmitter;
+    private EventInstance footstepInstance;
 
     private void Start()
     {
-        footstepEmitter = AudioManager.Instance.CreateEventEmitter( FMODEvents.Instance.m_playerFootsteps, gameObject );
+        footstepInstance = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_playerFootsteps );
     }
 
     private void OnEnable()
@@ -344,15 +344,15 @@ public class PlayerMovement : MonoBehaviour
     {
         if( isActivePlayer && grounded && rb.linearVelocity.magnitude > 0f )
         {
-            //s
-            if( !footstepEmitter.IsPlaying() )
+            footstepInstance.getPlaybackState( out PLAYBACK_STATE playbackState );
+            if( playbackState == PLAYBACK_STATE.STOPPED )
             {
-                footstepEmitter.Play();
+                footstepInstance.start();
             }
         }
         else
         {
-            footstepEmitter.Stop();
+            footstepInstance.stop( STOP_MODE.ALLOWFADEOUT );
         }
     }
 
