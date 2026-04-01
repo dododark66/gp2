@@ -3,7 +3,7 @@ Shader "Shader/GrimyVignette"
     Properties
     {
         // This property is necessary to make the CommandBuffer.Blit bind the source texture to _MainTex
-        //_MainTex("Main Texture", 2D) = "white" {}
+        _MainTex("Main Texture", 2D) = "white" {}
     }
 
     HLSLINCLUDE
@@ -41,21 +41,27 @@ Shader "Shader/GrimyVignette"
     }
 
     float _Intensity;
-    //TEXTURE2D_X(_MainTex);
+    TEXTURE2D(_MainTex);
+    SAMPLER(sampler_MainTex);
 
     float4 CustomPostProcess(Varyings input) : SV_Target
     {
         UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
         float2 uv = input.texcoord.xy;
+        float3 noise = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).rrr;
         float3 sourceColor = SampleCameraColor(uv).rgb;
         uv *= 1.0 - uv.yx;
         float vignette = uv.x * uv.y * 15.0f;
-        vignette = pow(vignette, 0.25);
+        vignette = pow(vignette, 0.15);
+        float mask = smoothstep(0.45, 0.9, length(uv - float2(0.5,0.5)));
+        float3 vignetteColor = noise * 20;
+        vignetteColor *= mask;
+        
 
 
         float3 color = lerp(sourceColor, Luminance(sourceColor), _Intensity);
 
-        return float4(color * vignette, 1);
+        return float4((color + vignetteColor) * vignette, 1);
     }
 
     ENDHLSL
