@@ -6,7 +6,8 @@ using UnityEngine.Rendering.HighDefinition;
 public sealed class LensDirt : CustomPostProcessVolumeComponent, IPostProcessComponent
 {
     public TextureParameter dirtTexture = new TextureParameter( null );
-    public FloatParameter intensity = new FloatParameter( 0, false );
+    
+    public ClampedFloatParameter intensity = new ClampedFloatParameter(0, 0, 500, false);
 
     private Material _material;
 
