@@ -111,7 +111,7 @@ public class PlayerMovement : MonoBehaviour
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
-        heldObjectLayer = LayerMask.GetMask( "HeldObject" );
+        heldObjectLayer = LayerMask.GetMask( "HeldObject", "Ignore Raycast" );
         platformLastPos = Vector3.zero;
         gravityDir = Vector3.down;
     }

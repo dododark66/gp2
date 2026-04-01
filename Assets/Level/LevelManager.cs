@@ -1,0 +1,145 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Sirenix.OdinInspector;
+using UnityEngine;
+using UnityEngine.Events;
+
+public class LevelManager : Singleton<LevelManager>
+{
+    [ Space ]
+    [ SerializeField ]
+    bool m_spawnAllLevelsOnStart = false;
+
+    [ Space ]
+    [ SerializeField, AssetsOnly ]
+    List<GameObject> m_levelPrefabs = new();
+
+    [ Space ]
+    public UnityEvent<int, GameObject> OnLevelSpawned = new();
+
+    [ HideInInspector ]
+    public GameObject[] m_spawnPoints = new GameObject[ 2 ];
+
+    List<GameObject> m_spawnedLevels = new();
+    int m_currentLevel = -1;
+    Transform m_endAnchor;
+    SemaphoreSlim m_semaphore = new(1, 1);
+
+    void Start()
+    {
+        if( m_spawnAllLevelsOnStart )
+        {
+            for( int i = 0; i < m_levelPrefabs.Count; i++ )
+            {
+                SpawnNextLevel();
+            }
+        }
+    }
+
+    public void SpawnNextLevel()
+    {
+        m_currentLevel++;
+        SpawnLevel( m_currentLevel );
+    }
+
+    public async void SpawnLevel( int _index )
+    {
+        try
+        {
+            if( _index > m_levelPrefabs.Count - 1 )
+            {
+                return;
+            }
+            await m_semaphore.WaitAsync();
+
+            try
+            {
+                await SpawnLevel( m_levelPrefabs[ _index ], _index );
+            }
+            catch( Exception e )
+            {
+                Debug.LogError( e.Message );
+            }
+            finally
+            {
+                m_semaphore.Release();
+            }
+        }
+        catch( Exception e )
+        {
+            Debug.LogError( e.Message );
+        }
+    }
+
+    public void DespawnOldestLevel()
+    {
+        if( m_spawnedLevels.Count == 0 )
+        {
+            return;
+        }
+
+        GameObject level = m_spawnedLevels.First();
+        m_spawnedLevels.Remove( level );
+        if( level != null )
+        {
+            Destroy( level );
+        }
+    }
+
+    public async Task WaitForSpawningFinished()
+    {
+        await m_semaphore.WaitAsync();
+
+        m_semaphore.Release();
+    }
+
+    private async Task SpawnLevel( GameObject _levelPrefab, int _index )
+    {
+        try
+        {
+            GameObject[] result = await InstantiateAsync( _levelPrefab );
+            GameObject spawnedLevel = result[ 0 ];
+            spawnedLevel.name = $"Level {_index + 1}";
+
+            PlaceLevelAtEnd( spawnedLevel );
+
+            LevelRefs levelRefs = spawnedLevel.GetComponent<LevelRefs>();
+
+            m_spawnPoints[ 0 ] = levelRefs.m_firstSpawnPoint;
+            m_spawnPoints[ 1 ] = levelRefs.m_secondSpawnPoint;
+
+            m_spawnedLevels.Add( spawnedLevel );
+            OnLevelSpawned.Invoke( _index, spawnedLevel );
+        }
+        catch( Exception e )
+        {
+            Debug.LogError( e.Message );
+        }
+    }
+
+    private void PlaceLevelAtEnd( GameObject _level )
+    {
+        LevelRefs levelRefs = _level.GetComponent<LevelRefs>();
+
+        Transform startAnchor = levelRefs.m_startAnchor.transform;
+
+        startAnchor.SetParent( null );
+        _level.transform.SetParent( startAnchor, true );
+
+        startAnchor.SetParent( m_endAnchor );
+        startAnchor.SetLocalPositionAndRotation( Vector3.zero, startAnchor.rotation );
+
+        _level.transform.SetParent( null );
+        Destroy( startAnchor.gameObject );
+        if( m_endAnchor != null )
+        {
+            Destroy( m_endAnchor.gameObject );
+        }
+
+        m_endAnchor = levelRefs.m_endAnchor.transform;
+        m_endAnchor.transform.SetParent( null );
+    }
+}
