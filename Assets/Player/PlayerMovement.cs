@@ -448,10 +448,4 @@ public class PlayerMovement : MonoBehaviour
     {
         crouch = ctx.ReadValueAsButton();
     }
-
-    public void OnDrawGizmos()
-    {
-        Gizmos.color = Color.blue;
-        Gizmos.DrawSphere( groundedHit.point, 0.4f );
-    }
 }
