@@ -378,13 +378,7 @@ MonoBehaviour:
     SerializationNodes:
     - Name: Behaviour
       Entry: 7
-      Data: 0|Tooling.MovingPlatform.WhileSignaledBehaviour, Assembly-CSharp
-    - Name: onSignalLoss
-      Entry: 3
-      Data: 0
-    - Name: movingForward
-      Entry: 5
-      Data: false
+      Data: 0|Tooling.MovingPlatform.SignaledOnceBehaviour, Assembly-CSharp
     - Name: 
       Entry: 8
       Data: 
@@ -2773,11 +2767,51 @@ MonoBehaviour:
         z: 0
       Rotation:
         value:
-          x: 0
-          y: 0
-          z: 0
-          w: 1
+          x: 0.00054955285
+          y: 0.00041212438
+          z: 0.00000022648423
+          w: 0.9999998
+    - Position:
+        x: 0
+        y: 5
+        z: 5
+      TangentIn:
+        x: 0
+        y: 0
+        z: 0
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0
+      Rotation:
+        value:
+          x: 0.00036944545
+          y: -0.41741157
+          z: -0.00014530013
+          w: 0.90871745
+    - Position:
+        x: -5
+        y: 5
+        z: 5
+      TangentIn:
+        x: 0
+        y: 0
+        z: 0
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0
+      Rotation:
+        value:
+          x: 0.0005494902
+          y: 0.00041213134
+          z: -0.00000022646016
+          w: 0.9999998
     m_MetaData:
+    - Mode: 1
+      Tension: 0.5
+    - Mode: 1
+      Tension: 0.5
     - Mode: 1
       Tension: 0.5
     - Mode: 1
