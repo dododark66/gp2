@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Tooling.MovingPlatform
 {
-    [ CreateAssetMenu( fileName = "NewPlatformConfig", menuName = "Tools/Config/PlatformConfig" ) ]
+    [ CreateAssetMenu( fileName = "NewPlatformConfig", menuName = "Scriptable Objects/Configs/PlatformConfig" ) ]
     public class MovingPlatformConfig : SerializedScriptableObject
     {
         [ Title( "Behaviour" ) ]
