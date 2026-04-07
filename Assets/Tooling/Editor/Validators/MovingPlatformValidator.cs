@@ -16,7 +16,9 @@ namespace Tooling.Editor.Validators
             if( Value.GetComponent<Gate>() is not null )
                 result.AddError( "A MovingPlatform and Gate cannot exist on the same GameObject." );
 
-            if( Value.Behaviour is WhileSignaledBehaviour { onSignalLoss: WhileSignaledBehaviour.OnSignalLoss.Retreat }
+            if( Value.config == null ) return;
+
+            if( Value.config.Behaviour is WhileSignaledBehaviour { onSignalLoss: WhileSignaledBehaviour.OnSignalLoss.Retreat }
                 && Value.spline != null
                 && Value.spline.Spline.Closed )
                 result.AddError( "Retreat mode is not supported on closed splines. Use Hold mode instead." );
