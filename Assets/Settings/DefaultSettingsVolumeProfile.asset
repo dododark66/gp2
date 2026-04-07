@@ -740,6 +740,9 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: {fileID: 0}
     dimension: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
 --- !u!114 &-4279698942725863216
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -1363,6 +1366,7 @@ MonoBehaviour:
   - {fileID: -1119682726855096478}
   - {fileID: -5033313315630850593}
   - {fileID: -4822497025835280536}
+  - {fileID: 879927998334806488}
 --- !u!114 &248942108456259716
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -1549,6 +1553,23 @@ MonoBehaviour:
   opacity:
     m_OverrideState: 1
     m_Value: 1
+--- !u!114 &879927998334806488
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 271b03f2f02343848bc38303f4ff1388, type: 3}
+  m_Name: WaterDrops
+  m_EditorClassIdentifier: Assembly-CSharp::WaterDrops
+  active: 1
+  normalMap:
+    m_OverrideState: 1
+    m_Value: {fileID: 0}
+    dimension: 1
 --- !u!114 &1501199423866068322
 MonoBehaviour:
   m_ObjectHideFlags: 3

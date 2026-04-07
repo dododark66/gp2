@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
@@ -7,7 +8,10 @@ public sealed class WaterDrops : CustomPostProcessVolumeComponent, IPostProcessC
 {
     public TextureParameter normalMap = new TextureParameter( null );
 
+    public ClampedFloatParameter intensity = new ClampedFloatParameter( 0, 0, 1 );
+    
     private Material _material;
+    
 
     public bool IsActive() => _material != null && normalMap != null;
 
@@ -15,6 +19,7 @@ public sealed class WaterDrops : CustomPostProcessVolumeComponent, IPostProcessC
 
     public override void Setup()
     {
+        
         if( Shader.Find( "Shader/WaterDrops" ) != null )
         {
             _material = CoreUtils.CreateEngineMaterial( "Shader/WaterDrops" );
@@ -27,6 +32,7 @@ public sealed class WaterDrops : CustomPostProcessVolumeComponent, IPostProcessC
             return;
         _material.SetTexture( "_MainTex", normalMap.value);
         _material.SetTexture( "_InputTex", source );
+        _material.SetFloat( "_Intensity", intensity.value );
         
         HDUtils.DrawFullScreen( cmd, _material, destination );
     }

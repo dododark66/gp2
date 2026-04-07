@@ -47,12 +47,12 @@ Shader "Shader/WaterDrops"
         return lerp(min, max, rand);
     }
 
-    float3 normalStrength(float3 input, float strength)
+    float3 normalStrength(float3 input, float strength) //also from unity
     {
         return float3(input.rg * strength, lerp(1, input.b, saturate(strength)));
     }
 
-    float2 gradientNoiseDir(float2 p)
+    float2 gradientNoiseDir(float2 p) //also from unity
     {
         p = p % 289;
         float x = (34 * p.x + 1) * p.x % 289 + p.y;
@@ -61,7 +61,7 @@ Shader "Shader/WaterDrops"
         return normalize(float2(x - floor(x + 0.5), abs(x) - 0.5));
     }
 
-    float gradientNoise(float2 p)
+    float gradientNoise(float2 p) //you guessed it, also from unity
     {
         float2 ip = floor(p);
         float2 fp = frac(p);
@@ -88,7 +88,7 @@ Shader "Shader/WaterDrops"
 
         float noise = gradientNoise(input.texcoord * 5) + 0.5f;
         float offset = (noise - 0.5f) * 0.7f;
-        float2 offsetTex = input.texcoord * 30 + offset;
+        float2 offsetTex = input.texcoord * 60 + offset;
         float2 floored = floor(offsetTex);
         float rand = randomRange(floored, 0, 1);
         float timed = frac(rand + (_Time * 0.2));
@@ -96,11 +96,10 @@ Shader "Shader/WaterDrops"
 
         float4 packed = SAMPLE_TEXTURE2D(_MainTex, sampler_TrilinearRepeat, offsetTex);
         float3 unpacked = UnpackNormalMapRGorAG(packed);
-        float3 normal = normalStrength(unpacked, saturated * 0.5f);
+        float3 normal = normalStrength(unpacked, saturated * 0.5f) * _Intensity;
         
-        float2 offsetTexss = input.NDCtexcoord * float2(1,1) + normal.xy / input.positionCS.w;
+        float2 offsetTexss = input.NDCtexcoord * float2(1,1) + normal.xy / input.positionCS.w; 
         float3 sceneColor = SAMPLE_TEXTURE2D_X(_InputTex, sampler_TrilinearClamp, offsetTexss );
-        
         
         //float3 color = lerp(sourceColor, Luminance(sourceColor), _Intensity);
 
