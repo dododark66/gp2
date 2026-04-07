@@ -118709,7 +118709,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: cda99775a95bcc54b9f56aa9c1a60961, type: 2}
     - target: {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: _inputs.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: '_inputs.Array.data[0]'
@@ -118718,7 +118718,7 @@ PrefabInstance:
     - target: {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: '_inputs.Array.data[1]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1610864144}
     - target: {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -139190,68 +139190,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1623904472}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1624596275
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1624596277}
-  - component: {fileID: 1624596276}
-  m_Layer: 0
-  m_Name: Locic_node_gate4
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1624596276
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1624596275}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44d0aa28907c404cafd246023e1d8927, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tooling.SignalLogic.Logic.LogicNode
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: LogicOperation
-      Entry: 7
-      Data: 0|Tooling.SignalLogic.Logic.AND_Operation, Assembly-CSharp
-    - Name: 
-      Entry: 8
-      Data: 
-  _inputs:
-  - {fileID: 182771487}
-  - {fileID: 859822735}
---- !u!4 &1624596277
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1624596275}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.82617, y: 1, z: 22}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1624662210
 GameObject:
   m_ObjectHideFlags: 0
@@ -155519,19 +155457,19 @@ PrefabInstance:
     - target: {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: gateConfig
       value: 
-      objectReference: {fileID: 11400000, guid: cda99775a95bcc54b9f56aa9c1a60961, type: 2}
+      objectReference: {fileID: 11400000, guid: cf50b3daf6625c548bb237d71c644788, type: 2}
     - target: {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: _inputs.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: '_inputs.Array.data[0]'
       value: 
-      objectReference: {fileID: 1624596276}
+      objectReference: {fileID: 859822735}
     - target: {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: '_inputs.Array.data[1]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 182771487}
     - target: {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: serializationData.Prefab
       value: 
@@ -181554,7 +181492,6 @@ SceneRoots:
   - {fileID: 121166963}
   - {fileID: 1248074706}
   - {fileID: 2054995362}
-  - {fileID: 1624596277}
   - {fileID: 968320623}
   - {fileID: 1053441166}
   - {fileID: 1504258485}
