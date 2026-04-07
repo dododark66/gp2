@@ -199,8 +199,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 73092291}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -23.88308, y: -5.83477, z: 8.92639}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -717,30 +717,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   m_spawnAllLevelsOnStart: 0
   m_levelPrefabs:
-  - {fileID: 6184038948729489027, guid: e21b2b1840472514baa48f6e3ee8ee5c, type: 3}
-  - {fileID: 8275398874467581135, guid: e88475d7e651d0b42854e3ee413e98d6, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: e88475d7e651d0b42854e3ee413e98d6, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: e88475d7e651d0b42854e3ee413e98d6, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: e88475d7e651d0b42854e3ee413e98d6, type: 3}
-  - {fileID: 8275398874467581135, guid: e88475d7e651d0b42854e3ee413e98d6, type: 3}
-  - {fileID: 8275398874467581135, guid: e88475d7e651d0b42854e3ee413e98d6, type: 3}
-  - {fileID: 8275398874467581135, guid: e88475d7e651d0b42854e3ee413e98d6, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
+  - {fileID: 8374013409446818174, guid: 01e558e72cfd6224c8d77840fc49a7b5, type: 3}
   - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
   OnLevelSpawned:
     m_PersistentCalls:
@@ -793,6 +770,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e3051fea976505468fd2c60906dab29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+--- !u!1001 &1077152856
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1738250395845454369, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_Name
+      value: Volume Prefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
 --- !u!1001 &1423428561
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1262,8 +1296,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1989307254}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -19.35955, y: -7.16003, z: 2.37543}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1288,6 +1322,20 @@ MonoBehaviour:
       Data3: -377457250
       Data4: -2085604602
     Path: event:/Foley/Character/Temporary Footsteps
+  m_playerJump:
+    Guid:
+      Data1: 1694760970
+      Data2: 1242708762
+      Data3: 1965933454
+      Data4: -973489534
+    Path: event:/Foley/Character/Jumps
+  m_playerLand:
+    Guid:
+      Data1: -81613113
+      Data2: 1202147435
+      Data3: 157657486
+      Data4: -664072989
+    Path: event:/Foley/Character/Landings
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1296,3 +1344,4 @@ SceneRoots:
   - {fileID: 476920221}
   - {fileID: 1527550176}
   - {fileID: 1766171340}
+  - {fileID: 1077152856}
