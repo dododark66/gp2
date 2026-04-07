@@ -17,8 +17,6 @@ namespace Tooling.MovingPlatform
         [ Tooltip( "X = Time to reach speed, Y = Time to full stop" ) ]
         public Vector2 startStopTiming = new(0.5f, 0.5f);
 
-        
-
         [ BoxGroup( "Movement Values" ) ]
         [ Range( 0.1f, 10f ), SuffixLabel( "Meters per second" ) ]
         public float speed = 0.1f;
