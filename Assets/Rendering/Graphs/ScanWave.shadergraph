@@ -29,6 +29,9 @@
         },
         {
             "m_Id": "ceffcde8000a46cdbef9ff9444a6af32"
+        },
+        {
+            "m_Id": "2be34e62bb6e45d8a8c6fe64e2f14000"
         }
     ],
     "m_Keywords": [],
@@ -242,6 +245,12 @@
         },
         {
             "m_Id": "1ea1d72dbfcf43e7889b65417823b595"
+        },
+        {
+            "m_Id": "09b9a6423aea4245a5edfbda41cb62d9"
+        },
+        {
+            "m_Id": "e9cc28aadb684e7cac65d76b8136576a"
         }
     ],
     "m_GroupDatas": [
@@ -296,6 +305,20 @@
                     "m_Id": "5e93b839d29344139d0c8f90da74af74"
                 },
                 "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "09b9a6423aea4245a5edfbda41cb62d9"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "ffecb062c80c48deb39b329062d94155"
+                },
+                "m_SlotId": -1937579342
             }
         },
         {
@@ -1253,6 +1276,20 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
+                    "m_Id": "e9cc28aadb684e7cac65d76b8136576a"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "cfd845eda15746dea5c43bbc1f5d1166"
+                },
+                "m_SlotId": -1937579342
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
                     "m_Id": "f0e4af4416dd41339d090a7625052942"
                 },
                 "m_SlotId": 1
@@ -1508,6 +1545,42 @@
         "y": 0.0
     },
     "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "09b9a6423aea4245a5edfbda41cb62d9",
+    "m_Group": {
+        "m_Id": "ac09f65d802b4d16967d79745998f1be"
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 201.00001525878907,
+            "y": 1142.0,
+            "width": 135.00001525878907,
+            "height": 34.0001220703125
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "822ee5799b9c4feea44a0f09c3cbf7a2"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "2be34e62bb6e45d8a8c6fe64e2f14000"
+    }
 }
 
 {
@@ -2230,7 +2303,7 @@
     "m_Title": "Sphere effect",
     "m_Position": {
         "x": 1606.0,
-        "y": 335.0
+        "y": 335.00006103515627
     }
 }
 
@@ -2644,6 +2717,50 @@
 }
 
 {
+    "m_SGVersion": 1,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
+    "m_ObjectId": "2be34e62bb6e45d8a8c6fe64e2f14000",
+    "m_Guid": {
+        "m_GuidSerialized": "c073784b-7cd9-4ce5-b7ca-ed65b30b0b82"
+    },
+    "promotedFromAssetID": "",
+    "promotedFromCategoryName": "",
+    "promotedOrdering": -1,
+    "m_Name": "Checkering",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "Checkering",
+    "m_DefaultReferenceName": "_Checkering",
+    "m_OverrideReferenceName": "",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 0,
+    "m_Hidden": false,
+    "m_PerRendererData": false,
+    "m_customAttributes": [],
+    "m_Value": 1.0,
+    "m_FloatType": 0,
+    "m_LiteralFloatMode": false,
+    "m_RangeValues": {
+        "x": 0.0,
+        "y": 1.0
+    },
+    "m_SliderType": 0,
+    "m_SliderPower": 3.0,
+    "m_EnumType": 0,
+    "m_CSharpEnumString": "",
+    "m_EnumNames": [
+        "Default"
+    ],
+    "m_EnumValues": [
+        0
+    ]
+}
+
+{
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "2cb5398732634017a8bf7f799482e604",
@@ -2709,7 +2826,7 @@
     "m_Title": "Visibility mask",
     "m_Position": {
         "x": 2465.0,
-        "y": 732.0
+        "y": 732.0001220703125
     }
 }
 
@@ -2836,6 +2953,9 @@
         },
         {
             "m_Id": "c57d8aec4f98438ba9c06a2c0e8a4ccc"
+        },
+        {
+            "m_Id": "2be34e62bb6e45d8a8c6fe64e2f14000"
         },
         {
             "m_Id": "82a22b6a39d74117a26a80763f7435a2"
@@ -3197,6 +3317,22 @@
     "m_CustomColors": {
         "m_SerializableColors": []
     }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "41ba4d95bdc247a2a0ba2d6ffd0738d9",
+    "m_Id": -1937579342,
+    "m_DisplayName": "Checkering",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "_Checkering",
+    "m_StageCapability": 2,
+    "m_Value": 1.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
 }
 
 {
@@ -4488,6 +4624,9 @@
             "m_Id": "cd04bfec27b24a24b033bebcdf6e3de1"
         },
         {
+            "m_Id": "ad636d908db642b6a0ac6abf0a66a483"
+        },
+        {
             "m_Id": "275dd4472fd343868551393792e65bd7"
         }
     ],
@@ -4506,7 +4645,8 @@
         "5c9e5c0c-b421-4fea-a124-fb85ed79f4e5",
         "4ef61220-99c8-477c-a1f6-0197283cfba4",
         "057f59d0-4386-4131-815e-068fb3319106",
-        "afced6ce-203b-4f11-873d-847acfab1454"
+        "afced6ce-203b-4f11-873d-847acfab1454",
+        "39ce28c6-bc4c-4f1d-a525-dfaf9d538e55"
     ],
     "m_PropertyIds": [
         1471765601,
@@ -4514,7 +4654,8 @@
         1937487201,
         980435297,
         -841386652,
-        -833658691
+        -833658691,
+        -1937579342
     ],
     "m_Dropdowns": [],
     "m_DropdownSelectedEntries": []
@@ -4846,6 +4987,22 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "8072e434662149089cdfef5274bf9a33",
+    "m_Id": -1937579342,
+    "m_DisplayName": "Checkering",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "_Checkering",
+    "m_StageCapability": 2,
+    "m_Value": 1.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
     "m_ObjectId": "80a13f246ec344a9857aa5323f4b5b2c",
     "m_Id": 1,
@@ -4891,6 +5048,22 @@
         "z": 0.0,
         "w": 0.0
     },
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "822ee5799b9c4feea44a0f09c3cbf7a2",
+    "m_Id": 0,
+    "m_DisplayName": "Checkering",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
     "m_LiteralMode": false
 }
 
@@ -5855,6 +6028,22 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "9bd95e6dbcde4a0cb77b4c885ef78f9b",
+    "m_Id": 0,
+    "m_DisplayName": "Checkering",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "9e7ac0a8698742baa626bef7e3d17fc8",
     "m_Id": 0,
@@ -6185,7 +6374,7 @@
     "m_Title": "Worldspace Projection of Grid",
     "m_Position": {
         "x": -413.0,
-        "y": 646.0
+        "y": 646.0000610351563
     }
 }
 
@@ -6231,6 +6420,22 @@
     },
     "m_Value": 0.0,
     "m_ConstIntMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "ad636d908db642b6a0ac6abf0a66a483",
+    "m_Id": -1937579342,
+    "m_DisplayName": "Checkering",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "_Checkering",
+    "m_StageCapability": 2,
+    "m_Value": 1.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
 }
 
 {
@@ -7226,6 +7431,9 @@
             "m_Id": "bd66c0b5e9a24359bc6439021ff6c232"
         },
         {
+            "m_Id": "41ba4d95bdc247a2a0ba2d6ffd0738d9"
+        },
+        {
             "m_Id": "80a13f246ec344a9857aa5323f4b5b2c"
         }
     ],
@@ -7244,7 +7452,8 @@
         "5c9e5c0c-b421-4fea-a124-fb85ed79f4e5",
         "4ef61220-99c8-477c-a1f6-0197283cfba4",
         "057f59d0-4386-4131-815e-068fb3319106",
-        "afced6ce-203b-4f11-873d-847acfab1454"
+        "afced6ce-203b-4f11-873d-847acfab1454",
+        "39ce28c6-bc4c-4f1d-a525-dfaf9d538e55"
     ],
     "m_PropertyIds": [
         1471765601,
@@ -7252,7 +7461,8 @@
         1937487201,
         980435297,
         -841386652,
-        -833658691
+        -833658691,
+        -1937579342
     ],
     "m_Dropdowns": [],
     "m_DropdownSelectedEntries": []
@@ -8029,6 +8239,42 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "e9cc28aadb684e7cac65d76b8136576a",
+    "m_Group": {
+        "m_Id": "ac09f65d802b4d16967d79745998f1be"
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 205.00003051757813,
+            "y": 1359.0001220703125,
+            "width": 135.0,
+            "height": 33.9998779296875
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "9bd95e6dbcde4a0cb77b4c885ef78f9b"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "2be34e62bb6e45d8a8c6fe64e2f14000"
+    }
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
     "m_ObjectId": "e9d7a9b0c5ac4b5699b78ac1effd962f",
     "m_Id": 0,
@@ -8581,6 +8827,9 @@
             "m_Id": "99299f417f4244cca0bb7ed359f18fa7"
         },
         {
+            "m_Id": "8072e434662149089cdfef5274bf9a33"
+        },
+        {
             "m_Id": "b786e5b441bd4062b17a7497f7d7b29b"
         }
     ],
@@ -8599,7 +8848,8 @@
         "5c9e5c0c-b421-4fea-a124-fb85ed79f4e5",
         "4ef61220-99c8-477c-a1f6-0197283cfba4",
         "057f59d0-4386-4131-815e-068fb3319106",
-        "afced6ce-203b-4f11-873d-847acfab1454"
+        "afced6ce-203b-4f11-873d-847acfab1454",
+        "39ce28c6-bc4c-4f1d-a525-dfaf9d538e55"
     ],
     "m_PropertyIds": [
         1471765601,
@@ -8607,7 +8857,8 @@
         1937487201,
         980435297,
         -841386652,
-        -833658691
+        -833658691,
+        -1937579342
     ],
     "m_Dropdowns": [],
     "m_DropdownSelectedEntries": []

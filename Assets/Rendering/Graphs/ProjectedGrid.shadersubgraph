@@ -20,6 +20,9 @@
         },
         {
             "m_Id": "06db0fdd758a402a8c84f3517322fbae"
+        },
+        {
+            "m_Id": "7f7113a96b7c4a57bf25eab6f4163346"
         }
     ],
     "m_Keywords": [],
@@ -239,6 +242,9 @@
         },
         {
             "m_Id": "80839d1696a24b2c9451410cfe29583e"
+        },
+        {
+            "m_Id": "14104cf77b7242d5a7419092ebe9b5d1"
         }
     ],
     "m_GroupDatas": [
@@ -355,6 +361,20 @@
                     "m_Id": "bebacbe9dc17418fbfefb580da3373a6"
                 },
                 "m_SlotId": 2
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "14104cf77b7242d5a7419092ebe9b5d1"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "b2605cc5ac094ab082e73543c2dcf763"
+                },
+                "m_SlotId": 3
             }
         },
         {
@@ -1809,8 +1829,8 @@
     "m_ObjectId": "070e8564f4af49bf930038083bf966ce",
     "m_Title": "Create Grid Pattern",
     "m_Position": {
-        "x": -1352.0,
-        "y": -150.0
+        "x": -1352.000244140625,
+        "y": -149.99993896484376
     }
 }
 
@@ -2368,6 +2388,42 @@
     "m_DefaultValue": 0.5,
     "m_Labels": [],
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "14104cf77b7242d5a7419092ebe9b5d1",
+    "m_Group": {
+        "m_Id": "8464fa628cce4da48421761fd124170e"
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 325.0,
+            "y": -291.0,
+            "width": 135.00003051757813,
+            "height": 34.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "7adef0e1b512425c8f4af07d7fcf2fe7"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "7f7113a96b7c4a57bf25eab6f4163346"
+    }
 }
 
 {
@@ -3472,9 +3528,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 174.0000457763672,
-            "y": -344.00006103515627,
-            "width": 55.99995422363281,
+            "x": 117.0,
+            "y": -340.0000305175781,
+            "width": 56.00001525878906,
             "height": 24.000030517578126
         }
     },
@@ -4295,7 +4351,7 @@
     "m_ObjectId": "54a28bc271e24728b759ed073501efb1",
     "m_Title": "OUT",
     "m_Position": {
-        "x": 1079.0001220703125,
+        "x": 1079.0,
         "y": -626.0
     }
 }
@@ -4360,9 +4416,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 119.00001525878906,
-            "y": -551.0,
-            "width": 56.00004577636719,
+            "x": 118.0000228881836,
+            "y": -573.0,
+            "width": 55.999977111816409,
             "height": 24.0
         }
     },
@@ -4530,10 +4586,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 119.00001525878906,
-            "y": -459.0000305175781,
-            "width": 137.0000457763672,
-            "height": 34.000030517578128
+            "x": 118.0000228881836,
+            "y": -481.0000305175781,
+            "width": 137.0,
+            "height": 34.0
         }
     },
     "m_Slots": [
@@ -5479,6 +5535,22 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "7adef0e1b512425c8f4af07d7fcf2fe7",
+    "m_Id": 0,
+    "m_DisplayName": "Checkering",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
+    "m_Labels": [],
+    "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector4Node",
     "m_ObjectId": "7b04b314c2d1429ebb9628102aba5eaf",
     "m_Group": {
@@ -5622,6 +5694,50 @@
 }
 
 {
+    "m_SGVersion": 1,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
+    "m_ObjectId": "7f7113a96b7c4a57bf25eab6f4163346",
+    "m_Guid": {
+        "m_GuidSerialized": "39ce28c6-bc4c-4f1d-a525-dfaf9d538e55"
+    },
+    "promotedFromAssetID": "",
+    "promotedFromCategoryName": "",
+    "promotedOrdering": -1,
+    "m_Name": "Checkering",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "Checkering",
+    "m_DefaultReferenceName": "_Checkering",
+    "m_OverrideReferenceName": "",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 0,
+    "m_Hidden": false,
+    "m_PerRendererData": false,
+    "m_customAttributes": [],
+    "m_Value": 1.0,
+    "m_FloatType": 0,
+    "m_LiteralFloatMode": false,
+    "m_RangeValues": {
+        "x": 0.0,
+        "y": 1.0
+    },
+    "m_SliderType": 0,
+    "m_SliderPower": 3.0,
+    "m_EnumType": 0,
+    "m_CSharpEnumString": "",
+    "m_EnumNames": [
+        "Default"
+    ],
+    "m_EnumValues": [
+        0
+    ]
+}
+
+{
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1Node",
     "m_ObjectId": "80839d1696a24b2c9451410cfe29583e",
@@ -5757,7 +5873,7 @@
     "m_ObjectId": "8464fa628cce4da48421761fd124170e",
     "m_Title": "Color and Combine",
     "m_Position": {
-        "x": 93.0,
+        "x": 92.0,
         "y": -632.0
     }
 }
@@ -7079,7 +7195,7 @@
     },
     "m_Name": "Checkerboard",
     "m_DrawState": {
-        "m_Expanded": false,
+        "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
             "x": 509.0000915527344,
@@ -7860,6 +7976,9 @@
         },
         {
             "m_Id": "06db0fdd758a402a8c84f3517322fbae"
+        },
+        {
+            "m_Id": "7f7113a96b7c4a57bf25eab6f4163346"
         }
     ]
 }
@@ -7912,10 +8031,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 118.00001525878906,
-            "y": -527.0,
-            "width": 131.00003051757813,
-            "height": 33.999969482421878
+            "x": 117.0,
+            "y": -549.0,
+            "width": 131.0,
+            "height": 34.0
         }
     },
     "m_Slots": [
@@ -8057,10 +8176,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 118.00001525878906,
-            "y": -493.0000305175781,
-            "width": 135.00003051757813,
-            "height": 34.0
+            "x": 117.0,
+            "y": -515.0,
+            "width": 135.0,
+            "height": 33.999969482421878
         }
     },
     "m_Slots": [
@@ -8625,8 +8744,8 @@
     "m_ShaderOutputName": "Frequency",
     "m_StageCapability": 3,
     "m_Value": {
-        "x": 1.0,
-        "y": 1.0
+        "x": 2.0,
+        "y": 2.0
     },
     "m_DefaultValue": {
         "x": 1.0,
