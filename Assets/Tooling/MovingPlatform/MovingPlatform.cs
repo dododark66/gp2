@@ -12,32 +12,9 @@ namespace Tooling.MovingPlatform
     public class MovingPlatform : SignalReceiver
     {
         [ Title( "Configuration" ) ]
-        [ Required( "Specify a behaviour type for this platform" ) ]
-        [ OdinSerialize ]
-        public PlatformBehaviour Behaviour;
-
-        [ BoxGroup( "Movement Values" ) ]
-        [ MinMaxSlider( 0.1f, 5f, showFields: true ) ]
-        [ Tooltip( "X = Time to reach speed, Y = Time to full stop" ) ]
-        public Vector2 startStopTiming = new(0.5f, 0.5f);
-
-        private float AccelTime => startStopTiming.x;
-        private float DecelTime => startStopTiming.y;
-
-        [ BoxGroup( "Movement Values" ) ]
-        [ Range( 0.1f, 10f ), SuffixLabel( "Meters per second" ) ]
-        public float speed = 0.1f;
-
-        [ BoxGroup( "Movement Values" ) ]
-        [ HideIf( "@Behaviour is SignaledOnceBehaviour" ) ]
-        [ HideLabel, SuffixLabel( "Reverse traversal direction on end of spline" ) ]
-        public bool shouldPingPong = false;
-
-        [ ShowIf( "shouldPingPong" ) ]
-        [ BoxGroup( "Movement Values" ) ]
-        [ HideLabel ]
-        [ SuffixLabel( "Time to wait before reversing traversal direction" ) ]
-        public float pingPongTime = 0f;
+        [ Required( "Assign a PlatformConfig asset" ) ]
+        [ InlineEditor ]
+        public MovingPlatformConfig config;
 
         [ Title( "Movement path" ) ]
         [ BoxGroup( "Spline Config" ) ]
@@ -71,9 +48,12 @@ namespace Tooling.MovingPlatform
         private int _targetKnot;
         private int _homeKnotIndex;
 
+        private float AccelTime => config.startStopTiming.x;
+        private float DecelTime => config.startStopTiming.y;
+
         private float _cachedSplineLength;
-        private float AccelRate => speed / Mathf.Max( AccelTime, 0.001f );
-        private float DecelRate => speed / Mathf.Max( DecelTime, 0.001f );
+        private float AccelRate => config.speed / Mathf.Max( AccelTime, 0.001f );
+        private float DecelRate => config.speed / Mathf.Max( DecelTime, 0.001f );
 
         private ValueDropdownList<int> GetKnotIndices()
         {
@@ -129,7 +109,7 @@ namespace Tooling.MovingPlatform
 
             float totalLength = spline.Spline.GetLength();
 
-            switch( Behaviour )
+            switch( config.Behaviour )
             {
                 case WhileSignaledBehaviour whileSignaled:
                 {
@@ -145,7 +125,7 @@ namespace Tooling.MovingPlatform
 
                     if( AnyActive )
                     {
-                        targetVelocity = whileSignaled.movingForward ? speed : -speed;
+                        targetVelocity = whileSignaled.movingForward ? config.speed : -config.speed;
                     }
                     else
                     {
@@ -172,7 +152,7 @@ namespace Tooling.MovingPlatform
                                     }
                                     else
                                     {
-                                        targetVelocity = speed * directionToHome;
+                                        targetVelocity = config.speed * directionToHome;
                                     }
                                 }
 
@@ -209,10 +189,10 @@ namespace Tooling.MovingPlatform
                             {
                                 whileSignaled.movingForward = true;
                             }
-                            else if( shouldPingPong && AnyActive )
+                            else if( config.shouldPingPong && AnyActive )
                             {
                                 whileSignaled.movingForward = !whileSignaled.movingForward;
-                                _pingPongTimer = pingPongTime;
+                                _pingPongTimer = config.pingPongTime;
                             }
                         }
                     }
@@ -284,7 +264,7 @@ namespace Tooling.MovingPlatform
                         }
                         else
                         {
-                            targetVelocity = speed * direction;
+                            targetVelocity = config.speed * direction;
                         }
 
                         float rate = Mathf.Abs( targetVelocity ) > Mathf.Abs( _currentSpeed ) ? AccelRate : DecelRate;
