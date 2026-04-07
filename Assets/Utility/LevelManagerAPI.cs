@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class LevelManagerAPI : MonoBehaviour
 {
-    public void SpawnNextLevel()
+    public static void SpawnNextLevel()
     {
         LevelManager.Instance.SpawnNextLevel();
     }
 
-    public void DespawnOldestLevel()
+    public static void DespawnOldestLevel()
     {
         LevelManager.Instance.DespawnOldestLevel();
     }
