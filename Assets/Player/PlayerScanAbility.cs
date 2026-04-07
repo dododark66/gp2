@@ -1,0 +1,102 @@
+﻿using System;
+using Sirenix.OdinInspector;
+using Tooling.DevConsole;
+using UnityEngine;
+using UnityEngine.Serialization;
+
+namespace Player
+{
+    public class PlayerScanAbility : MonoBehaviour
+    {
+        private static readonly int ScanOrigin = Shader.PropertyToID( "_OnActivatedPlayerPos" );
+        private static readonly int ScanProgression = Shader.PropertyToID( "_ScanProgression" );
+        private static readonly int ScanFade = Shader.PropertyToID( "_ScanFade" );
+        private static readonly int MaxScanRange = Shader.PropertyToID( "_MaxScanRange" );
+
+        [ Title( "Config" ) ]
+        [ SerializeField ]
+        [ Range( 0.1f, 10f ), SuffixLabel( "Seconds" ) ]
+        public float duration = 1f;
+
+        [ SerializeField ]
+        [ SuffixLabel( "Seconds" ) ]
+        public float cooldown = 2f;
+
+        [ SerializeField ]
+        [ Range( 0.1f, 5f ), SuffixLabel( "Seconds" ) ]
+        private float fadeOutDuration = 1.5f;
+
+        [ SerializeField ]
+        private float maxRange = 100f;
+
+        [ SerializeField ]
+        [ Tooltip( "Controls expansion speed over time. X = time (0-1), Y = speed multiplier" ) ]
+        private AnimationCurve expansionCurve = AnimationCurve.EaseInOut( 0f, 0.3f, 1f, 1f );
+
+        private bool isScanning;
+        private bool onCooldown;
+        private float progress;
+        private float cooldownTimer;
+        private bool isFading;
+        private float fadeProgress;
+
+        [ ConsoleCommand( "shTest", "Test fire shader", requiresTarget: true ) ]
+        public void FireScanAbility()
+        {
+            if( isScanning || onCooldown ) return;
+
+            var pm = PairManager.Instance;
+            if( pm?.activePlayer == null ) return;
+
+            Shader.SetGlobalFloat( MaxScanRange, maxRange );
+            Shader.SetGlobalVector( ScanOrigin, pm.activePlayer.groundedHit.point );
+            Shader.SetGlobalFloat( ScanFade, 1f );
+            Shader.SetGlobalFloat( ScanProgression, 0f );
+            progress = 0f;
+            isScanning = true;
+        }
+
+        private void Awake()
+        {
+            Shader.SetGlobalFloat( ScanFade, 0f );
+            Shader.SetGlobalFloat( MaxScanRange, maxRange );
+        }
+
+        private void Update()
+        {
+            if( onCooldown )
+            {
+                cooldownTimer -= Time.deltaTime;
+                if( cooldownTimer <= 0f )
+                    onCooldown = false;
+            }
+
+            if( isScanning )
+            {
+                var speedMultiplier = expansionCurve.Evaluate( progress );
+                progress += (Time.deltaTime / duration) * speedMultiplier;
+                progress = Mathf.Clamp01( progress );
+                Shader.SetGlobalFloat( ScanProgression, progress );
+
+                if( progress >= 1f )
+                {
+                    isScanning = false;
+                    isFading = true;
+                    fadeProgress = 1f;
+                    onCooldown = true;
+                    cooldownTimer = cooldown;
+                }
+            }
+
+            if( isFading )
+            {
+                fadeProgress -= Time.deltaTime / fadeOutDuration;
+                fadeProgress = Mathf.Clamp01( fadeProgress );
+                Shader.SetGlobalFloat( ScanFade, fadeProgress );
+
+                if( fadeProgress <= 0f )
+                    isFading = false;
+            }
+        }
+    }
+}
