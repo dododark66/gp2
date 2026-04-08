@@ -91,6 +91,7 @@ public class PlayerMovement : MonoBehaviour
     public bool onPlatform;
 
 
+    private bool groundedLastFrame;
     private LayerMask heldObjectLayer;
     private RaycastHit groundedHit;
     private GameObject platform;
@@ -188,6 +189,12 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
+        if( grounded && !groundedLastFrame )
+        {
+            AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerLand, groundedHit.point );
+        }
+
+        groundedLastFrame = grounded;
     }
 
     private void airMove()
@@ -215,6 +222,7 @@ public class PlayerMovement : MonoBehaviour
 
         if( jumped )
         {
+            jumped = false;
             if( onPlatform )
             {
                 rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, 0.0f,
@@ -227,7 +235,8 @@ public class PlayerMovement : MonoBehaviour
 
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
             rb.AddForce( jumpVec );
-            jumped = false;
+
+            AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerJump, groundedHit.point );
         }
 
         moveDir = Vector3.ProjectOnPlane( moveDir, groundNormal ).normalized * tempSpeed;
