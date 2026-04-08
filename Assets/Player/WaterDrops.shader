@@ -13,6 +13,7 @@ Shader "Shader/WaterDrops"
     #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
     #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
     #include "Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl"
+    #include "Packages/com.unity.render-pipelines.high-definition/Runtime/RenderPipeline/ShaderPass/ShaderPass.cs.hlsl"
     #include "Packages/com.unity.render-pipelines.high-definition/Runtime/PostProcessing/Shaders/FXAA.hlsl"
     #include "Packages/com.unity.render-pipelines.high-definition/Runtime/PostProcessing/Shaders/RTUpscale.hlsl"
 
@@ -26,9 +27,17 @@ Shader "Shader/WaterDrops"
     {
         float4 positionCS : SV_POSITION;
         float2 texcoord   : TEXCOORD0;
-        float2 NDCtexcoord : TEXCOORD1;
+        float3 NDCtexcoord : TEXCOORD1;
+        PositionInputs positions : TEXCOORD2;
         UNITY_VERTEX_OUTPUT_STEREO
     };
+
+    float3 TransformWorldToScreen( float3 worldPos )
+    {
+        float4 hclipPosition = TransformWorldToHClip( GetCameraRelativePositionWS( worldPos ) );
+        float3 screenPos = hclipPosition.xyz / hclipPosition.w;
+        return float3(screenPos.xy * 0.5 + 0.5, screenPos.z);
+    }
 
     Varyings Vert(Attributes input)
     {
@@ -36,8 +45,9 @@ Shader "Shader/WaterDrops"
         UNITY_SETUP_INSTANCE_ID(input);
         UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
         output.positionCS = GetFullScreenTriangleVertexPosition(input.vertexID);
-        output.NDCtexcoord = GetNormalizedFullScreenTriangleTexCoord(input.vertexID);
         output.texcoord = GetFullScreenTriangleTexCoord(input.vertexID);
+        output.NDCtexcoord = TransformWorldToScreen(output.positionCS);
+        output.positions = GetPositionInput(output.positionCS, 1 / _ScreenSize, GetAbsolutePositionWS(TransformObjectToWorld(input.vertexID)));
         return output;
     }
 
@@ -73,6 +83,11 @@ Shader "Shader/WaterDrops"
         return lerp(lerp(d00, d01, fp.y), lerp(d10, d11, fp.y), fp.x);
     }
 
+    float3 normalBlend(float3 a, float3 b)
+    {
+        return normalize(float3(a.rg + b.rg, a.b * b.b));
+    }
+
     // List of properties to control your post process effect
     float _Intensity;
     TEXTURE2D(_MainTex);
@@ -84,24 +99,42 @@ Shader "Shader/WaterDrops"
     {
         UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
 
-        float2 ssuv = input.texcoord * _ScreenSize.xy;
+        float2 ssuv = input.positions.positionSS;
 
+        // single droplets
         float noise = gradientNoise(input.texcoord * 5) + 0.5f;
-        float offset = (noise - 0.5f) * 0.7f;
-        float2 offsetTex = input.texcoord * 60 + offset;
-        float2 floored = floor(offsetTex);
+        float dropletoffset = (noise - 0.5f) * 0.7f;
+        float2 dropletoffsetTex = input.texcoord * 60 + dropletoffset;
+        float2 floored = floor(dropletoffsetTex);
         float rand = randomRange(floored, 0, 1);
         float timed = frac(rand + (_Time * 0.2));
         float saturated = 1 - saturate(timed * 30);
 
-        float4 packed = SAMPLE_TEXTURE2D(_MainTex, sampler_TrilinearRepeat, offsetTex);
-        float3 unpacked = UnpackNormalMapRGorAG(packed);
-        float3 normal = normalStrength(unpacked, saturated * 0.5f) * _Intensity;
+        //sliding droplets
+        float slidingnoise = gradientNoise(input.texcoord * 5) + 0.5f;
+        float slidingoffset = slidingnoise * 0.5f;
+        float slidinguvx = (input.texcoord.r * 60) + slidingoffset;
+        float lines = randomRange(floor(slidinguvx), 0, 1);
+        float slidingtimed = frac((_Time * lerp(0.7, 1.7, lines) + input.texcoord.g) * 0.3 + lines);
+        float scaled = lerp(2,8, lines) * slidingtimed;
+        float slidinguvy = saturate(1 - pow(1 - scaled, 5));
+        float2 slidinguv = float2(slidinguvx, slidinguvy);
         
-        float2 offsetTexss = input.NDCtexcoord * float2(1,1) + normal.xy / input.positionCS.w; 
-        float3 sceneColor = SAMPLE_TEXTURE2D_X(_InputTex, sampler_TrilinearClamp, offsetTexss );
+
+        float4 packedSliding = SAMPLE_TEXTURE2D(_MainTex, sampler_TrilinearRepeat, slidinguv);
+        float3 unpackedsliding = UnpackNormal(packedSliding);
+        float3 slidingNormal = normalStrength(unpackedsliding, 0.1f * (_Intensity));
+
+        float4 packed = SAMPLE_TEXTURE2D(_MainTex, sampler_TrilinearRepeat, dropletoffsetTex);
+        float3 unpacked = UnpackNormal(packed);
+        float3 dropletnormal = normalStrength(unpacked, saturated * 0.5f * _Intensity);
+
+        float3 normalCombined = normalBlend(slidingNormal, dropletnormal);//if whole slidingnormal, it warps the entire screen
         
-        //float3 color = lerp(sourceColor, Luminance(sourceColor), _Intensity);
+        float2 offsetTexss = input.texcoord * float2(1,1) + normalCombined.rrr; 
+        float3 sceneColor = SAMPLE_TEXTURE2D_X(_InputTex, sampler_InputTex, offsetTexss );
+        
+        
 
         return float4(sceneColor, 1);
     }
@@ -110,7 +143,7 @@ Shader "Shader/WaterDrops"
 
     SubShader
     {
-        Tags{ "RenderPipeline" = "HDRenderPipeline" }
+        Tags{ "RenderPipeline" = "HDRenderPipeline" "RenderType"="Transparent" "Queue"="Transparent" } 
         Pass
         {
             Name "WaterDrops"
