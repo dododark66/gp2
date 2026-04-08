@@ -9,11 +9,18 @@ public class AudioManager : Singleton<AudioManager>
     List<EventInstance> m_eventInstances;
     List<StudioEventEmitter> m_eventEmitters;
 
+    EventInstance m_ambienceInstance;
+
     protected override void Awake()
     {
         base.Awake();
         m_eventInstances = new List<EventInstance>();
         m_eventEmitters = new List<StudioEventEmitter>();
+    }
+
+    private void Start()
+    {
+        SetupAmbience( FMODEvents.Instance.m_ambience );
     }
 
     private void OnDestroy()
@@ -39,6 +46,12 @@ public class AudioManager : Singleton<AudioManager>
         emitter.EventReference = _sound;
         m_eventEmitters.Add( emitter );
         return emitter;
+    }
+
+    private void SetupAmbience( EventReference _ambienceEventReference )
+    {
+        m_ambienceInstance = RuntimeManager.CreateInstance( _ambienceEventReference );
+        m_ambienceInstance.start();
     }
 
     private void CleanUp()
