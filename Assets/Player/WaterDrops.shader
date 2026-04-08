@@ -102,20 +102,20 @@ Shader "Shader/WaterDrops"
         float2 ssuv = input.positions.positionSS;
 
         // single droplets
-        float noise = gradientNoise(input.texcoord * 5) + 0.5f;
+        float noise = gradientNoise(input.texcoord * 30) + 0.5f;
         float dropletoffset = (noise - 0.5f) * 0.7f;
-        float2 dropletoffsetTex = input.texcoord * 60 + dropletoffset;
+        float2 dropletoffsetTex = (input.texcoord * 60 + dropletoffset);
         float2 floored = floor(dropletoffsetTex);
         float rand = randomRange(floored, 0, 1);
         float timed = frac(rand + (_Time * 0.2));
-        float saturated = 1 - saturate(timed * 30);
+        float saturated = 1 - saturate(timed * 60);
 
         //sliding droplets
-        float slidingnoise = gradientNoise(input.texcoord * 5) + 0.5f;
+        float slidingnoise = gradientNoise(input.texcoord * 30) + 6.5f;
         float slidingoffset = slidingnoise * 0.5f;
         float slidinguvx = (input.texcoord.r * 60) + slidingoffset;
         float lines = randomRange(floor(slidinguvx), 0, 1);
-        float slidingtimed = frac((_Time * lerp(0.7, 1.7, lines) + input.texcoord.g) * 0.3 + lines);
+        float slidingtimed = frac((_Time * lerp(2, 5.0, lines) + input.texcoord.g) * 0.3 + lines);
         float scaled = lerp(2,8, lines) * slidingtimed;
         float slidinguvy = saturate(1 - pow(1 - scaled, 5));
         float2 slidinguv = float2(slidinguvx, slidinguvy);
@@ -123,11 +123,11 @@ Shader "Shader/WaterDrops"
 
         float4 packedSliding = SAMPLE_TEXTURE2D(_MainTex, sampler_TrilinearRepeat, slidinguv);
         float3 unpackedsliding = UnpackNormal(packedSliding);
-        float3 slidingNormal = normalStrength(unpackedsliding, 0.1f * (_Intensity));
+        float3 slidingNormal = normalStrength(unpackedsliding, 0.1 * (_Intensity - 0.1f));
 
         float4 packed = SAMPLE_TEXTURE2D(_MainTex, sampler_TrilinearRepeat, dropletoffsetTex);
         float3 unpacked = UnpackNormal(packed);
-        float3 dropletnormal = normalStrength(unpacked, saturated * 0.5f * _Intensity);
+        float3 dropletnormal = normalStrength(unpacked, saturated * 0.5f);
 
         float3 normalCombined = normalBlend(slidingNormal, dropletnormal);//if whole slidingnormal, it warps the entire screen
         
