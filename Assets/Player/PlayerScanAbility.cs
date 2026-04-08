@@ -45,11 +45,10 @@ namespace Player
         {
             if( isScanning || onCooldown ) return;
 
-            var pm = PairManager.Instance;
-            if( pm?.activePlayer == null ) return;
+            var self = GetComponent<PlayerMovement>();
 
+            Shader.SetGlobalVector( ScanOrigin, self.groundedHit.point );
             Shader.SetGlobalFloat( MaxScanRange, maxRange );
-            Shader.SetGlobalVector( ScanOrigin, pm.activePlayer.groundedHit.point );
             Shader.SetGlobalFloat( ScanFade, 1f );
             Shader.SetGlobalFloat( ScanProgression, 0f );
             progress = 0f;
