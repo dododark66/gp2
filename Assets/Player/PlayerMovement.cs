@@ -1,3 +1,4 @@
+using FMOD.Studio;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -91,6 +92,7 @@ public class PlayerMovement : MonoBehaviour
     public bool onPlatform;
 
 
+    private bool groundedLastFrame;
     private LayerMask heldObjectLayer;
     public RaycastHit groundedHit;
     private GameObject platform;
@@ -110,6 +112,13 @@ public class PlayerMovement : MonoBehaviour
     private float targetAngle;
     public Animator animator;
     private bool animkill;
+
+    private EventInstance footstepInstance;
+
+    private void Start()
+    {
+        footstepInstance = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_playerFootsteps );
+    }
 
     private void OnEnable()
     {
@@ -131,8 +140,11 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         if( !thisPlayerSwitchable )
+        {
+            UpdateSound();
             return;
-        //bool prevground = grounded;
+        }
+
         grounded = groundCheck();
         animator.SetBool( "InAir", !grounded );
 
@@ -165,6 +177,8 @@ public class PlayerMovement : MonoBehaviour
             moveOnPlatform();
         }
 
+        UpdateSound();
+
         transform.rotation = playerModel.rotation;
         if( flipping )
         {
@@ -180,6 +194,13 @@ public class PlayerMovement : MonoBehaviour
                 fliptimer = 0.0f;
             }
         }
+
+        if( grounded && !groundedLastFrame )
+        {
+            AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerLand, groundedHit.point );
+        }
+
+        groundedLastFrame = grounded;
         
         if( Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f )
         {
@@ -217,6 +238,7 @@ public class PlayerMovement : MonoBehaviour
 
         if( jumped )
         {
+            jumped = false;
             if( onPlatform )
             {
                 rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, 0.0f,
@@ -229,6 +251,8 @@ public class PlayerMovement : MonoBehaviour
 
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
             rb.AddForce( jumpVec );
+
+            AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerJump, groundedHit.point );
             jumped = false;
             animator.SetBool( "Jump", true );
         }
@@ -384,6 +408,20 @@ public class PlayerMovement : MonoBehaviour
     {
         animkill = !animkill;
         animator.SetBool( "animkill", animkill );
+    private void UpdateSound()
+    {
+        if( isActivePlayer && grounded && rb.linearVelocity.magnitude > 0f )
+        {
+            footstepInstance.getPlaybackState( out PLAYBACK_STATE playbackState );
+            if( playbackState == PLAYBACK_STATE.STOPPED )
+            {
+                footstepInstance.start();
+            }
+        }
+        else
+        {
+            footstepInstance.stop( STOP_MODE.ALLOWFADEOUT );
+        }
     }
 
     private PlayerInput m_input;
@@ -469,5 +507,11 @@ public class PlayerMovement : MonoBehaviour
     public void onCrouch( InputAction.CallbackContext ctx )
     {
         crouch = ctx.ReadValueAsButton();
+    }
+
+    public void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.blue;
+        Gizmos.DrawSphere( groundedHit.point, 0.4f );
     }
 }
