@@ -9,7 +9,7 @@ public class GravityAugment : AugmentBase
     [ SerializeField ]
     private float timeBetweenFlip;
     
-    void Start()
+    protected override void Start()
     {
         flipAllowed = true;
     }
