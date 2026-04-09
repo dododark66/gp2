@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    private static readonly int Moving = Animator.StringToHash( "Moving" );
     public bool isActivePlayer = false;
 
     [ InlineEditor ]
@@ -91,7 +92,7 @@ public class PlayerMovement : MonoBehaviour
 
 
     private LayerMask heldObjectLayer;
-    public  RaycastHit groundedHit;
+    public RaycastHit groundedHit;
     private GameObject platform;
     private Vector3 groundNormal;
     private Vector3 platformLastPos;
@@ -107,6 +108,8 @@ public class PlayerMovement : MonoBehaviour
     public bool isFlipped;
     public Vector3 gravityDir;
     private float targetAngle;
+    public Animator animator;
+    private bool animkill;
 
     private void OnEnable()
     {
@@ -114,6 +117,7 @@ public class PlayerMovement : MonoBehaviour
         heldObjectLayer = LayerMask.GetMask( "HeldObject", "Ignore Raycast" );
         platformLastPos = Vector3.zero;
         gravityDir = Vector3.down;
+        animkill = false;
     }
 
     public void SetupGrab()
@@ -128,8 +132,9 @@ public class PlayerMovement : MonoBehaviour
     {
         if( !thisPlayerSwitchable )
             return;
-
+        //bool prevground = grounded;
         grounded = groundCheck();
+        animator.SetBool( "InAir", !grounded );
 
         if( attach )
             TryAttach();
@@ -151,6 +156,7 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             rb.useGravity = true;
+            animator.SetBool( "InAir", true );
             airMove();
         }
 
@@ -174,6 +180,15 @@ public class PlayerMovement : MonoBehaviour
                 fliptimer = 0.0f;
             }
         }
+        
+        if( Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f )
+        {
+            animator.SetBool( Moving, true );
+        }
+        else
+        {
+            animator.SetBool( Moving, false );
+        }
     }
 
     private void airMove()
@@ -190,6 +205,7 @@ public class PlayerMovement : MonoBehaviour
             Vector3 accelVec = Vector3.ClampMagnitude( desired, maxAccel );
             rb.linearVelocity += new Vector3( accelVec.x, 0.0f, accelVec.z );
         }
+        
     }
 
     private void groundMove()
@@ -214,6 +230,7 @@ public class PlayerMovement : MonoBehaviour
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
             rb.AddForce( jumpVec );
             jumped = false;
+            animator.SetBool( "Jump", true );
         }
 
         moveDir = Vector3.ProjectOnPlane( moveDir, groundNormal ).normalized * tempSpeed;
@@ -224,9 +241,9 @@ public class PlayerMovement : MonoBehaviour
 
     private bool groundCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position, gravityDir );
+        Ray ray = new Ray( transform.position, gravityDir );
 
-        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.45f, ~heldObjectLayer ) )
+        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.7f, ~heldObjectLayer ) )
         {
             groundNormal = hit.normal;
             groundedHit = hit;
@@ -361,6 +378,12 @@ public class PlayerMovement : MonoBehaviour
         }
 
         crouchLastFrame = currentlyCrouched;
+    }
+
+    public void funnyAnimationKillHAHA()
+    {
+        animkill = !animkill;
+        animator.SetBool( "animkill", animkill );
     }
 
     private PlayerInput m_input;
