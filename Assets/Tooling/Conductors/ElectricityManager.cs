@@ -10,8 +10,11 @@ namespace Tooling.Conductors
         private readonly HashSet<Conductor> _visited = new();
         private readonly Queue<Conductor> _queue = new();
 
+        public List<Conductor> GetConductors() => _conductors;
         public void RegisterConductor( Conductor conductor ) => _conductors.Add( conductor );
         public void UnregisterConductor( Conductor conductor ) => _conductors.Remove( conductor );
+
+        public List<PowerSource> GetPowerSources() => _sources;
         public void RegisterPowerSource( PowerSource source ) => _sources.Add( source );
         public void UnregisterPowerSource( PowerSource source ) => _sources.Remove( source );
 

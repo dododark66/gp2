@@ -1,10 +1,9 @@
 using System.Collections;
+using FMODUnity;
 using Sirenix.OdinInspector;
-using Tooling.DevConsole;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-//aa
+
 [ RequireComponent( typeof(PlayerCamera) ) ]
 public class PairManager : Singleton<PairManager>
 {
@@ -45,6 +44,7 @@ public class PairManager : Singleton<PairManager>
 
     private PlayerCamera playerCamera;
     private Camera mainCamera;
+    private StudioListener studioListener;
 
     void Start()
     {
@@ -62,6 +62,10 @@ public class PairManager : Singleton<PairManager>
         }
 
         mainCamera = Camera.main;
+        if( mainCamera != null )
+        {
+            studioListener = mainCamera.gameObject.GetComponent<StudioListener>();
+        }
     }
 
     void Update()
@@ -124,6 +128,7 @@ public class PairManager : Singleton<PairManager>
         playerCamera.playerRotation = activePlayer.playerModel;
 
         AttachInstant( activePlayer );
+        studioListener.AttenuationObject = activePlayer.gameObject;
     }
 
     public void SetSpawnpoints( Transform _spawnpoint1, Transform _spawnpoint2 )
@@ -208,5 +213,6 @@ public class PairManager : Singleton<PairManager>
         playerCamera.cameraPosition = toPos;
         to.setActive( true );
         isCameraTransitioning = false;
+        studioListener.AttenuationObject = to.gameObject;
     }
 }
