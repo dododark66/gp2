@@ -26,7 +26,10 @@ namespace Tooling.DevConsole
             var methods = AppDomain.CurrentDomain.GetAssemblies()
                 .SelectMany( a => a.GetTypes() )
                 .SelectMany( t => t.GetMethods(
-                    BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic ) )
+                    BindingFlags.Static |
+                    BindingFlags.Instance |
+                    BindingFlags.Public |
+                    BindingFlags.NonPublic ) )
                 .Where( m => m.GetCustomAttribute<ConsoleCommandAttribute>() is not null );
 
             foreach( var method in methods )

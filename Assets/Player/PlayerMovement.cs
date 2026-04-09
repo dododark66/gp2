@@ -93,7 +93,7 @@ public class PlayerMovement : MonoBehaviour
 
     private bool groundedLastFrame;
     private LayerMask heldObjectLayer;
-    private RaycastHit groundedHit;
+    public  RaycastHit groundedHit;
     private GameObject platform;
     private Vector3 groundNormal;
     private Vector3 platformLastPos;
