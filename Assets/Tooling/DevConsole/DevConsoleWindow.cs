@@ -23,6 +23,10 @@ namespace Tooling.DevConsole
         private Vector2 scrollPosition;
         private bool focusInput;
 
+        private readonly List<string> history = new();
+        private int historyIndex = -1;
+        private const int MaxHistory = 3;
+
         private static readonly Color ColorOutput = new(0.8f, 0.8f, 0.8f);
         private static readonly Color ColorError = new(1f, 0.4f, 0.4f);
         private static readonly Color ColorInput = new(0.6f, 1f, 0.6f);
@@ -88,6 +92,16 @@ namespace Tooling.DevConsole
             }
 
             GUILayout.EndScrollView();
+            
+            var upPressed = Event.current.type == EventType.KeyDown
+                            && Event.current.keyCode == KeyCode.UpArrow;
+
+            if (upPressed && history.Count > 0)
+            {
+                historyIndex = (historyIndex + 1) % history.Count;
+                input = history[history.Count - 1 - historyIndex];
+                Event.current.Use();
+            }
 
             var enterPressed = Event.current.type == EventType.KeyDown
                                && Event.current.keyCode == KeyCode.Return;
@@ -138,6 +152,15 @@ namespace Tooling.DevConsole
         private void Submit()
         {
             if( string.IsNullOrWhiteSpace( input ) ) return;
+
+            if( history.Count == 0 || history[ ^1 ] != input )
+            {
+                history.Add( input );
+                if( history.Count > MaxHistory )
+                    history.RemoveAt( 0 );
+            }
+
+            historyIndex = -1;
 
             Log( $"> {input}", LogType.Input );
             var result = DevConsoleRegistry.ExecuteDevCommand( input );

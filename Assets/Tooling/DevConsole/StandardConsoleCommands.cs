@@ -1,9 +1,12 @@
-﻿using UnityEngine;
+﻿using Rendering;
+using UnityEditor;
+using UnityEngine;
 
 namespace Tooling.DevConsole
 {
     public class StandardConsoleCommands
     {
+
         [ ConsoleCommand( "spawn", "Spawn a prefab by name at player position" ) ]
         public static string Spawn( string prefabName )
         {
