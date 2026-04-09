@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f59ea792a934e0d8a0c4cb2fac1565c, type: 3}
-  m_Name: holdGateClosedSO 1
-  m_EditorClassIdentifier: Assembly-CSharp::Tooling.Gates.GateConfig
+  m_Script: {fileID: 11500000, guid: 87e0c3d8a88044e69b6d86030680b120, type: 3}
+  m_Name: samplePlatformSO
+  m_EditorClassIdentifier: Assembly-CSharp::Tooling.MovingPlatform.MovingPlatformConfig
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
@@ -21,12 +21,13 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
-    - Name: gateBehaviour
+    - Name: Behaviour
       Entry: 7
-      Data: 0|Tooling.Gates.WhileSignaledBehaviour, Assembly-CSharp
+      Data: 0|Tooling.MovingPlatform.SignaledOnceBehaviour, Assembly-CSharp
     - Name: 
       Entry: 8
       Data: 
-  openByDefault: 0
-  openSpeed: 1
-  closeSpeed: 1
+  startStopTiming: {x: 0.5, y: 0.5}
+  speed: 0.1
+  shouldPingPong: 0
+  pingPongTime: 0
