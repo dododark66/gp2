@@ -13,7 +13,7 @@ public class PairManager : Singleton<PairManager>
 
     [ SerializeField, AssetsOnly ]
     private GameObject m_playerModelA;
-
+    
     [ SerializeField, AssetsOnly ]
     private GameObject m_playerModelB;
 
