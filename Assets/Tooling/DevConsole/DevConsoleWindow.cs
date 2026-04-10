@@ -53,7 +53,7 @@ namespace Tooling.DevConsole
             PlayerPrefs.SetInt( $"{HistoryKey}_count", history.Count );
             PlayerPrefs.Save();
         }
-//
+        
         private void LoadHistory()
         {
             var count = PlayerPrefs.GetInt( $"{HistoryKey}_count", 0 );

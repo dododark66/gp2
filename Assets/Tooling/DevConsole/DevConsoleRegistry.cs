@@ -9,20 +9,17 @@ namespace Tooling.DevConsole
     public static class DevConsoleRegistry
     {
         private static Dictionary<string, ConsoleCommandEntry> _commands;
+        private static bool _discovered = false;
 
         public static IReadOnlyDictionary<string, ConsoleCommandEntry> Commands
         {
             get
             {
-                if( _commands == null ) Discover();
+                if( _discovered ) return _commands;
+                Discover();
+                _discovered = true;
                 return _commands;
             }
-        }
-
-        [ RuntimeInitializeOnLoadMethod( RuntimeInitializeLoadType.BeforeSceneLoad ) ]
-        private static void Initialize()
-        {
-            if( _commands == null ) Discover();
         }
 
         private static void Discover()
