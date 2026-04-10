@@ -144,11 +144,13 @@ public class PlayerMovement : MonoBehaviour
             UpdateSound();
             return;
         }
+        
 
         grounded = groundCheck();
         animator.SetBool( "InAir", !grounded );
-        
-        if( Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f )
+
+        if( (Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
+            inputDir.magnitude > 0.0f )
         {
             animator.SetBool( Moving, true );
         }
@@ -168,7 +170,6 @@ public class PlayerMovement : MonoBehaviour
 
 
         TryCrouch();
-        transform.rotation = playerModel.rotation;
 
         if( grounded )
         {
@@ -187,6 +188,7 @@ public class PlayerMovement : MonoBehaviour
             moveOnPlatform();
         }
 
+        transform.rotation = Quaternion.Euler( 0, playerModel.rotation.eulerAngles.y, 0 );
         UpdateSound();
 
         if( flipping )
@@ -210,7 +212,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
         groundedLastFrame = grounded;
-        
         
     }
 

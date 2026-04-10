@@ -56,6 +56,7 @@ public class PlayerGrab : MonoBehaviour
     private LayerMask playerLayer;
     private LayerMask defaultLayer;
     private LayerMask ignoreRaycastLayer;
+    private Vector3 grabbedobjpos;
 
 
     private enum TargetType
@@ -102,6 +103,7 @@ public class PlayerGrab : MonoBehaviour
     private void FixedUpdate()
     {
         if( !grabbedObject ) return;
+        
         Vector3 grabbedToCamera = cameraPosition.position - grabbedObject.position;
 
         if( checkWallRange( grabbedObject.position, grabbedToCamera.normalized, grabbedToCamera.magnitude ) )
@@ -111,6 +113,8 @@ public class PlayerGrab : MonoBehaviour
         }
 
         Vector3 targetPos = cameraPosition.position + cameraPosition.forward * holdDistance;
+
+
 
         Vector3 toTarget = targetPos - grabbedObject.position;
         Vector3 force = toTarget * followStrength - grabbedObject.linearVelocity * followDamping;
@@ -154,20 +158,25 @@ public class PlayerGrab : MonoBehaviour
             {
                 child.gameObject.layer = heldObjectLayer;
             }
-
+            
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
         if( target == TargetType.Player )
         {
-            Debug.Log( "player" );
             if( !canGrab )
                 return;
+            player.other.animator.SetBool( "Grabbing", true );
             grabbedObject = player.other.rb;
             player.other.grab.canGrab = false;
+            grabbedObject.freezeRotation = false;
             player.other.thisPlayerSwitchable = false;
+            player.other.animator.SetBool( "InAir", true );
             grabbedObjectColl = player.other.playerColl;
+            player.other.playerColl.center = new Vector3( 0, 0.5f, 0 );
+            player.other.playerColl.height = 1;
             grabbedObjectColl.gameObject.layer = heldObjectLayer;
+            
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
@@ -186,10 +195,14 @@ public class PlayerGrab : MonoBehaviour
             return;
         if( grabbedObject == player.other.rb )
         {
+            player.other.thisPlayerSwitchable = true;
             player.other.grab.canGrab = true;
             player.other.conductorColl.enabled = true;
-            player.other.thisPlayerSwitchable = true;
+            player.other.rb.freezeRotation = true;
+            player.other.rb.rotation = Quaternion.Euler( 0, grabbedObject.rotation.eulerAngles.y, 0 );
             player.other.playerColl.gameObject.layer = playerLayer;
+            player.other.playerColl.center = new Vector3( 0, 0.8125f, 0 );
+            player.other.playerColl.height = 1.625f;
             Transform child = grabbedObject.transform.Find( "InfluenceArea" );
             if( child is not null )
             {
