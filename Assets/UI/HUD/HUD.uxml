@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="root" style="flex-grow: 1; flex-direction: column-reverse;">
+        <ui:VisualElement name="crosshair" style="flex-grow: 1; flex-shrink: 0; width: auto; height: auto; position: absolute; top: 49%; left: 49.6%; right: 49.6%; bottom: 49%;">
+            <ui:Image source="project://database/Assets/UI/HUD.aseprite?fileID=-4591006227201926627&amp;guid=74dafd3b4735f9640a8a874b6d55a89a&amp;type=3#Diamond" style="flex-grow: 1; flex-shrink: 0;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="backpack" style="flex-grow: 0; flex-shrink: 0; flex-direction: row; margin-bottom: 4px; margin-left: 4px;">
+            <ui:Image name="backpackBackground" source="project://database/Assets/UI/HUD.aseprite?fileID=-3596307881913748331&amp;guid=74dafd3b4735f9640a8a874b6d55a89a&amp;type=3#Circle" tint-color="rgba(100, 100, 100, 0.39)"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
