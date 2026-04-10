@@ -298,8 +298,8 @@ public class PlayerMovement : MonoBehaviour
 
     private bool headCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position + new Vector3( 0, 0.5f, 0 ), -gravityDir );
-        if( Physics.SphereCast( ray, 0.4f, out var _, 1.0f ) )
+        Ray ray = new Ray( cameraPosition.position - new Vector3(0, 0.5f, 0), -gravityDir );
+        if( Physics.SphereCast( ray, 0.4f, out var _, 0.75f ) )
         {
             tempSpeed = crouchSpeed;
             return false;
@@ -387,8 +387,8 @@ public class PlayerMovement : MonoBehaviour
         if( crouch )
         {
             tempSpeed = crouchSpeed;
-            playerColl.height = 1.5f;
-            playerColl.center = new Vector3( playerColl.center.x, 0.75f, playerColl.center.z );
+            playerColl.height = 1.22f;
+            playerColl.center = new Vector3( playerColl.center.x, 0.61f, playerColl.center.z );
             cameraPosition.localPosition =
                 new Vector3( cameraPosition.localPosition.x, 0.0f, cameraPosition.localPosition.z );
             currentlyCrouched = true;
@@ -396,8 +396,8 @@ public class PlayerMovement : MonoBehaviour
         else if( headCheck() )
         {
             tempSpeed = moveSpeed;
-            playerColl.height = 2f;
-            playerColl.center = new Vector3( playerColl.center.x, 1f, playerColl.center.z );
+            playerColl.height = 1.625f;
+            playerColl.center = new Vector3( playerColl.center.x, 0.8125f, playerColl.center.z );
             cameraPosition.localPosition =
                 new Vector3( cameraPosition.localPosition.x, 0.5f, cameraPosition.localPosition.z );
             currentlyCrouched = false;
