@@ -147,6 +147,15 @@ public class PlayerMovement : MonoBehaviour
 
         grounded = groundCheck();
         animator.SetBool( "InAir", !grounded );
+        
+        if( Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f )
+        {
+            animator.SetBool( Moving, true );
+        }
+        else
+        {
+            animator.SetBool( Moving, false );
+        }
 
         if( attach )
             TryAttach();
@@ -159,6 +168,7 @@ public class PlayerMovement : MonoBehaviour
 
 
         TryCrouch();
+        transform.rotation = playerModel.rotation;
 
         if( grounded )
         {
@@ -179,7 +189,6 @@ public class PlayerMovement : MonoBehaviour
 
         UpdateSound();
 
-        transform.rotation = playerModel.rotation;
         if( flipping )
         {
             fliptimer += Time.deltaTime;
@@ -202,14 +211,7 @@ public class PlayerMovement : MonoBehaviour
 
         groundedLastFrame = grounded;
         
-        if( Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f )
-        {
-            animator.SetBool( Moving, true );
-        }
-        else
-        {
-            animator.SetBool( Moving, false );
-        }
+        
     }
 
     private void airMove()
@@ -251,10 +253,10 @@ public class PlayerMovement : MonoBehaviour
 
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
             rb.AddForce( jumpVec );
+            animator.SetBool( "Jump", true );
 
             AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerJump, groundedHit.point );
             jumped = false;
-            animator.SetBool( "Jump", true );
         }
 
         moveDir = Vector3.ProjectOnPlane( moveDir, groundNormal ).normalized * tempSpeed;
@@ -296,7 +298,7 @@ public class PlayerMovement : MonoBehaviour
 
     private bool headCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position - new Vector3( 0, 0.5f, 0 ), -gravityDir );
+        Ray ray = new Ray( playerModel.transform.position + new Vector3( 0, 0.5f, 0 ), -gravityDir );
         if( Physics.SphereCast( ray, 0.4f, out var _, 1.0f ) )
         {
             tempSpeed = crouchSpeed;
@@ -386,7 +388,7 @@ public class PlayerMovement : MonoBehaviour
         {
             tempSpeed = crouchSpeed;
             playerColl.height = 1.5f;
-            playerColl.center = new Vector3( playerColl.center.x, -0.25f, playerColl.center.z );
+            playerColl.center = new Vector3( playerColl.center.x, 0.75f, playerColl.center.z );
             cameraPosition.localPosition =
                 new Vector3( cameraPosition.localPosition.x, 0.0f, cameraPosition.localPosition.z );
             currentlyCrouched = true;
@@ -395,7 +397,7 @@ public class PlayerMovement : MonoBehaviour
         {
             tempSpeed = moveSpeed;
             playerColl.height = 2f;
-            playerColl.center = new Vector3( playerColl.center.x, 0f, playerColl.center.z );
+            playerColl.center = new Vector3( playerColl.center.x, 1f, playerColl.center.z );
             cameraPosition.localPosition =
                 new Vector3( cameraPosition.localPosition.x, 0.5f, cameraPosition.localPosition.z );
             currentlyCrouched = false;
@@ -408,6 +410,8 @@ public class PlayerMovement : MonoBehaviour
     {
         animkill = !animkill;
         animator.SetBool( "animkill", animkill );
+    }
+
     private void UpdateSound()
     {
         if( isActivePlayer && grounded && rb.linearVelocity.magnitude > 0f )

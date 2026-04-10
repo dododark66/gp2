@@ -160,6 +160,7 @@ public class PlayerGrab : MonoBehaviour
 
         if( target == TargetType.Player )
         {
+            Debug.Log( "player" );
             if( !canGrab )
                 return;
             grabbedObject = player.other.rb;
