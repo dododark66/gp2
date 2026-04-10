@@ -103,10 +103,18 @@ public class PlayerGrab : MonoBehaviour
     private void FixedUpdate()
     {
         if( !grabbedObject ) return;
+        if( grabbedObject == player.other.rb )
+        { 
+            grabbedobjpos = new Vector3( grabbedObject.position.x, grabbedObject.position.y - 0.5f, grabbedObject.position.z );
+        }
+        else
+        {
+            grabbedobjpos = grabbedObject.position;
+        }
         
-        Vector3 grabbedToCamera = cameraPosition.position - grabbedObject.position;
+        Vector3 grabbedToCamera = cameraPosition.position - grabbedobjpos;
 
-        if( checkWallRange( grabbedObject.position, grabbedToCamera.normalized, grabbedToCamera.magnitude ) )
+        if( checkWallRange( grabbedobjpos, grabbedToCamera.normalized, grabbedToCamera.magnitude ) )
         {
             release();
             return;
@@ -116,7 +124,7 @@ public class PlayerGrab : MonoBehaviour
 
 
 
-        Vector3 toTarget = targetPos - grabbedObject.position;
+        Vector3 toTarget = targetPos - grabbedobjpos;
         Vector3 force = toTarget * followStrength - grabbedObject.linearVelocity * followDamping;
         grabbedObject.AddForce( force, ForceMode.Acceleration );
 
