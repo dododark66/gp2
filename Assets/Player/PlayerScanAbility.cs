@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using Rendering;
 using Sirenix.OdinInspector;
 using Tooling.DevConsole;
 using UnityEngine;
@@ -33,21 +35,30 @@ namespace Player
         [ Tooltip( "Controls expansion speed over time. X = time (0-1), Y = speed multiplier" ) ]
         private AnimationCurve expansionCurve = AnimationCurve.EaseInOut( 0f, 0.3f, 1f, 1f );
 
+        [ SerializeField ]
+        private ScanTagSettings scanTagSettings;
+
         private bool isScanning;
         private bool onCooldown;
         private float progress;
         private float cooldownTimer;
         private bool isFading;
         private float fadeProgress;
+        private PlayerMovement selfRef;
+
+        private readonly HashSet<Scannable> activated = new();
+        private Scannable[] scannables;
+        private Vector3 scanOrigin;
 
         [ ConsoleCommand( "shTest", "Test fire shader", requiresTarget: true ) ]
         public void FireScanAbility()
         {
             if( isScanning || onCooldown ) return;
+            scannables = FindObjectsByType<Scannable>( FindObjectsInactive.Exclude );
 
-            var self = GetComponent<PlayerMovement>();
-
-            Shader.SetGlobalVector( ScanOrigin, self.groundedHit.point );
+            scanOrigin = selfRef.groundedHit.point;
+            activated.Clear();
+            Shader.SetGlobalVector( ScanOrigin, scanOrigin );
             Shader.SetGlobalFloat( MaxScanRange, maxRange );
             Shader.SetGlobalFloat( ScanFade, 1f );
             Shader.SetGlobalFloat( ScanProgression, 0f );
@@ -57,6 +68,8 @@ namespace Player
 
         private void Awake()
         {
+            ScanInfoTag.Initialize( scanTagSettings );
+            selfRef = GetComponent<PlayerMovement>();
             Shader.SetGlobalFloat( ScanFade, 0f );
             Shader.SetGlobalFloat( MaxScanRange, maxRange );
         }
@@ -70,12 +83,21 @@ namespace Player
                     onCooldown = false;
             }
 
-            if( isScanning )
+            if( isScanning && scannables != null )
             {
                 var speedMultiplier = expansionCurve.Evaluate( progress );
                 progress += (Time.deltaTime / duration) * speedMultiplier;
                 progress = Mathf.Clamp01( progress );
                 Shader.SetGlobalFloat( ScanProgression, progress );
+
+                var currentRadius = progress * maxRange;
+                foreach( var scannable in scannables )
+                {
+                    if( scannable == null || activated.Contains( scannable ) ) continue;
+                    if( !(Vector3.Distance( scanOrigin, scannable.transform.position ) <= currentRadius) ) continue;
+                    scannable.Activate();
+                    activated.Add( scannable );
+                }
 
                 if( progress >= 1f )
                 {

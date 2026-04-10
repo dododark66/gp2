@@ -7,13 +7,11 @@ namespace Rendering
 {
     public class Scannable : MonoBehaviour
     {
-        [ Title( "Visuals" ) ]
-        public Color lightUpColor;
 
-        [ FormerlySerializedAs( "FadeDuration" ) ]
         [ SuffixLabel( "Seconds" ) ]
         public float fadeDuration = 5f;
 
+        [ Title( "Tag config" ) ]
         public bool hasTag;
 
         [ ShowIf( "hasTag" ) ]
@@ -32,7 +30,9 @@ namespace Rendering
         private void Awake()
         {
             if( hasTag )
+            {
                 infoTag = ScanInfoTag.Create( this );
+            }
         }
 
         public void Activate()

@@ -273,31 +273,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b6d4546e67040d5886370c54adf5286, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerScanAbility
-  duration: 1
-  cooldown: 2
-  fadeOutDuration: 1.5
+  duration: 1.5
+  cooldown: 1
+  fadeOutDuration: 2
   maxRange: 100
   expansionCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.20041755
-      inSlope: 0
-      outSlope: 0
+      value: 0.1
+      inSlope: -3.150793
+      outSlope: -3.150793
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0
+      outWeight: 0.20633526
     - serializedVersion: 3
       time: 0.2
       value: 1
-      inSlope: 6.596787
-      outSlope: 6.596787
+      inSlope: 0.12074783
+      outSlope: 0.12074783
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.044481058
+      inWeight: 0.40743902
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  scanTagSettings: {fileID: 11400000, guid: 996f022200516de42b16bdb6f6b2f7f2, type: 2}
