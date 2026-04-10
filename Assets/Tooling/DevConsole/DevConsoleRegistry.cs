@@ -9,15 +9,12 @@ namespace Tooling.DevConsole
     public static class DevConsoleRegistry
     {
         private static Dictionary<string, ConsoleCommandEntry> _commands;
-        private static bool _discovered = false;
 
         public static IReadOnlyDictionary<string, ConsoleCommandEntry> Commands
         {
             get
             {
-                if( _discovered ) return _commands;
-                Discover();
-                _discovered = true;
+                if( _commands == null ) Discover();
                 return _commands;
             }
         }
