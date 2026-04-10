@@ -22,7 +22,7 @@ namespace Tooling.DevConsole
             }
         }
 
-        private static void Discover()
+        public static void Discover()
         {
             _commands = new Dictionary<string, ConsoleCommandEntry>();
 
