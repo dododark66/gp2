@@ -160,11 +160,6 @@ public class PlayerGrab : MonoBehaviour
             grabbedObject = rb;
             grabbedObjectColl = hit.collider;
             grabbedObject.gameObject.layer = heldObjectLayer;
-            Transform child = grabbedObject.transform.Find( "InfluenceArea" );
-            if( child is not null )
-            {
-                child.gameObject.layer = heldObjectLayer;
-            }
 
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
@@ -202,6 +197,7 @@ public class PlayerGrab : MonoBehaviour
             return;
         if( grabbedObject == player.other.rb )
         {
+            //
             player.other.thisPlayerSwitchable = true;
             player.other.grab.canGrab = true;
             player.other.conductorColl.enabled = true;
@@ -212,20 +208,11 @@ public class PlayerGrab : MonoBehaviour
             player.other.playerColl.gameObject.layer = playerLayer;
             player.other.playerColl.center = new Vector3( 0, 0.8125f, 0 );
             player.other.playerColl.height = 1.625f;
-            Transform child = grabbedObject.transform.Find( "InfluenceArea" );
-            if( child is not null )
-            {
-                child.gameObject.layer = ignoreRaycastLayer;
-            }
+            
         }
         else
         {
             grabbedObject.gameObject.layer = defaultLayer;
-            Transform child = grabbedObject.transform.Find( "InfluenceArea" );
-            if( child is not null )
-            {
-                child.gameObject.layer = ignoreRaycastLayer;
-            }
         }
 
         grabbedObject.angularVelocity = Vector3.zero;

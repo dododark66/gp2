@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using FMODUnity;
 using Sirenix.OdinInspector;
 using Tooling.SignalLogic;
 using UnityEngine;
@@ -69,6 +71,9 @@ namespace Tooling.Conductors
         private float _lastSphereScale;
         private Vector2 _lastCapsuleScale;
         private bool _powerSuppressed = false;
+
+        private StudioEventEmitter Enabled;
+        private StudioEventEmitter Disabled;
 
         public IReadOnlyCollection<Conductor> StaticLinks => _staticLinks;
 
@@ -307,6 +312,12 @@ namespace Tooling.Conductors
                     rb.useGravity = false;
                     break;
             }
+        }
+
+        private void Start()
+        {
+            Enabled = AudioManager.Instance.CreateEventEmitter( FMODEvents.Instance.m_circuitryEnabled, gameObject );
+            Disabled = AudioManager.Instance.CreateEventEmitter( FMODEvents.Instance.m_circuitryDisabled, gameObject );
         }
 
         public void Update()
