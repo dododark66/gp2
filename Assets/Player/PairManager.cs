@@ -1,9 +1,11 @@
 using System.Collections;
+using Player;
 using Sirenix.OdinInspector;
 using Tooling.DevConsole;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+
 //aa
 [ RequireComponent( typeof(PlayerCamera) ) ]
 public class PairManager : Singleton<PairManager>
@@ -45,6 +47,8 @@ public class PairManager : Singleton<PairManager>
 
     private PlayerCamera playerCamera;
     private Camera mainCamera;
+    private PlayerScanAbility PlayerAScan;
+    private PlayerScanAbility PlayerBScan;
 
     void Start()
     {
@@ -98,6 +102,9 @@ public class PairManager : Singleton<PairManager>
         activePlayer = playerA.GetComponent<PlayerMovement>();
         inactivePlayer = playerB.GetComponent<PlayerMovement>();
 
+        PlayerAScan = playerA.GetComponent<PlayerScanAbility>();
+        PlayerBScan = playerB.GetComponent<PlayerScanAbility>();
+
         activePlayer.cameraPosition = playerABodyRefs.m_cameraPosition.transform;
         activePlayer.playerModel = playerABodyRefs.m_body.transform;
         activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<CapsuleCollider>();
@@ -112,7 +119,10 @@ public class PairManager : Singleton<PairManager>
 
         activePlayer.SetupGrab();
         inactivePlayer.SetupGrab();
-
+        
+        activePlayer.SetupScan();
+        inactivePlayer.SetupScan();
+        
         activePlayer.backPack = playerA.GetComponent<PlayerBackpack>();
         inactivePlayer.backPack = playerB.GetComponent<PlayerBackpack>();
 
@@ -122,7 +132,7 @@ public class PairManager : Singleton<PairManager>
 
         playerCamera.cameraPosition = activePlayer.cameraPosition;
         playerCamera.playerRotation = activePlayer.playerModel;
-
+        
         AttachInstant( activePlayer );
     }
 

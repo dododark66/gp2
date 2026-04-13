@@ -4,6 +4,7 @@ using Rendering;
 using Sirenix.OdinInspector;
 using Tooling.DevConsole;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
 namespace Player
@@ -38,6 +39,9 @@ namespace Player
         [ SerializeField ]
         private ScanTagSettings scanTagSettings;
 
+        private bool shouldScan;
+        private PlayerInput scanInput;
+
         private bool isScanning;
         private bool onCooldown;
         private float progress;
@@ -50,7 +54,6 @@ namespace Player
         private Scannable[] scannables;
         private Vector3 scanOrigin;
 
-        [ ConsoleCommand( "shTest", "Test fire shader", requiresTarget: true ) ]
         public void FireScanAbility()
         {
             if( isScanning || onCooldown ) return;
@@ -74,8 +77,19 @@ namespace Player
             Shader.SetGlobalFloat( MaxScanRange, maxRange );
         }
 
+        private void OnScan( InputAction.CallbackContext ctx )
+        {
+            shouldScan = ctx.ReadValueAsButton();
+        }
+
         private void Update()
         {
+            if( shouldScan )
+            {
+                FireScanAbility();
+                shouldScan = false;
+            }
+
             if( onCooldown )
             {
                 cooldownTimer -= Time.deltaTime;
@@ -118,6 +132,17 @@ namespace Player
                 if( fadeProgress <= 0f )
                     isFading = false;
             }
+        }
+
+        public void BindPlayerInput( PlayerInput input )
+        {
+            scanInput = input;
+            scanInput.actions[ "Scan" ].performed += OnScan;
+        }
+        
+        public void UnbindPlayerInput()
+        {
+            scanInput.actions[ "Scan" ].performed -= OnScan;
         }
     }
 }

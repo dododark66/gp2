@@ -1,3 +1,4 @@
+using Player;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -75,6 +76,7 @@ public class PlayerMovement : MonoBehaviour
     [ ReadOnly ]
     public PlayerGrab grab;
 
+
     [ ReadOnly ]
     public Transform backPackPos;
 
@@ -89,9 +91,10 @@ public class PlayerMovement : MonoBehaviour
 
     public bool onPlatform;
 
+    private PlayerScanAbility scan;
 
     private LayerMask heldObjectLayer;
-    public  RaycastHit groundedHit;
+    public RaycastHit groundedHit;
     private GameObject platform;
     private Vector3 groundNormal;
     private Vector3 platformLastPos;
@@ -122,6 +125,11 @@ public class PlayerMovement : MonoBehaviour
         grab.cameraPosition = cameraPosition;
         grab.playerColl = playerColl;
         thisPlayerSwitchable = true;
+    }
+
+    public void SetupScan()
+    {
+        scan = GetComponent<PlayerScanAbility>();
     }
 
     void FixedUpdate()
@@ -387,6 +395,7 @@ public class PlayerMovement : MonoBehaviour
         m_input.actions[ "Crouch" ].canceled += onCrouch;
 
         grab.BindPlayerInput( m_input );
+        scan.BindPlayerInput( m_input );
     }
 
     public void UnbindPlayerInput()
@@ -414,8 +423,8 @@ public class PlayerMovement : MonoBehaviour
         m_input.actions[ "Crouch" ].performed -= onCrouch;
         m_input.actions[ "Crouch" ].canceled -= onCrouch;
 
-
         grab.UnbindPlayerInput();
+        scan.UnbindPlayerInput();
     }
 
     public void onMove( InputAction.CallbackContext ctx )
