@@ -99,7 +99,7 @@ namespace Tooling.Gates
                 Open.Stop();
                 targetTime = _currentNormalizedTime < 0.5f ? 0f : 1f;
                 travelSpeed = isJammed ? 0f : 0.5f / Mathf.Max( gateConfig.closeSpeed, 0.001f );
-                if( !Close.IsPlaying() && (_currentNormalizedTime > 0) )
+                if( !Close.IsPlaying() && _currentNormalizedTime is > 0 and < 1 )
                 {
                     Close.Play();
                 }

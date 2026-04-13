@@ -72,9 +72,6 @@ namespace Tooling.Conductors
         private Vector2 _lastCapsuleScale;
         private bool _powerSuppressed = false;
 
-        private StudioEventEmitter Enabled;
-        private StudioEventEmitter Disabled;
-
         public IReadOnlyCollection<Conductor> StaticLinks => _staticLinks;
 
         public bool IsPowered { get; private set; }
@@ -312,12 +309,6 @@ namespace Tooling.Conductors
                     rb.useGravity = false;
                     break;
             }
-        }
-
-        private void Start()
-        {
-            Enabled = AudioManager.Instance.CreateEventEmitter( FMODEvents.Instance.m_circuitryEnabled, gameObject );
-            Disabled = AudioManager.Instance.CreateEventEmitter( FMODEvents.Instance.m_circuitryDisabled, gameObject );
         }
 
         public void Update()
