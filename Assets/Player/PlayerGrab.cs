@@ -56,6 +56,7 @@ public class PlayerGrab : MonoBehaviour
     private LayerMask playerLayer;
     private LayerMask defaultLayer;
     private LayerMask ignoreRaycastLayer;
+    private LayerMask playerMask;
     
     private Quaternion relativeRot;
     
@@ -75,6 +76,7 @@ public class PlayerGrab : MonoBehaviour
     {
         player = GetComponent<PlayerMovement>();
         wallLayer = LayerMask.GetMask( "Wall" );
+        playerMask = LayerMask.GetMask( "Player" );
         playerLayer = LayerMask.NameToLayer( "Player" );
         heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
         defaultLayer = LayerMask.NameToLayer( "Default" );
@@ -269,6 +271,8 @@ public class PlayerGrab : MonoBehaviour
 
     public bool checkWallRange( Vector3 origin, Vector3 direction, float distance )
     {
-        return Physics.Raycast( origin, direction, distance, wallLayer );
+        Ray ray = new Ray( origin, direction );
+        Debug.DrawRay( origin, direction );
+        return Physics.Raycast( ray, distance, ~playerMask, QueryTriggerInteraction.Ignore);
     }
 }
