@@ -77,7 +77,7 @@ namespace Tooling.Conductors
         public void SetPowerSuppressed( bool suppressed )
         {
             _powerSuppressed = suppressed;
-            
+
             var influenceChild = transform.Find( "InfluenceArea" );
             if( influenceChild is not null )
                 influenceChild.gameObject.SetActive( !suppressed );
