@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 {
     private static readonly int Moving = Animator.StringToHash( "Moving" );
     private static readonly int InAir = Animator.StringToHash("InAir");
@@ -67,8 +67,7 @@ public class PlayerMovement : MonoBehaviour
 
     [ ReadOnly ]
     public bool detach;
-
-
+    
     [ ReadOnly ]
     public bool grounded;
 
@@ -91,33 +90,43 @@ public class PlayerMovement : MonoBehaviour
 
     [ ReadOnly ]
     public bool thisPlayerSwitchable;
-
+    
+    [ ReadOnly ]
     public bool onPlatform;
-
+    [ ReadOnly ]
     public bool dropped;
-
+    [ ReadOnly ]
+    public bool isFlipped;
+    [ ReadOnly ]
+    public Vector3 gravityDir;
+    [ ReadOnly ]
+    public RaycastHit groundedHit;
+    [ ReadOnly ]
+    private LayerMask heldObjectLayer;
+    [ ReadOnly ]
+    public Animator animator;
+    [ ReadOnly ]
+    public float camrotangle;
 
     private bool groundedLastFrame;
-    private LayerMask heldObjectLayer;
-    public RaycastHit groundedHit;
+    private bool activateAugment;
+    private bool currentlyCrouched;
+    private bool flipping;
+    private bool crouchLastFrame;
+    private bool animkill;
+    
     private GameObject platform;
+    
     private Vector3 groundNormal;
     private Vector3 platformLastPos;
     private Vector3 platformVel;
-    private bool activateAugment;
-    private bool currentlyCrouched;
-    private bool crouchLastFrame;
-    private bool flipping;
+    
     private Quaternion startFlipRot;
     private Quaternion targetFlipRot;
+    
     private float fliptimer;
-    public float camrotangle;
-    public bool isFlipped;
-    public Vector3 gravityDir;
     private float targetAngle;
-    public Animator animator;
-    private bool animkill;
-
+    
     private EventInstance footstepInstance;
 
     private void Start()
@@ -145,14 +154,12 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         
-        
         if( !thisPlayerSwitchable )
         {
             UpdateSound();
             return;
         }
         
-
         grounded = groundCheck();
         animator.SetBool( InAir, !grounded );
 
@@ -189,8 +196,7 @@ public class PlayerMovement : MonoBehaviour
 
         if( detach )
             TryDetach();
-
-
+        
         TryCrouch();
 
         if( grounded )
@@ -209,11 +215,9 @@ public class PlayerMovement : MonoBehaviour
         {
             moveOnPlatform();
         }
-
         
         UpdateSound();
         
-
         if( grounded && !groundedLastFrame )
         {
             AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerLand, groundedHit.point );
@@ -245,8 +249,7 @@ public class PlayerMovement : MonoBehaviour
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
 
         moveDir.y = 0.0f;
-
-
+        
         if( jumped )
         {
             jumped = false;
@@ -354,10 +357,9 @@ public class PlayerMovement : MonoBehaviour
     {
         if( flipping )
             return;
-        startFlipRot = playerModel.rotation;
-        Vector3 curForward = playerModel.forward;
+        startFlipRot = transform.rotation;
+        Vector3 curForward = transform.forward;
         targetFlipRot = Quaternion.LookRotation( curForward, -toDir );
-        //transform.rotation = targetFlipRot;
         gravityDir = toDir;
         targetAngle = target;
         flipping = true;
