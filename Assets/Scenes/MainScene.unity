@@ -718,7 +718,9 @@ MonoBehaviour:
   m_spawnAllLevelsOnStart: 0
   m_levelPrefabs:
   - {fileID: 8374013409446818174, guid: 01e558e72cfd6224c8d77840fc49a7b5, type: 3}
-  - {fileID: 8275398874467581135, guid: b021f8e60b535624197a1f8a8eeea59a, type: 3}
+  - {fileID: 9006347252117191129, guid: 98d717280a83e064aa9527726cdbdf38, type: 3}
+  - {fileID: 5007245846825692989, guid: f7a4e81f17a7e994e856be2ab87a2854, type: 3}
+  - {fileID: 4929084799991305105, guid: 1431cb487b753a44ea4d9c06ac8d193a, type: 3}
   OnLevelSpawned:
     m_PersistentCalls:
       m_Calls: []
@@ -782,6 +784,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Volume Prefab
       objectReference: {fileID: 0}
+    - target: {fileID: 7937438040629367760, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
+      propertyPath: sharedProfile
+      value: 
+      objectReference: {fileID: 11400000, guid: 1509386b87a8f374dbf666fd47eb3518, type: 2}
     - target: {fileID: 8220257252252111546, guid: 44c219b6503e9f8409a9b1daf873f9bb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1083,9 +1089,9 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.01
+  near clip plane: 0.3
   far clip plane: 100
-  field of view: 60
+  field of view: 90
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
