@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    private static readonly int Moving = Animator.StringToHash( "Moving" );
     public bool isActivePlayer = false;
 
     [ InlineEditor ]
@@ -90,10 +91,12 @@ public class PlayerMovement : MonoBehaviour
 
     public bool onPlatform;
 
+    public bool dropped;
+
 
     private bool groundedLastFrame;
     private LayerMask heldObjectLayer;
-    public  RaycastHit groundedHit;
+    public RaycastHit groundedHit;
     private GameObject platform;
     private Vector3 groundNormal;
     private Vector3 platformLastPos;
@@ -109,6 +112,8 @@ public class PlayerMovement : MonoBehaviour
     public bool isFlipped;
     public Vector3 gravityDir;
     private float targetAngle;
+    public Animator animator;
+    private bool animkill;
 
     private EventInstance footstepInstance;
 
@@ -123,6 +128,7 @@ public class PlayerMovement : MonoBehaviour
         heldObjectLayer = LayerMask.GetMask( "HeldObject", "Ignore Raycast" );
         platformLastPos = Vector3.zero;
         gravityDir = Vector3.down;
+        animkill = false;
     }
 
     public void SetupGrab()
@@ -135,13 +141,42 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        
+        
         if( !thisPlayerSwitchable )
         {
             UpdateSound();
             return;
         }
+        
 
         grounded = groundCheck();
+        animator.SetBool( "InAir", !grounded );
+
+        if( (Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
+            inputDir.magnitude > 0.0f )
+        {
+            animator.SetBool( Moving, true );
+        }
+        else
+        {
+            animator.SetBool( Moving, false );
+        }
+        
+        if( flipping )
+        {
+            fliptimer += Time.deltaTime;
+            float t = fliptimer / 0.5f;
+            t = Mathf.Clamp01( t );
+            transform.rotation = Quaternion.Slerp( startFlipRot, targetFlipRot, t );
+            camrotangle = Mathf.Lerp( camrotangle, targetAngle, t );
+            if( t >= 1 )
+            {
+                flipping = false;
+                transform.rotation = targetFlipRot;
+                fliptimer = 0.0f;
+            }
+        }
 
         if( attach )
             TryAttach();
@@ -163,6 +198,7 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             rb.useGravity = true;
+            animator.SetBool( "InAir", true );
             airMove();
         }
 
@@ -171,23 +207,9 @@ public class PlayerMovement : MonoBehaviour
             moveOnPlatform();
         }
 
+        
         UpdateSound();
-
-        transform.rotation = playerModel.rotation;
-        if( flipping )
-        {
-            fliptimer += Time.deltaTime;
-            float t = fliptimer / 0.25f;
-            t = Mathf.Clamp01( t );
-            playerModel.rotation = Quaternion.Slerp( startFlipRot, targetFlipRot, t );
-            camrotangle = Mathf.Lerp( camrotangle, targetAngle, t );
-            if( t >= 1 )
-            {
-                flipping = false;
-                playerModel.rotation = targetFlipRot;
-                fliptimer = 0.0f;
-            }
-        }
+        
 
         if( grounded && !groundedLastFrame )
         {
@@ -195,6 +217,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         groundedLastFrame = grounded;
+        
     }
 
     private void airMove()
@@ -211,6 +234,7 @@ public class PlayerMovement : MonoBehaviour
             Vector3 accelVec = Vector3.ClampMagnitude( desired, maxAccel );
             rb.linearVelocity += new Vector3( accelVec.x, 0.0f, accelVec.z );
         }
+        
     }
 
     private void groundMove()
@@ -235,8 +259,10 @@ public class PlayerMovement : MonoBehaviour
 
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
             rb.AddForce( jumpVec );
+            animator.SetBool( "Jump", true );
 
             AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerJump, groundedHit.point );
+            jumped = false;
         }
 
         moveDir = Vector3.ProjectOnPlane( moveDir, groundNormal ).normalized * tempSpeed;
@@ -247,9 +273,9 @@ public class PlayerMovement : MonoBehaviour
 
     private bool groundCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position, gravityDir );
+        Ray ray = new Ray( transform.position, gravityDir );
 
-        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.45f, ~heldObjectLayer ) )
+        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.7f, ~heldObjectLayer ) )
         {
             groundNormal = hit.normal;
             groundedHit = hit;
@@ -278,8 +304,8 @@ public class PlayerMovement : MonoBehaviour
 
     private bool headCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position - new Vector3( 0, 0.5f, 0 ), -gravityDir );
-        if( Physics.SphereCast( ray, 0.4f, out var _, 1.0f ) )
+        Ray ray = new Ray( cameraPosition.position - new Vector3(0, 0.5f, 0), -gravityDir );
+        if( Physics.SphereCast( ray, 0.4f, out var _, 0.75f ) )
         {
             tempSpeed = crouchSpeed;
             return false;
@@ -311,6 +337,14 @@ public class PlayerMovement : MonoBehaviour
             playerModel.transform.localRotation = Quaternion.identity;
             crouch = false;
         }
+    }
+    
+    public void SetPlayerFlip(Quaternion startRot, Quaternion targetRot)
+    {
+        startFlipRot = startRot;
+        targetFlipRot = targetRot;
+        targetAngle = 0;
+        flipping = true;
     }
 
     public void TryFlip( Vector3 toDir, float target )
@@ -367,8 +401,8 @@ public class PlayerMovement : MonoBehaviour
         if( crouch )
         {
             tempSpeed = crouchSpeed;
-            playerColl.height = 1.5f;
-            playerColl.center = new Vector3( playerColl.center.x, -0.25f, playerColl.center.z );
+            playerColl.height = 1.22f;
+            playerColl.center = new Vector3( playerColl.center.x, 0.61f, playerColl.center.z );
             cameraPosition.localPosition =
                 new Vector3( cameraPosition.localPosition.x, 0.0f, cameraPosition.localPosition.z );
             currentlyCrouched = true;
@@ -376,14 +410,20 @@ public class PlayerMovement : MonoBehaviour
         else if( headCheck() )
         {
             tempSpeed = moveSpeed;
-            playerColl.height = 2f;
-            playerColl.center = new Vector3( playerColl.center.x, 0f, playerColl.center.z );
+            playerColl.height = 1.625f;
+            playerColl.center = new Vector3( playerColl.center.x, 0.8125f, playerColl.center.z );
             cameraPosition.localPosition =
                 new Vector3( cameraPosition.localPosition.x, 0.5f, cameraPosition.localPosition.z );
             currentlyCrouched = false;
         }
 
         crouchLastFrame = currentlyCrouched;
+    }
+
+    public void funnyAnimationKillHAHA()
+    {
+        animkill = !animkill;
+        animator.SetBool( "animkill", animkill );
     }
 
     private void UpdateSound()
