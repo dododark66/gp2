@@ -23,6 +23,10 @@ public class PlayerBackpack : MonoBehaviour
 
     public void tryInsert( Rigidbody item )
     {
+        if( player.grab.checkWallRange( player.transform.position, player.transform.forward, player.grab.holdDistance + 0.25f ) )
+        {
+            return;
+        }
         player.grab.release();
         if( occupied )
         {
