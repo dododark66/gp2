@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using FMODUnity;
 using Sirenix.OdinInspector;
 using Tooling.SignalLogic.SignalTypes;
 using UnityEngine;
@@ -31,12 +32,17 @@ namespace Tooling.Gates
         private float _currentNormalizedTime;
         private bool _isSignaledToOpen;
 
+        private StudioEventEmitter Open;
+        private StudioEventEmitter Close;
+
         private void Start()
         {
             _animator = GetComponent<Animator>();
             if( gateConfig == null ) return;
             _currentNormalizedTime = gateConfig.openByDefault ? 0.5f : 0f;
             _animator.SetFloat( NormalizedTimeHash, _currentNormalizedTime );
+            Open = AudioManager.Instance.CreateEventEmitter( FMODEvents.Instance.m_gateOpen, gameObject );
+            Close = AudioManager.Instance.CreateEventEmitter( FMODEvents.Instance.m_gateClose, gameObject );
         }
 
         public void SetJammedByHalf( GameObject half, bool jammed )
@@ -77,16 +83,26 @@ namespace Tooling.Gates
 
             if( shouldBeOpen )
             {
+                Close.Stop();
                 if( _currentNormalizedTime >= 1f )
                     _currentNormalizedTime = 0f;
 
                 targetTime = 0.5f;
                 travelSpeed = 0.5f / Mathf.Max( gateConfig.openSpeed, 0.001f );
+                if( !Open.IsPlaying() && _currentNormalizedTime != 0.5f )
+                {
+                    Open.Play();
+                }
             }
             else
             {
+                Open.Stop();
                 targetTime = _currentNormalizedTime < 0.5f ? 0f : 1f;
                 travelSpeed = isJammed ? 0f : 0.5f / Mathf.Max( gateConfig.closeSpeed, 0.001f );
+                if( !Close.IsPlaying() && _currentNormalizedTime is > 0 and < 1 )
+                {
+                    Close.Play();
+                }
             }
 
             _currentNormalizedTime = Mathf.MoveTowards( _currentNormalizedTime, targetTime, travelSpeed * Time.deltaTime );

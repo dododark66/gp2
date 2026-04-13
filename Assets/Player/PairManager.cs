@@ -107,13 +107,15 @@ public class PairManager : Singleton<PairManager>
         activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<CapsuleCollider>();
         activePlayer.backPackPos = playerABodyRefs.m_backPack.transform;
         activePlayer.other = inactivePlayer;
+        activePlayer.animator = playerABodyRefs.m_animator;
 
         inactivePlayer.cameraPosition = playerBBodyRefs.m_cameraPosition.transform;
         inactivePlayer.playerModel = playerBBodyRefs.m_body.transform;
         inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<CapsuleCollider>();
         inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
         inactivePlayer.other = activePlayer;
-
+        inactivePlayer.animator = playerBBodyRefs.m_animator;
+            
         activePlayer.SetupGrab();
         inactivePlayer.SetupGrab();
 

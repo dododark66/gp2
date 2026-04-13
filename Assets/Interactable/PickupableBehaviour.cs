@@ -1,4 +1,5 @@
-﻿using Sirenix.OdinInspector;
+﻿using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Interactable
@@ -12,7 +13,6 @@ namespace Interactable
         public float weight = 0.5f;
 
         [ SerializeField ]
-        [ MinValue( 0.5f ) ]
         public float drag = 0.5f;
 
         [ SerializeField ]
@@ -25,18 +25,18 @@ namespace Interactable
         [ SerializeField ]
         public bool isBackpackable = true;
 
+        [ SerializeField ]
+        private PlayerMovement _playerMovement;
+
         private Rigidbody _rigidbody;
 
         public void Awake()
         {
             _rigidbody = GetComponent<Rigidbody>();
             ApplyPhysicsConfig();
+            _playerMovement = GetComponent<PlayerMovement>();
         }
-
-        public void FixedUpdate()
-        {
-            _rigidbody.AddForce( Physics.gravity * ((gravityScale - 1f) * _rigidbody.mass) );
-        }
+        
 
         private void ApplyPhysicsConfig()
         {
@@ -44,6 +44,15 @@ namespace Interactable
             _rigidbody.mass = weight;
             _rigidbody.linearDamping = drag;
             _rigidbody.useGravity = useGravity;
+        }
+
+        public void ApplyPlayerOffset()
+        {
+            _playerMovement.playerModel.position += new Vector3( 0, 0.5f, 0 );
+        }
+        public void RemovePlayerOffset()
+        {
+            _playerMovement.playerModel.position -= new Vector3( 0, 0.5f, 0 );
         }
 
         public void Interact()

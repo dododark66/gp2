@@ -68,21 +68,15 @@ public class PlayerCamera : MonoBehaviour
             currentY -= lookDir.y * sensitivity;
         }
         
-
         currentY = Mathf.Clamp( currentY, yMinValue, yMaxValue );
-
-
-        mainCamera.transform.position = cameraPosition.position;
-
         
+        mainCamera.transform.position = cameraPosition.position;
         
         Quaternion playerRot = Quaternion.Euler( 0.0f, currentX, active.camrotangle );
-        playerRotation.rotation = playerRot;
+        active.transform.rotation = playerRot;
         Quaternion rotation = Quaternion.Euler( currentY, currentX, active.camrotangle );
         mainCamera.transform.rotation = rotation;
         cameraPosition.rotation = rotation;
-
-        
     }
 
     private PlayerInput m_input;
