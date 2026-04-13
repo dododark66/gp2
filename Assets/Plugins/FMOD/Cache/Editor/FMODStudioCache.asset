@@ -1,5 +1,32 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9024774325523368776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Character/Temporary Footsteps
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Character/Temporary Footsteps
+  Guid:
+    Data1: 1506157302
+    Data2: 1274787841
+    Data3: -377457250
+    Data4: -2085604602
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 5000
 --- !u!114 &-8775984571162073036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72,6 +99,33 @@ MonoBehaviour:
   lastModified: 639105504757253900
   FileSizes: []
   Exists: 1
+--- !u!114 &-8437258827004182116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Gate/Gate Close
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Gate/Gate Close
+  Guid:
+    Data1: -1734555065
+    Data2: 1294507694
+    Data3: 1787015306
+    Data4: 921943003
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-7884518593991352857
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -116,6 +170,60 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &-7271504742498723417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Gate/Gate Open
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Gate/Gate Open
+  Guid:
+    Data1: -1967006433
+    Data2: 1092763722
+    Data3: -910937178
+    Data4: -2041588720
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-7245456540085838319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drones/Drone 8?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drones/Drone 8?
+  Guid:
+    Data1: -653198041
+    Data2: 1225604896
+    Data3: -527877213
+    Data4: -319939823
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
 --- !u!114 &-6952308355052446996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,6 +296,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 57648
+--- !u!114 &-6380808969515550180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drones/Drone 10?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drones/Drone 10?
+  Guid:
+    Data1: 1289073300
+    Data2: 1080902616
+    Data3: 1005386665
+    Data4: -1846152289
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
 --- !u!114 &-6356992226166808948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243,6 +378,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 57648
+--- !u!114 &-6338656697464471977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Character/Jumps
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Character/Jumps
+  Guid:
+    Data1: 1694760970
+    Data2: 1242708762
+    Data3: 1965933454
+    Data4: -973489534
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 620
+--- !u!114 &-6148983770681751004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Bubbles/Bubbles 3
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Bubbles/Bubbles 3
+  Guid:
+    Data1: 65882343
+    Data2: 1334732058
+    Data3: 1320307085
+    Data4: 1387526934
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 78806
 --- !u!114 &-5894918543810219853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270,6 +459,61 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 9648
+--- !u!114 &-5851168453645133411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Steam folder/Steam continious 2
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Steam folder/Steam continious 2
+  Guid:
+    Data1: -1448361474
+    Data2: 1293161301
+    Data3: -160195153
+    Data4: 1600804384
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 7400
+--- !u!114 &-5836827473156585178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Character/Landings
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Character/Landings
+  Guid:
+    Data1: -81613113
+    Data2: 1202147435
+    Data3: 157657486
+    Data4: -664072989
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -2999134765889822213}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-5696269262392204883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,6 +541,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 9648
+--- !u!114 &-5682218413327613466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Soundscapes/Soundscape 2
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Soundscapes/Soundscape 2
+  Guid:
+    Data1: 495980165
+    Data2: 1232630754
+    Data3: -313906015
+    Data4: -1314247149
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 270000
+--- !u!114 &-5660206328977198351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Synth Pads/Synth Pad 2?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Synth Pads/Synth Pad 2?
+  Guid:
+    Data1: 826823576
+    Data2: 1139814441
+    Data3: -762691160
+    Data4: 1189725823
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
 --- !u!114 &-5656720489692597373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -324,6 +622,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 270000
+--- !u!114 &-5638922613864350474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Circuitry/Circuitry Off
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Circuitry/Circuitry Off
+  Guid:
+    Data1: -2125963281
+    Data2: 1276013547
+    Data3: 1675738754
+    Data4: 1803519921
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-5440645114087119854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -459,6 +784,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 260
+--- !u!114 &-4850496078374111571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Buttons/Button
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Buttons/Button
+  Guid:
+    Data1: -1695265505
+    Data2: 1312357665
+    Data3: -1322340200
+    Data4: -1034055624
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 260
 --- !u!114 &-4790144185082584285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -486,6 +838,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 60048
+--- !u!114 &-4741098714749117066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 3*
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 3*
+  Guid:
+    Data1: -2118551963
+    Data2: 1307821103
+    Data3: -895548538
+    Data4: -2124248481
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9648
 --- !u!114 &-4735630344974347283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -513,6 +892,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 907
+--- !u!114 &-4716906661330498556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Synth Pads/Synth Pad 7?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Synth Pads/Synth Pad 7?
+  Guid:
+    Data1: 1848812987
+    Data2: 1317492468
+    Data3: -1082591605
+    Data4: -1044446951
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
+--- !u!114 &-4412952126643318921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 9?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 9?
+  Guid:
+    Data1: 2062061393
+    Data2: 1317046534
+    Data3: 1761651876
+    Data4: 1704056216
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9648
 --- !u!114 &-4345665779929941767
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -533,6 +966,87 @@ MonoBehaviour:
     Data4: 1189725823
   Banks:
   - {fileID: -6952308355052446996}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
+--- !u!114 &-4279513857391906851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Augments/Magnet On
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Augments/Magnet On
+  Guid:
+    Data1: -1249534610
+    Data2: 1223347225
+    Data3: 1950194064
+    Data4: -807958201
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 453
+--- !u!114 &-3478464367637291351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 10?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 10?
+  Guid:
+    Data1: 884521999
+    Data2: 1206551517
+    Data3: 835665823
+    Data4: 954762901
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9648
+--- !u!114 &-3472139859331982769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Synth Pads/Synth Pad 9?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Synth Pads/Synth Pad 9?
+  Guid:
+    Data1: 1274529006
+    Data2: 1077346258
+    Data3: 52125350
+    Data4: 1619665740
+  Banks:
+  - {fileID: 7997842762142462717}
   IsStream: 1
   Is3D: 1
   IsOneShot: 0
@@ -594,6 +1108,111 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 12800
+--- !u!114 &-2999134765889822213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Landings/Parameter 1
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Parameter 1
+  StudioPath: 
+  Min: 0
+  Max: 10
+  Default: 0
+  ID:
+    data1: 1901230793
+    data2: 3819294488
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &-2971461453508377556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Augments/Magnet Augment
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Augments/Magnet Augment
+  Guid:
+    Data1: 1477403687
+    Data2: 1149870591
+    Data3: -665994063
+    Data4: -1085918707
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 58072
+--- !u!114 &-2757732262551162219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Synth Pads/Synth Pad 6?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Synth Pads/Synth Pad 6?
+  Guid:
+    Data1: 1046375309
+    Data2: 1254512579
+    Data3: 1252310963
+    Data4: -75388445
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
+--- !u!114 &-2694957602597276465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Synth Pads/Synth Pad 8?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Synth Pads/Synth Pad 8?
+  Guid:
+    Data1: 1350069171
+    Data2: 1117104773
+    Data3: -1632202101
+    Data4: 1045374895
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
 --- !u!114 &-2554785145081714604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -695,6 +1314,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-1204335803410415002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 4*
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 4*
+  Guid:
+    Data1: 1642998917
+    Data2: 1076352067
+    Data3: -965662334
+    Data4: 1978124460
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9648
 --- !u!114 &-456841501394093700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -722,6 +1368,87 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 9648
+--- !u!114 &-448451758271448789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Soundscapes/Soundscape 3
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Soundscapes/Soundscape 3
+  Guid:
+    Data1: 1225654569
+    Data2: 1251357141
+    Data3: 1138865570
+    Data4: 631349234
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 208000
+--- !u!114 &-346957584137970929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Synth Pads/Synth Pad 1?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Synth Pads/Synth Pad 1?
+  Guid:
+    Data1: -1450447723
+    Data2: 1229434527
+    Data3: 1812909758
+    Data4: 1481867477
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
+--- !u!114 &-39768786379292586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drones/Drone 2*
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drones/Drone 2*
+  Guid:
+    Data1: -1357796262
+    Data2: 1280005218
+    Data3: 2133412279
+    Data4: -228025338
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 153648
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -735,71 +1462,71 @@ MonoBehaviour:
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EventCache
   EditorBanks:
-  - {fileID: -2214047321219046927}
-  - {fileID: -6952308355052446996}
+  - {fileID: 6414340314946994682}
+  - {fileID: 7997842762142462717}
   EditorEvents:
-  - {fileID: 637503379855238764}
-  - {fileID: 5312689875364404347}
-  - {fileID: 4004424630590264931}
-  - {fileID: 1238436294652240536}
-  - {fileID: -5104964755170064146}
-  - {fileID: -1739939611363149745}
-  - {fileID: 6032662017065224572}
-  - {fileID: 302421661936669263}
-  - {fileID: 1150206365313483174}
-  - {fileID: -2554785145081714604}
-  - {fileID: 3278458369491384185}
-  - {fileID: 2049991952988767342}
-  - {fileID: -6489206082151191660}
-  - {fileID: -6815563992993486836}
-  - {fileID: 5907287370586697199}
-  - {fileID: 574326052621070440}
-  - {fileID: 2429907601097692991}
-  - {fileID: -5894918543810219853}
-  - {fileID: -5167136263439974913}
-  - {fileID: 3716860363708142228}
-  - {fileID: -5696269262392204883}
-  - {fileID: 2941083969248701716}
-  - {fileID: 585507797248417728}
-  - {fileID: 5167525671780196989}
-  - {fileID: -4735630344974347283}
-  - {fileID: -456841501394093700}
-  - {fileID: -5656720489692597373}
-  - {fileID: 2041310729605571747}
-  - {fileID: -6352779462855922337}
-  - {fileID: 3565404560800065349}
-  - {fileID: -8775984571162073036}
-  - {fileID: 4766719093353889449}
-  - {fileID: -5310216272619325470}
-  - {fileID: -4345665779929941767}
-  - {fileID: 2488960798632968421}
-  - {fileID: 4029375537949836052}
-  - {fileID: 1319366220504193420}
-  - {fileID: 8614408339455050997}
-  - {fileID: 624203948436366038}
-  - {fileID: 8661340822679189506}
-  - {fileID: 8331788650903553612}
-  - {fileID: -4790144185082584285}
-  - {fileID: -6356992226166808948}
-  - {fileID: -5440645114087119854}
-  - {fileID: 4424736024015836334}
-  - {fileID: 433872873115583162}
-  - {fileID: -3410186264945902062}
-  - {fileID: 4125780577095531157}
-  - {fileID: 5048656454604825563}
-  - {fileID: 19806043768694902}
-  - {fileID: 8472087360094973645}
-  - {fileID: -3262576884920586053}
-  - {fileID: 8437875177247995472}
-  - {fileID: -5160672835888845492}
-  - {fileID: -8754176564556071405}
+  - {fileID: 4302105343199569518}
+  - {fileID: -6338656697464471977}
+  - {fileID: -3478464367637291351}
+  - {fileID: 1167679877026413819}
+  - {fileID: -4850496078374111571}
+  - {fileID: -7271504742498723417}
+  - {fileID: 7913542832303454305}
+  - {fileID: -2971461453508377556}
+  - {fileID: -7245456540085838319}
+  - {fileID: -448451758271448789}
+  - {fileID: 3655927848677101168}
+  - {fileID: 8231725103784705417}
+  - {fileID: 8619341306891822091}
+  - {fileID: 3426032400760699633}
+  - {fileID: 1217258934330892573}
+  - {fileID: -8437258827004182116}
+  - {fileID: 8001641389044006060}
+  - {fileID: -4412952126643318921}
+  - {fileID: 5056111932490827920}
+  - {fileID: -39768786379292586}
+  - {fileID: -4741098714749117066}
+  - {fileID: 5118633431200502955}
+  - {fileID: 1435429922198646322}
+  - {fileID: -4279513857391906851}
+  - {fileID: 1421988754363942085}
+  - {fileID: 5445465474430296714}
+  - {fileID: -5682218413327613466}
+  - {fileID: -1204335803410415002}
+  - {fileID: 2966855894147013290}
+  - {fileID: 3127461695935979586}
+  - {fileID: -2757732262551162219}
+  - {fileID: -6380808969515550180}
+  - {fileID: -346957584137970929}
+  - {fileID: -5660206328977198351}
+  - {fileID: 4480816127778303018}
+  - {fileID: 2514962754696343158}
+  - {fileID: 3815842517852969258}
+  - {fileID: 7414491363866911181}
+  - {fileID: -2694957602597276465}
+  - {fileID: 196931254464085432}
+  - {fileID: -4716906661330498556}
+  - {fileID: 8539447174500525551}
+  - {fileID: -5836827473156585178}
+  - {fileID: 8052326562227229365}
+  - {fileID: 761565328256641487}
+  - {fileID: 7624002206332076771}
+  - {fileID: -6148983770681751004}
+  - {fileID: 3568968298946665275}
+  - {fileID: -3472139859331982769}
+  - {fileID: 6265671114090326905}
+  - {fileID: -5638922613864350474}
+  - {fileID: 2639358305219634069}
+  - {fileID: 6312337434856869219}
+  - {fileID: -9024774325523368776}
+  - {fileID: -5851168453645133411}
   EditorParameters: []
   MasterBanks:
-  - {fileID: -6952308355052446996}
+  - {fileID: 7997842762142462717}
   StringsBanks:
-  - {fileID: -2214047321219046927}
+  - {fileID: 6414340314946994682}
   cacheVersion: 131858
-  cacheTime: 639106560323751151
+  cacheTime: 639113460611681675
   SerializableEventsDict:
   - key: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 7?
     index: 0
@@ -938,6 +1665,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 60048
+--- !u!114 &196931254464085432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 8?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 8?
+  Guid:
+    Data1: -1411510087
+    Data2: 1294338119
+    Data3: -1299290452
+    Data4: -453263816
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9648
 --- !u!114 &302421661936669263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1100,6 +1854,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 9648
+--- !u!114 &761565328256641487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Steam folder/Steam 3
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Steam folder/Steam 3
+  Guid:
+    Data1: 2132343504
+    Data2: 1232943120
+    Data3: -139454306
+    Data4: 1529984859
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2071
 --- !u!114 &840161418659000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1138,6 +1919,60 @@ MonoBehaviour:
     Data4: -319939823
   Banks:
   - {fileID: -6952308355052446996}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
+--- !u!114 &1167679877026413819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drones/Drone 1*
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drones/Drone 1*
+  Guid:
+    Data1: -857527522
+    Data2: 1215058162
+    Data3: 357810100
+    Data4: 74336979
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 76848
+--- !u!114 &1217258934330892573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Synth Pads/Synth Pad 5?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Synth Pads/Synth Pad 5?
+  Guid:
+    Data1: 677113158
+    Data2: 1085847684
+    Data3: 378480302
+    Data4: 1690397272
+  Banks:
+  - {fileID: 7997842762142462717}
   IsStream: 1
   Is3D: 1
   IsOneShot: 0
@@ -1199,6 +2034,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 36048
+--- !u!114 &1421988754363942085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Augments/Magnet Off
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Augments/Magnet Off
+  Guid:
+    Data1: 875321980
+    Data2: 1173696299
+    Data3: 337988263
+    Data4: -239018030
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 907
+--- !u!114 &1435429922198646322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drones/Drone 7?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drones/Drone 7?
+  Guid:
+    Data1: -1216293271
+    Data2: 1161737442
+    Data3: -1164613467
+    Data4: 808652595
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
 --- !u!114 &2041310729605571747
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1307,6 +2196,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 9648
+--- !u!114 &2514962754696343158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drones/Drone 3*
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drones/Drone 3*
+  Guid:
+    Data1: -433147236
+    Data2: 1156422983
+    Data3: 586114481
+    Data4: 1967281518
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 153648
+--- !u!114 &2639358305219634069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Steam folder/Steam continious 1
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Steam folder/Steam continious 1
+  Guid:
+    Data1: 1644410354
+    Data2: 1326952778
+    Data3: 447668404
+    Data4: -506877758
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 12800
 --- !u!114 &2941083969248701716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1334,6 +2277,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 9648
+--- !u!114 &2966855894147013290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Synth Pads/Synth Pad 3?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Synth Pads/Synth Pad 3?
+  Guid:
+    Data1: -675009400
+    Data2: 1128411209
+    Data3: 1683160232
+    Data4: 1663772241
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
+--- !u!114 &3127461695935979586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Circuitry/Circuitry Hum
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Circuitry/Circuitry Hum
+  Guid:
+    Data1: 2027616905
+    Data2: 1126957606
+    Data3: -1920000870
+    Data4: -124636248
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 23000
 --- !u!114 &3278458369491384185
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1361,6 +2358,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 30588
+--- !u!114 &3426032400760699633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Character/Throw
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Character/Throw
+  Guid:
+    Data1: -1771227322
+    Data2: 1146959501
+    Data3: -1417195895
+    Data4: 977503712
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1282
 --- !u!114 &3565404560800065349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1388,6 +2412,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 23000
+--- !u!114 &3568968298946665275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Bubbles/Bubbles 2
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Bubbles/Bubbles 2
+  Guid:
+    Data1: -1363465240
+    Data2: 1261224803
+    Data3: 1485797797
+    Data4: -1269099161
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 30848
+--- !u!114 &3655927848677101168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Character/Radio Interference
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Character/Radio Interference
+  Guid:
+    Data1: 1439911722
+    Data2: 1273008044
+    Data3: -1762086244
+    Data4: 2001202253
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 30588
 --- !u!114 &3716860363708142228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1415,6 +2493,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 153648
+--- !u!114 &3815842517852969258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Synth Pads/Synth Pad 4?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Synth Pads/Synth Pad 4?
+  Guid:
+    Data1: -1944332895
+    Data2: 1323509623
+    Data3: 585022606
+    Data4: -1774515071
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 36048
 --- !u!114 &4004424630590264931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1496,6 +2601,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 30848
+--- !u!114 &4302105343199569518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 7?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 7?
+  Guid:
+    Data1: 1931213059
+    Data2: 1111447755
+    Data3: -92482407
+    Data4: -764587626
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9648
 --- !u!114 &4424736024015836334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1523,6 +2655,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 2071
+--- !u!114 &4480816127778303018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 1*
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 1*
+  Guid:
+    Data1: -373071716
+    Data2: 1225262418
+    Data3: -2129771095
+    Data4: -865318981
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9648
 --- !u!114 &4766719093353889449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1577,6 +2736,60 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 57648
+--- !u!114 &5056111932490827920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/Bubbles/Bubbles 1
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/Bubbles/Bubbles 1
+  Guid:
+    Data1: 733237081
+    Data2: 1244598010
+    Data3: 1064778376
+    Data4: 201486857
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 30848
+--- !u!114 &5118633431200502955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 5?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 5?
+  Guid:
+    Data1: 450220133
+    Data2: 1124790078
+    Data3: 642673562
+    Data4: -544942049
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9648
 --- !u!114 &5167525671780196989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1631,6 +2844,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 620
+--- !u!114 &5445465474430296714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 6?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 6?
+  Guid:
+    Data1: -1437780092
+    Data2: 1088877797
+    Data3: 25227154
+    Data4: -1827509656
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9648
 --- !u!114 &5907287370586697199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1685,6 +2925,260 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 57648
+--- !u!114 &6265671114090326905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drones/Drone 5?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drones/Drone 5?
+  Guid:
+    Data1: -1623052561
+    Data2: 1195409026
+    Data3: 1041747116
+    Data4: 1883585708
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60048
+--- !u!114 &6312337434856869219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drones/Drone 6?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drones/Drone 6?
+  Guid:
+    Data1: 707455987
+    Data2: 1098256590
+    Data3: -1697050210
+    Data4: -1839294866
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
+--- !u!114 &6414340314946994682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: Assets/FMODBanks/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639113460611681675
+  FileSizes:
+  - Name: 
+    Value: 3208
+  Exists: 1
+--- !u!114 &7414491363866911181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Character/Attach
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Character/Attach
+  Guid:
+    Data1: -1580879453
+    Data2: 1087585478
+    Data3: 860321186
+    Data4: 1405333824
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1652
+--- !u!114 &7624002206332076771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Character/Hands Full
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Character/Hands Full
+  Guid:
+    Data1: 1601135060
+    Data2: 1193631640
+    Data3: 1453206155
+    Data4: 52122558
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 500
+--- !u!114 &7913542832303454305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drones/Drone 9?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drones/Drone 9?
+  Guid:
+    Data1: -1711879903
+    Data2: 1300162436
+    Data3: 1750304440
+    Data4: 1807440368
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
+--- !u!114 &7997842762142462717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: Assets/FMODBanks/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639113460611676501
+  FileSizes: []
+  Exists: 1
+--- !u!114 &8001641389044006060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Foley/Circuitry/Circuitry On
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Foley/Circuitry/Circuitry On
+  Guid:
+    Data1: -1466890417
+    Data2: 1253634949
+    Data3: 1604746400
+    Data4: -677270827
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &8052326562227229365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Soundscapes/Soundscape 1
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Soundscapes/Soundscape 1
+  Guid:
+    Data1: -2003425336
+    Data2: 1274364722
+    Data3: 496075680
+    Data4: -2048657483
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 384000
+--- !u!114 &8231725103784705417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 2*
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Sub Bass Pulses/Sub Bass Pulse 2*
+  Guid:
+    Data1: 506563115
+    Data2: 1126451353
+    Data3: -291698021
+    Data4: 814160139
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 9648
 --- !u!114 &8331788650903553612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1766,6 +3260,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &8539447174500525551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Drones/Drone 4?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Drones/Drone 4?
+  Guid:
+    Data1: 468914630
+    Data2: 1245897651
+    Data3: -1836095822
+    Data4: 1726651128
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 60048
 --- !u!114 &8614408339455050997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1793,6 +3314,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1652
+--- !u!114 &8619341306891822091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Synth Pads/Synth Pad 10?
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Ambience/Synth Pads/Synth Pad 10?
+  Guid:
+    Data1: 4128058
+    Data2: 1225331164
+    Data3: -291803483
+    Data4: -798962661
+  Banks:
+  - {fileID: 7997842762142462717}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 57648
 --- !u!114 &8661340822679189506
 MonoBehaviour:
   m_ObjectHideFlags: 0
