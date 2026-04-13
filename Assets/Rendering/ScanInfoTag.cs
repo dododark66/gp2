@@ -24,36 +24,22 @@ namespace Rendering
         private bool animating;
 
         private static readonly Vector2 HiddenOffset = new(-200f, 0f);
-        private const float ScreenPadding = 50f;
 
-        public static void Initialize( ScanTagSettings settings )
-        {
-            Settings = settings;
-        }
+        public static void Initialize( ScanTagSettings settings ) => Settings = settings;
 
         public Vector2 GetIdealScreenPosition()
         {
             if( refCamera == null ) return Vector2.zero;
             var baseScreen = refCamera.WorldToScreenPoint( BaseWorldPosition );
-
-            // The ideal position is purely the object's position + any slide-in animations
             return new Vector2( baseScreen.x, baseScreen.y ) + currentScreenOffset;
         }
 
         public void SetTargetScreenPosition( Vector2 solvedScreenPos, float speed )
         {
             if( refCamera == null ) return;
-
-            // 1. Where the object naturally wants to be on screen
             var baseScreen = refCamera.WorldToScreenPoint( BaseWorldPosition );
-            Vector2 idealPos = new Vector2( baseScreen.x, baseScreen.y ) + currentScreenOffset;
-
-            // 2. The difference between "solved" and "ideal" is our required offset
-            Vector2 requiredOffset = solvedScreenPos - idealPos;
-
-            // 3. Smoothly move the layoutOffset toward the required offset
-            // If they are "moving too much", lower the speed here or in the Inspector.
-            layoutOffset = Vector2.Lerp( layoutOffset, requiredOffset, Time.deltaTime * speed );
+            var idealPos = new Vector2( baseScreen.x, baseScreen.y ) + currentScreenOffset;
+            layoutOffset = Vector2.Lerp( layoutOffset, solvedScreenPos - idealPos, Time.deltaTime * speed );
         }
 
         public static ScanInfoTag Create( Scannable scannable )
@@ -66,7 +52,6 @@ namespace Rendering
 
             var scaler = gObj.AddComponent<CanvasScaler>();
             scaler.dynamicPixelsPerUnit = 100f;
-
             gObj.AddComponent<GraphicRaycaster>();
 
             var tag = gObj.AddComponent<ScanInfoTag>();
@@ -75,24 +60,24 @@ namespace Rendering
             tag.refCamera = Camera.main;
             tag.canvasGroup.alpha = 0f;
 
+            var hasSubtext = !string.IsNullOrEmpty( scannable.tagSubtext );
+            var panelHeight = hasSubtext ? 1.1f : 0.7f;
+
             // background panel
             var panelGo = new GameObject( "Panel" );
             panelGo.transform.SetParent( gObj.transform, false );
-            var panelImage = panelGo.AddComponent<Image>();
-            panelImage.color = new Color( 0.05f, 0.05f, 0.1f, 0.85f );
+            panelGo.AddComponent<Image>().color = new Color( 0.05f, 0.05f, 0.1f, 0.85f );
             tag.panelRect = panelGo.GetComponent<RectTransform>();
-            tag.panelRect.sizeDelta = new Vector2( 4f, string.IsNullOrEmpty( scannable.tagSubtext ) ? 0.7f : 1.1f );
+            tag.panelRect.sizeDelta = new Vector2( 4f, panelHeight );
             tag.panelRect.localPosition = Vector3.zero;
 
-            // accent bar on left
+            // accent bar
             var accentGo = new GameObject( "Accent" );
             accentGo.transform.SetParent( panelGo.transform, false );
-            var accentImage = accentGo.AddComponent<Image>();
-            accentImage.color = Settings.lightUpColor;
+            accentGo.AddComponent<Image>().color = Settings.lightUpColor;
             tag.accentRect = accentGo.GetComponent<RectTransform>();
-            tag.accentRect.sizeDelta = new Vector2( 0.08f, tag.panelRect.sizeDelta.y );
-            tag.accentRect.anchorMin = new Vector2( 0f, 0.5f );
-            tag.accentRect.anchorMax = new Vector2( 0f, 0.5f );
+            tag.accentRect.sizeDelta = new Vector2( 0.08f, panelHeight );
+            tag.accentRect.anchorMin = tag.accentRect.anchorMax = new Vector2( 0f, 0.5f );
             tag.accentRect.pivot = new Vector2( 0f, 0.5f );
             tag.accentRect.anchoredPosition = Vector2.zero;
 
@@ -107,13 +92,12 @@ namespace Rendering
             tag.nameText.fontStyle = FontStyles.Bold;
             var nameRect = nameGo.GetComponent<RectTransform>();
             nameRect.sizeDelta = new Vector2( 3.6f, 0.4f );
-            nameRect.anchorMin = new Vector2( 0.5f, 1f );
-            nameRect.anchorMax = new Vector2( 0.5f, 1f );
+            nameRect.anchorMin = nameRect.anchorMax = new Vector2( 0.5f, 1f );
             nameRect.pivot = new Vector2( 0.5f, 1f );
             nameRect.anchoredPosition = new Vector2( 0.1f, -0.15f );
 
             // subtext
-            if( !string.IsNullOrEmpty( scannable.tagSubtext ) )
+            if( hasSubtext )
             {
                 var subtextGo = new GameObject( "Subtext" );
                 subtextGo.transform.SetParent( panelGo.transform, false );
@@ -124,8 +108,7 @@ namespace Rendering
                 tag.subText.alignment = TextAlignmentOptions.MidlineLeft;
                 var subtextRect = subtextGo.GetComponent<RectTransform>();
                 subtextRect.sizeDelta = new Vector2( 3.6f, 0.35f );
-                subtextRect.anchorMin = new Vector2( 0.5f, 1f );
-                subtextRect.anchorMax = new Vector2( 0.5f, 1f );
+                subtextRect.anchorMin = subtextRect.anchorMax = new Vector2( 0.5f, 1f );
                 subtextRect.pivot = new Vector2( 0.5f, 1f );
                 subtextRect.anchoredPosition = new Vector2( 0.1f, -0.6f );
             }
@@ -137,9 +120,7 @@ namespace Rendering
             line.endWidth = 0.005f;
             line.material = new Material( Shader.Find( "Sprites/Default" ) );
             line.startColor = Settings.lightUpColor;
-            line.endColor = new Color(
-                Settings.lightUpColor.r,
-                Settings.lightUpColor.g,
+            line.endColor = new Color( Settings.lightUpColor.r, Settings.lightUpColor.g,
                 Settings.lightUpColor.b, 0.3f );
             line.enabled = false;
             tag.leaderLine = line;
@@ -148,55 +129,48 @@ namespace Rendering
             return tag;
         }
 
-        public Vector3 BaseWorldPosition =>
-            scannable.transform.position + Vector3.up * 1.5f;
+        public Vector3 BaseWorldPosition => scannable.transform.position + Vector3.up * 1.5f;
 
         private void LateUpdate()
         {
             if( scannable == null || refCamera == null || Settings == null ) return;
 
             var baseWorldPos = BaseWorldPosition;
-
-            // view cone check
             var toObject = (baseWorldPos - refCamera.transform.position).normalized;
             var angle = Vector3.Angle( refCamera.transform.forward, toObject );
-            var dot = Vector3.Dot( refCamera.transform.forward, toObject );
 
-            if( dot <= 0f || angle >= Settings.maxViewAngle )
+            if( Vector3.Dot( refCamera.transform.forward, toObject ) <= 0f
+                || angle >= Settings.maxViewAngle )
             {
                 canvasGroup.alpha = 0f;
                 if( leaderLine != null ) leaderLine.enabled = false;
                 return;
             }
 
-            // animate slide in
+            // slide in animation
             if( animating )
             {
                 animProgress = Mathf.Clamp01( animProgress + Time.deltaTime * Settings.slideInSpeed );
-                var easedProgress = 1f - Mathf.Pow( 1f - animProgress, 3f );
-                currentScreenOffset = Vector2.Lerp( HiddenOffset, Vector2.zero, easedProgress );
+                currentScreenOffset = Vector2.Lerp( HiddenOffset, Vector2.zero,
+                    1f - Mathf.Pow( 1f - animProgress, 3f ) );
                 if( animProgress >= 1f ) animating = false;
             }
 
             var baseScreen = refCamera.WorldToScreenPoint( baseWorldPos );
             var distToCamera = Vector3.Distance( refCamera.transform.position, baseWorldPos );
 
-            // soft fade at view cone edges
             var edgeFade = 1f - Mathf.Clamp01(
                 (angle - Settings.maxViewAngle * 0.7f) / (Settings.maxViewAngle * 0.3f) );
 
-            // prefer opposite side of screen from object
-            var screenSide = baseScreen.x > Screen.width * 0.5f ? -1f : 1f;
             if( !animating )
-                currentScreenOffset.x = Mathf.Lerp(
-                    currentScreenOffset.x,
-                    screenSide * 100f,
-                    Time.deltaTime * 3f );
-
-            // combine animation offset with layout solver offset
-            var totalOffset = currentScreenOffset + layoutOffset;
+            {
+                var screenSide = baseScreen.x > Screen.width * 0.5f ? -1f : 1f;
+                currentScreenOffset.x = Mathf.Lerp( currentScreenOffset.x,
+                    screenSide * 100f, Time.deltaTime * 3f );
+            }
 
             var edgePadding = Settings.screenPadding + 20f;
+            var totalOffset = currentScreenOffset + layoutOffset;
 
             var offsetScreen = new Vector3(
                 Mathf.Clamp( baseScreen.x + totalOffset.x, edgePadding, Screen.width - edgePadding ),
@@ -205,28 +179,18 @@ namespace Rendering
 
             transform.position = refCamera.ScreenToWorldPoint( offsetScreen );
 
-            // distance based scale clamped to screen percentage
             var worldUnitsPerPixel = 2f * distToCamera
                                         * Mathf.Tan( refCamera.fieldOfView * 0.5f * Mathf.Deg2Rad ) / Screen.height;
-            var minScale = worldUnitsPerPixel * Screen.height * Settings.minTagScreenPercent;
-            var maxScale = worldUnitsPerPixel * Screen.height * Settings.maxTagScreenPercent;
             var distanceFactor = Mathf.InverseLerp(
-                Settings.tagScaleNearDistance,
-                Settings.tagScaleFarDistance,
-                distToCamera );
-            transform.localScale = Vector3.one * Mathf.Lerp( maxScale, minScale, distanceFactor );
+                Settings.tagScaleNearDistance, Settings.tagScaleFarDistance, distToCamera );
+            var scale = Mathf.Lerp(
+                worldUnitsPerPixel * Screen.height * Settings.maxTagScreenPercent,
+                worldUnitsPerPixel * Screen.height * Settings.minTagScreenPercent,
+                distanceFactor );
+            transform.localScale = Vector3.one * scale;
 
-            // Near the end of LateUpdate in ScanInfoTag.cs
-            if( panelRect != null && worldUnitsPerPixel > 0 )
-            {
-                float currentScale = transform.localScale.x;
-
-                // Correctly convert World Units to Screen Pixels based on camera distance
-                CurrentScreenSize = new Vector2(
-                    (panelRect.sizeDelta.x * currentScale) / worldUnitsPerPixel,
-                    (panelRect.sizeDelta.y * currentScale) / worldUnitsPerPixel
-                );
-            }
+            if( panelRect != null && worldUnitsPerPixel > 0f )
+                CurrentScreenSize = panelRect.sizeDelta * scale / worldUnitsPerPixel;
 
             transform.rotation = Quaternion.LookRotation(
                 transform.position - refCamera.transform.position );
@@ -236,18 +200,13 @@ namespace Rendering
             if( leaderLine == null || accentRect == null ) return;
             leaderLine.enabled = canvasGroup.alpha > 0.05f;
             if( !leaderLine.enabled ) return;
+
             leaderLine.SetPosition( 0, accentRect.position );
             leaderLine.SetPosition( 1, scannable.transform.position );
-            leaderLine.startColor = new Color(
-                leaderLine.startColor.r,
-                leaderLine.startColor.g,
-                leaderLine.startColor.b,
-                canvasGroup.alpha );
-            leaderLine.endColor = new Color(
-                leaderLine.endColor.r,
-                leaderLine.endColor.g,
-                leaderLine.endColor.b,
-                canvasGroup.alpha * 0.3f );
+            leaderLine.startColor = new Color( leaderLine.startColor.r, leaderLine.startColor.g,
+                leaderLine.startColor.b, canvasGroup.alpha );
+            leaderLine.endColor = new Color( leaderLine.endColor.r, leaderLine.endColor.g,
+                leaderLine.endColor.b, canvasGroup.alpha * 0.3f );
         }
 
         public void Show()

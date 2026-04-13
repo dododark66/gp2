@@ -3,98 +3,75 @@ using UnityEngine;
 
 namespace Rendering
 {
-    public class ScanTagLayoutSolver : MonoBehaviour
+    public class ScanTagLayoutSolver : Singleton<ScanTagLayoutSolver>
     {
-        private static ScanTagLayoutSolver instance;
         private readonly List<ScanInfoTag> activeTags = new();
-
-        [ SerializeField ]
-        private float tagWidth = 300f;
-
-        [ SerializeField ]
-        private float tagHeight = 80f;
 
         [ SerializeField ]
         private float slideSpeed = 8f;
 
-        public static void Register( ScanInfoTag tag ) => instance?.activeTags.Add( tag );
-        public static void Unregister( ScanInfoTag tag ) => instance?.activeTags.Remove( tag );
+        [ SerializeField ]
+        private float padding = 15f;
 
-        private void Awake() => instance = this;
+        [ SerializeField ]
+        private float stiffness = 0.3f;
+
+        [ SerializeField ]
+        private int solverIterations = 12;
+
+        public static void Register( ScanInfoTag tag ) => Instance?.activeTags.Add( tag );
+        public static void Unregister( ScanInfoTag tag ) => Instance?.activeTags.Remove( tag );
 
         private void LateUpdate()
         {
-            if( activeTags.Count == 0 ) return;
+            var count = activeTags.Count;
+            if( count == 0 ) return;
 
-            var screenPositions = new Vector2[ activeTags.Count ];
-            var idealPositions = new Vector2[ activeTags.Count ];
+            var screenPositions = new Vector2[ count ];
+            var idealPositions = new Vector2[ count ];
 
-            for( var i = 0; i < activeTags.Count; i++ )
+            for( var i = 0; i < count; i++ )
             {
                 idealPositions[ i ] = activeTags[ i ].GetIdealScreenPosition();
                 screenPositions[ i ] = idealPositions[ i ];
             }
 
-            float stiffness = 0.3f;
-            float padding = 15f; // Gap between boxes
+            var edgePadding = (ScanInfoTag.Settings != null ? ScanInfoTag.Settings.screenPadding : 50f) + 20f;
 
-            for( var iteration = 0; iteration < 12; iteration++ )
+            for( var iteration = 0; iteration < solverIterations; iteration++ )
             {
-                for( var i = 0; i < activeTags.Count; i++ )
+                for( var i = 0; i < count; i++ )
                 {
-                    for( var j = i + 1; j < activeTags.Count; j++ )
+                    for( var j = i + 1; j < count; j++ )
                     {
-                        var tagI = activeTags[ i ];
-                        var tagJ = activeTags[ j ];
+                        var delta = screenPositions[ i ] - screenPositions[ j ];
+                        var halfWidth = (activeTags[ i ].CurrentScreenSize.x + activeTags[ j ].CurrentScreenSize.x) * 0.5f +
+                                        padding;
+                        var halfHeight = (activeTags[ i ].CurrentScreenSize.y + activeTags[ j ].CurrentScreenSize.y) * 0.5f +
+                                         padding;
+                        var overlapX = halfWidth - Mathf.Abs( delta.x );
+                        var overlapY = halfHeight - Mathf.Abs( delta.y );
 
-                        Vector2 delta = screenPositions[ i ] - screenPositions[ j ];
+                        if( overlapX <= 0 || overlapY <= 0 ) continue;
 
-                        // Use the REAL sizes reported by the tags
-                        float combinedHalfWidth = (tagI.CurrentScreenSize.x + tagJ.CurrentScreenSize.x) * 0.5f + padding;
-                        float combinedHalfHeight = (tagI.CurrentScreenSize.y + tagJ.CurrentScreenSize.y) * 0.5f + padding;
+                        var weightI = idealPositions[ i ].x > idealPositions[ j ].x ? 0.1f : 0.9f;
+                        var push = overlapX > halfWidth * 0.05f
+                            ? new Vector2( 0, (idealPositions[ i ].y >= idealPositions[ j ].y ? 1f : -1f) * overlapY )
+                            : new Vector2( Mathf.Sign( delta.x ) * overlapX, 0 );
 
-                        float overlapX = combinedHalfWidth - Mathf.Abs( delta.x );
-                        float overlapY = combinedHalfHeight - Mathf.Abs( delta.y );
-
-                        if( overlapX > 0 && overlapY > 0 )
-                        {
-                            float weightI = (idealPositions[ i ].x > idealPositions[ j ].x) ? 0.1f : 0.9f;
-                            float weightJ = 1f - weightI;
-
-                            Vector2 push = Vector2.zero;
-
-                            // VERTICAL STACKING FIRST
-                            // If they overlap horizontally by even a tiny bit (5%), force them to stack vertically.
-                            // This stops them from trying to "slide" past each other horizontally.
-                            if( overlapX > combinedHalfWidth * 0.05f )
-                            {
-                                // Decide up or down based on their original relative positions
-                                float dirY = (idealPositions[ i ].y >= idealPositions[ j ].y) ? 1f : -1f;
-                                push.y = dirY * overlapY;
-                            }
-                            else
-                            {
-                                // Only move horizontally if they are barely touching on the extreme edges
-                                push.x = Mathf.Sign( delta.x ) * overlapX;
-                            }
-
-                            screenPositions[ i ] += push * weightI * stiffness;
-                            screenPositions[ j ] -= push * weightJ * stiffness;
-                        }
+                        screenPositions[ i ] += push * weightI * stiffness;
+                        screenPositions[ j ] -= push * (1f - weightI) * stiffness;
                     }
                 }
 
-                // Screen boundary clamping inside the loop prevents tags from 
-                // being pushed off-screen by a stack, which usually causes them to overlap again.
-                for( int k = 0; k < screenPositions.Length; k++ )
+                for( var k = 0; k < count; k++ )
                 {
-                    float edge = (ScanInfoTag.Settings != null ? ScanInfoTag.Settings.screenPadding : 50f) + 20f;
-                    screenPositions[ k ].x = Mathf.Clamp( screenPositions[ k ].x, edge, Screen.width - edge );
-                    screenPositions[ k ].y = Mathf.Clamp( screenPositions[ k ].y, edge, Screen.height - edge );
+                    screenPositions[ k ].x = Mathf.Clamp( screenPositions[ k ].x, edgePadding, Screen.width - edgePadding );
+                    screenPositions[ k ].y = Mathf.Clamp( screenPositions[ k ].y, edgePadding, Screen.height - edgePadding );
                 }
             }
 
-            for( var i = 0; i < activeTags.Count; i++ )
+            for( var i = 0; i < count; i++ )
                 activeTags[ i ].SetTargetScreenPosition( screenPositions[ i ], slideSpeed );
         }
     }
