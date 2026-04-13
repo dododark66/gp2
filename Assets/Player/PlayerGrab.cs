@@ -5,6 +5,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerGrab : MonoBehaviour
 {
+    private static readonly int Grabbed = Animator.StringToHash("Grabbed");
+    private static readonly int InAir = Animator.StringToHash("InAir");
+
     [ Header( "References" ) ]
     public Transform cameraPosition;
 
@@ -168,12 +171,12 @@ public class PlayerGrab : MonoBehaviour
         {
             if( !canGrab )
                 return;
-            player.other.animator.SetBool( "Grabbed", true );
+            player.other.animator.SetBool( Grabbed, true );
             grabbedObject = player.other.rb;
             player.other.grab.canGrab = false;
             grabbedObject.freezeRotation = false;
             player.other.thisPlayerSwitchable = false;
-            player.other.animator.SetBool( "InAir", true );
+            player.other.animator.SetBool( InAir, true );
             grabbedObjectColl = player.other.playerColl;
             player.other.playerColl.center = new Vector3( 0, 0.5f, 0 );
             player.other.playerColl.height = 1;
@@ -197,7 +200,6 @@ public class PlayerGrab : MonoBehaviour
             return;
         if( grabbedObject == player.other.rb )
         {
-            //
             player.other.thisPlayerSwitchable = true;
             player.other.grab.canGrab = true;
             player.other.conductorColl.enabled = true;

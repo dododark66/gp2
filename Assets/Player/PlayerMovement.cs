@@ -7,6 +7,9 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     private static readonly int Moving = Animator.StringToHash( "Moving" );
+    private static readonly int InAir = Animator.StringToHash("InAir");
+    private static readonly int Jump = Animator.StringToHash("Jump");
+    private static readonly int Animkill = Animator.StringToHash("animkill");
     public bool isActivePlayer = false;
 
     [ InlineEditor ]
@@ -151,7 +154,7 @@ public class PlayerMovement : MonoBehaviour
         
 
         grounded = groundCheck();
-        animator.SetBool( "InAir", !grounded );
+        animator.SetBool( InAir, !grounded );
 
         if( (Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
             inputDir.magnitude > 0.0f )
@@ -198,7 +201,7 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             rb.useGravity = true;
-            animator.SetBool( "InAir", true );
+            animator.SetBool( InAir, true );
             airMove();
         }
 
@@ -259,7 +262,7 @@ public class PlayerMovement : MonoBehaviour
 
             Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
             rb.AddForce( jumpVec );
-            animator.SetBool( "Jump", true );
+            animator.SetBool( Jump, true );
 
             AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerJump, groundedHit.point );
             jumped = false;
@@ -423,7 +426,7 @@ public class PlayerMovement : MonoBehaviour
     public void funnyAnimationKillHAHA()
     {
         animkill = !animkill;
-        animator.SetBool( "animkill", animkill );
+        animator.SetBool( Animkill, animkill );
     }
 
     private void UpdateSound()
