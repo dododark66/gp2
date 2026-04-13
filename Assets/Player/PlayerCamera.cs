@@ -77,7 +77,7 @@ public class PlayerCamera : MonoBehaviour
         
         
         Quaternion playerRot = Quaternion.Euler( 0.0f, currentX, active.camrotangle );
-        playerRotation.rotation = playerRot;
+        active.transform.rotation = playerRot;
         Quaternion rotation = Quaternion.Euler( currentY, currentX, active.camrotangle );
         mainCamera.transform.rotation = rotation;
         cameraPosition.rotation = rotation;

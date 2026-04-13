@@ -91,6 +91,8 @@ public class PlayerMovement : MonoBehaviour
 
     public bool onPlatform;
 
+    public bool dropped;
+
 
     private bool groundedLastFrame;
     private LayerMask heldObjectLayer;
@@ -139,6 +141,8 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        
+        
         if( !thisPlayerSwitchable )
         {
             UpdateSound();
@@ -157,6 +161,21 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             animator.SetBool( Moving, false );
+        }
+        
+        if( flipping )
+        {
+            fliptimer += Time.deltaTime;
+            float t = fliptimer / 0.5f;
+            t = Mathf.Clamp01( t );
+            transform.rotation = Quaternion.Slerp( startFlipRot, targetFlipRot, t );
+            camrotangle = Mathf.Lerp( camrotangle, targetAngle, t );
+            if( t >= 1 )
+            {
+                flipping = false;
+                transform.rotation = targetFlipRot;
+                fliptimer = 0.0f;
+            }
         }
 
         if( attach )
@@ -188,23 +207,9 @@ public class PlayerMovement : MonoBehaviour
             moveOnPlatform();
         }
 
-        transform.rotation = Quaternion.Euler( 0, playerModel.rotation.eulerAngles.y, 0 );
+        
         UpdateSound();
-
-        if( flipping )
-        {
-            fliptimer += Time.deltaTime;
-            float t = fliptimer / 0.25f;
-            t = Mathf.Clamp01( t );
-            playerModel.rotation = Quaternion.Slerp( startFlipRot, targetFlipRot, t );
-            camrotangle = Mathf.Lerp( camrotangle, targetAngle, t );
-            if( t >= 1 )
-            {
-                flipping = false;
-                playerModel.rotation = targetFlipRot;
-                fliptimer = 0.0f;
-            }
-        }
+        
 
         if( grounded && !groundedLastFrame )
         {
@@ -332,6 +337,14 @@ public class PlayerMovement : MonoBehaviour
             playerModel.transform.localRotation = Quaternion.identity;
             crouch = false;
         }
+    }
+    
+    public void SetPlayerFlip(Quaternion startRot, Quaternion targetRot)
+    {
+        startFlipRot = startRot;
+        targetFlipRot = targetRot;
+        targetAngle = 0;
+        flipping = true;
     }
 
     public void TryFlip( Vector3 toDir, float target )

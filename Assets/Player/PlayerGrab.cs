@@ -1,4 +1,3 @@
-
 using Interactable;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -104,14 +103,15 @@ public class PlayerGrab : MonoBehaviour
     {
         if( !grabbedObject ) return;
         if( grabbedObject == player.other.rb )
-        { 
-            grabbedobjpos = new Vector3( grabbedObject.position.x, grabbedObject.position.y - 0.5f, grabbedObject.position.z );
+        {
+            grabbedobjpos = new Vector3( grabbedObject.position.x, grabbedObject.position.y - 0.5f,
+                grabbedObject.position.z );
         }
         else
         {
             grabbedobjpos = grabbedObject.position;
         }
-        
+
         Vector3 grabbedToCamera = cameraPosition.position - grabbedobjpos;
 
         if( checkWallRange( grabbedobjpos, grabbedToCamera.normalized, grabbedToCamera.magnitude ) )
@@ -121,7 +121,6 @@ public class PlayerGrab : MonoBehaviour
         }
 
         Vector3 targetPos = cameraPosition.position + cameraPosition.forward * holdDistance;
-
 
 
         Vector3 toTarget = targetPos - grabbedobjpos;
@@ -166,7 +165,7 @@ public class PlayerGrab : MonoBehaviour
             {
                 child.gameObject.layer = heldObjectLayer;
             }
-            
+
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
@@ -174,7 +173,7 @@ public class PlayerGrab : MonoBehaviour
         {
             if( !canGrab )
                 return;
-            player.other.animator.SetBool( "Grabbing", true );
+            player.other.animator.SetBool( "Grabbed", true );
             grabbedObject = player.other.rb;
             player.other.grab.canGrab = false;
             grabbedObject.freezeRotation = false;
@@ -184,7 +183,7 @@ public class PlayerGrab : MonoBehaviour
             player.other.playerColl.center = new Vector3( 0, 0.5f, 0 );
             player.other.playerColl.height = 1;
             grabbedObjectColl.gameObject.layer = heldObjectLayer;
-            
+
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
@@ -207,7 +206,9 @@ public class PlayerGrab : MonoBehaviour
             player.other.grab.canGrab = true;
             player.other.conductorColl.enabled = true;
             player.other.rb.freezeRotation = true;
-            player.other.rb.rotation = Quaternion.Euler( 0, grabbedObject.rotation.eulerAngles.y, 0 );
+            player.other.dropped = true;
+            player.other.SetPlayerFlip( player.other.transform.rotation,
+                Quaternion.Euler( 0, player.other.transform.rotation.eulerAngles.y, 0 ) );
             player.other.playerColl.gameObject.layer = playerLayer;
             player.other.playerColl.center = new Vector3( 0, 0.8125f, 0 );
             player.other.playerColl.height = 1.625f;
