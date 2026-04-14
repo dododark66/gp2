@@ -1,11 +1,10 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss?fileID=7433441132597879392&amp;guid=8bf226e10f1e53443add3fc1d83a78d2&amp;type=3#Theme"/>
     <ui:VisualElement name="root" style="flex-grow: 1; flex-direction: column-reverse;">
-        <ui:VisualElement name="crosshair" style="flex-grow: 1; flex-shrink: 0; width: auto; height: auto; position: absolute; top: 40%; left: 0%; right: 0%; bottom: 40%; flex-direction: row;">
-            <ui:Image name="leftBracket" source="project://database/Assets/UI/Text.aseprite?fileID=-781209054648108216&amp;guid=21ec3a94d10bb7a488fdde1cbcb686e3&amp;type=3#Bracket" style="flex-grow: 0; flex-shrink: 0; height: 100%; width: auto; aspect-ratio: auto;"/>
-            <ui:Label text="Label" name="content" style="flex-grow: 1; height: 100%; -unity-font-definition: url(&quot;project://database/Assets/UI/Rajdhani-Medium.ttf?fileID=12800000&amp;guid=2ed946aa60dfaba4b8116877a37b44d1&amp;type=3#Rajdhani-Medium&quot;); -unity-text-align: middle-center; color: rgb(255, 255, 255); font-size: 130px;"/>
-        </ui:VisualElement>
-        <ui:VisualElement name="backpack" style="flex-grow: 0; flex-shrink: 0; flex-direction: row; margin-bottom: 4px; margin-left: 4px;">
-            <ui:Image name="backpackBackground" source="project://database/Assets/UI/HUD.aseprite?fileID=-3596307881913748331&amp;guid=74dafd3b4735f9640a8a874b6d55a89a&amp;type=3#Circle" tint-color="rgba(100, 100, 100, 0.39)"/>
+        <ui:VisualElement name="crosshair-root" class="crosshair-root" style="min-width: 4%; min-height: 4%; flex-shrink: 0; transition-duration: 0.3s; transform-origin: left;">
+            <ui:Image source="project://database/Assets/UI/Text.aseprite?fileID=-781209054648108216&amp;guid=21ec3a94d10bb7a488fdde1cbcb686e3&amp;type=3#Bracket" name="leftBracket" class="crosshair-bracket" style="align-self: flex-start;"/>
+            <ui:Label text="" name="content" class="crosshair-content" style="font-size: 48px; min-width: 200%;"/>
+            <ui:Image source="project://database/Assets/UI/Text.aseprite?fileID=-781209054648108216&amp;guid=21ec3a94d10bb7a488fdde1cbcb686e3&amp;type=3#Bracket" name="rightBracket" class="crosshair-bracket" style="scale: -1 1; align-self: flex-end;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
