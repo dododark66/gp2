@@ -73,3 +73,30 @@
     background-color: rgba(0, 0, 0, 0);
 }
 
+.crosshair-root {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    translate: -50% -50%;
+}
+
+.crosshair-content {
+    margin: 0;
+    padding: 0;
+    -unity-font-definition: url("project://database/Assets/UI/Rajdhani-Medium.ttf?fileID=12800000&guid=2ed946aa60dfaba4b8116877a37b44d1&type=3#Rajdhani-Medium");
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+    font-size: 36px;
+    align-self: center;
+}
+
+.crosshair-bracket {
+    height: 100%;
+    flex-basis: 5px;
+    min-width: 24px;
+    min-height: 50%;
+    flex-shrink: 0;
+}
