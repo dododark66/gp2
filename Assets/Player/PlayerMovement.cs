@@ -7,9 +7,9 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 {
     private static readonly int Moving = Animator.StringToHash( "Moving" );
-    private static readonly int InAir = Animator.StringToHash("InAir");
-    private static readonly int Jump = Animator.StringToHash("Jump");
-    private static readonly int Animkill = Animator.StringToHash("animkill");
+    private static readonly int InAir = Animator.StringToHash( "InAir" );
+    private static readonly int Jump = Animator.StringToHash( "Jump" );
+    private static readonly int Animkill = Animator.StringToHash( "animkill" );
     public bool isActivePlayer = false;
 
     [ InlineEditor ]
@@ -67,7 +67,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     [ ReadOnly ]
     public bool detach;
-    
+
     [ ReadOnly ]
     public bool grounded;
 
@@ -90,21 +90,28 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     [ ReadOnly ]
     public bool thisPlayerSwitchable;
-    
+
     [ ReadOnly ]
     public bool onPlatform;
+
     [ ReadOnly ]
     public bool dropped;
+
     [ ReadOnly ]
     public bool isFlipped;
+
     [ ReadOnly ]
     public Vector3 gravityDir;
+
     [ ReadOnly ]
     public RaycastHit groundedHit;
+
     [ ReadOnly ]
     private LayerMask heldObjectLayer;
+
     [ ReadOnly ]
     public Animator animator;
+
     [ ReadOnly ]
     public float camrotangle;
 
@@ -114,19 +121,22 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
     private bool flipping;
     private bool crouchLastFrame;
     private bool animkill;
-    
+
     private GameObject platform;
-    
+
     private Vector3 groundNormal;
     private Vector3 platformLastPos;
     private Vector3 platformVel;
-    
+
     private Quaternion startFlipRot;
     private Quaternion targetFlipRot;
-    
+
     private float fliptimer;
     private float targetAngle;
-    
+
+    [ HideInInspector ]
+    public SkinnedMeshRenderer bodyRenderer;
+
     private EventInstance footstepInstance;
 
     private void Start()
@@ -153,13 +163,12 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     void FixedUpdate()
     {
-        
         if( !thisPlayerSwitchable )
         {
             UpdateSound();
             return;
         }
-        
+
         grounded = groundCheck();
         animator.SetBool( InAir, !grounded );
 
@@ -172,7 +181,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         {
             animator.SetBool( Moving, false );
         }
-        
+
         if( flipping )
         {
             fliptimer += Time.deltaTime;
@@ -196,7 +205,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
         if( detach )
             TryDetach();
-        
+
         TryCrouch();
 
         if( grounded )
@@ -215,16 +224,15 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         {
             moveOnPlatform();
         }
-        
+
         UpdateSound();
-        
+
         if( grounded && !groundedLastFrame )
         {
             AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerLand, groundedHit.point );
         }
 
         groundedLastFrame = grounded;
-        
     }
 
     private void airMove()
@@ -241,7 +249,6 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
             Vector3 accelVec = Vector3.ClampMagnitude( desired, maxAccel );
             rb.linearVelocity += new Vector3( accelVec.x, 0.0f, accelVec.z );
         }
-        
     }
 
     private void groundMove()
@@ -249,7 +256,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
 
         moveDir.y = 0.0f;
-        
+
         if( jumped )
         {
             jumped = false;
@@ -310,7 +317,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     private bool headCheck()
     {
-        Ray ray = new Ray( cameraPosition.position - new Vector3(0, 0.5f, 0), -gravityDir );
+        Ray ray = new Ray( cameraPosition.position - new Vector3( 0, 0.5f, 0 ), -gravityDir );
         if( Physics.SphereCast( ray, 0.4f, out var _, 0.75f ) )
         {
             tempSpeed = crouchSpeed;
@@ -334,6 +341,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
     public void setActive( bool active )
     {
         isActivePlayer = active;
+        bodyRenderer.enabled = !active;
         if( !active )
         {
             other.inputDir = inputDir;
@@ -344,8 +352,8 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
             crouch = false;
         }
     }
-    
-    public void SetPlayerFlip(Quaternion startRot, Quaternion targetRot)
+
+    public void SetPlayerFlip( Quaternion startRot, Quaternion targetRot )
     {
         startFlipRot = startRot;
         targetFlipRot = targetRot;
