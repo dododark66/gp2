@@ -150,6 +150,7 @@ MonoBehaviour:
   camrotangle: 0
   isFlipped: 0
   gravityDir: {x: 0, y: 0, z: 0}
+  animator: {fileID: 0}
 --- !u!114 &2451877381695928533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -252,8 +253,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerScanAbility
   duration: 1
-  cooldown: 2
-  fadeOutDuration: 1.5
+  cooldown: 1
+  fadeOutDuration: 1
   maxRange: 100
   expansionCurve:
     serializedVersion: 2

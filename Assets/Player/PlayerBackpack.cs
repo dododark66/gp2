@@ -42,6 +42,7 @@ public class PlayerBackpack : MonoBehaviour
         {
             player.other.grab.canGrab = false;
             player.other.thisPlayerSwitchable = false;
+            player.other.animator.SetBool( "Grabbed", true );
         }
 
         var augment = item.GetComponent<AugmentBase>();
@@ -78,10 +79,16 @@ public class PlayerBackpack : MonoBehaviour
             player.other.thisPlayerSwitchable = true;
             player.other.playerColl.enabled = true;
             player.other.conductorColl.enabled = true;
+            player.other.animator.SetBool( "Grabbed", false );
         }
         else
         {
             current.GetComponent<Collider>().enabled = true;
+            Transform child = current.transform.Find( "InfluenceArea" );
+            if( child is not null )
+            {
+                child.GetComponent<Collider>().enabled = true;
+            }
         }
 
         if( player.currentEquipped )
@@ -107,6 +114,7 @@ public class PlayerBackpack : MonoBehaviour
             player.other.playerColl.enabled = true;
             player.other.conductorColl.enabled = true;
             player.other.playerColl.gameObject.layer = player.grab.heldObjectLayer;
+            current.freezeRotation = false;
         }
         else
         {
@@ -122,6 +130,7 @@ public class PlayerBackpack : MonoBehaviour
         if( child is not null )
         {
             child.gameObject.layer = player.grab.heldObjectLayer;
+            child.GetComponent<Collider>().enabled = true;
         }
 
         player.grab.grabbedObject = current;
