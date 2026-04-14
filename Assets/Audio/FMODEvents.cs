@@ -12,11 +12,16 @@ public class FMODEvents : Singleton<FMODEvents>
     public EventReference m_playerFootsteps;
     public EventReference m_playerJump;
     public EventReference m_playerLand;
+    public EventReference m_playerHandsFull;
+    public EventReference m_playerAttach;
+    public EventReference m_playerThrow;
 
     [ Header( "Gate Sounds" ) ]
 
     public EventReference m_gateOpen;
     public EventReference m_gateClose;
+    public EventReference m_glassGateOpen;
+    public EventReference m_glassGateClose;
 
     [ Header( "Magnet Sounds" ) ]
 
