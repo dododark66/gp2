@@ -273,6 +273,6 @@ public class PlayerGrab : MonoBehaviour
     {
         Ray ray = new Ray( origin, direction );
         Debug.DrawRay( origin, direction );
-        return Physics.Raycast( ray, distance, ~playerMask, QueryTriggerInteraction.Ignore);
+        return Physics.Raycast( ray, distance, wallLayer, QueryTriggerInteraction.Ignore);
     }
 }
