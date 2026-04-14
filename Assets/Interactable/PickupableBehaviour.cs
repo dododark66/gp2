@@ -38,11 +38,6 @@ namespace Interactable
         }
         
 
-        public void FixedUpdate()
-        {
-            //_rigidbody.AddForce( Physics.gravity * ((gravityScale - 1f) * _rigidbody.mass) );
-        }
-
         private void ApplyPhysicsConfig()
         {
             if( _rigidbody is null ) return;
