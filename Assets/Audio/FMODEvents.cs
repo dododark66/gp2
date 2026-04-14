@@ -29,6 +29,12 @@ public class FMODEvents : Singleton<FMODEvents>
     public EventReference m_magnetDisabled;
     public EventReference m_magnetActive;
 
+    [ Header( "Battery Sounds" ) ]
+
+    public EventReference m_batteryEnabled;
+    public EventReference m_batteryDisabled;
+    public EventReference m_batteryActive;
+
     [ Header( "Circuitry" ) ]
 
     public EventReference m_circuitryEnabled;
