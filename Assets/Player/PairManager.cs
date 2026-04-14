@@ -108,6 +108,8 @@ public class PairManager : Singleton<PairManager>
         activePlayer.backPackPos = playerABodyRefs.m_backPack.transform;
         activePlayer.other = inactivePlayer;
         activePlayer.animator = playerABodyRefs.m_animator;
+        activePlayer.modelHead = playerABodyRefs.m_modelHead;
+        activePlayer.modelNeck = playerABodyRefs.m_modelNeck;
 
         inactivePlayer.cameraPosition = playerBBodyRefs.m_cameraPosition.transform;
         inactivePlayer.playerModel = playerBBodyRefs.m_body.transform;
@@ -115,6 +117,8 @@ public class PairManager : Singleton<PairManager>
         inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
         inactivePlayer.other = activePlayer;
         inactivePlayer.animator = playerBBodyRefs.m_animator;
+        inactivePlayer.modelHead = playerBBodyRefs.m_modelHead;
+        inactivePlayer.modelNeck = playerBBodyRefs.m_modelNeck;
             
         activePlayer.SetupGrab();
         inactivePlayer.SetupGrab();
@@ -211,7 +215,8 @@ public class PairManager : Singleton<PairManager>
 
         playerCamera.currentY = endPitch;
         playerCamera.currentX = endYaw;
-        playerCamera.playerRotation = to.playerModel;
+        playerCamera.prevY = startPitch;
+        playerCamera.prevX = startYaw;
         playerCamera.cameraPosition = toPos;
         to.setActive( true );
         isCameraTransitioning = false;

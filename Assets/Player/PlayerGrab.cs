@@ -49,7 +49,7 @@ public class PlayerGrab : MonoBehaviour
 
     [ ReadOnly ]
     public LayerMask heldObjectLayer;
-
+    
     private Collider grabbedObjectColl;
     
     private LayerMask wallLayer;
@@ -71,6 +71,7 @@ public class PlayerGrab : MonoBehaviour
         Pressable,
         Player
     }
+    
 
     private void Start()
     {
@@ -89,15 +90,14 @@ public class PlayerGrab : MonoBehaviour
         {
             return;
         }
-
-        TargetType target = checkTarget( out RaycastHit hit );
+        
 
         if( pressed )
         {
             pressed = false;
             if( !grabbedObject )
             {
-                tryInteract( hit, target );
+                tryInteract( );
             }
             else
             {
@@ -151,8 +151,9 @@ public class PlayerGrab : MonoBehaviour
         isHolding = true;
     }
 
-    private void tryInteract( RaycastHit hit, TargetType target )
+    private void tryInteract()
     {
+        TargetType target = checkTarget( out var hit );
         if( target == TargetType.Grabbable )
         {
             if( !hit.collider ) return;
@@ -214,22 +215,25 @@ public class PlayerGrab : MonoBehaviour
             player.other.SetPlayerFlip( player.other.transform.rotation,
                 Quaternion.Euler( 0, player.other.transform.rotation.eulerAngles.y, 0 ) );
             
-            player.other.playerColl.gameObject.layer = playerLayer;
             player.other.playerColl.center = new Vector3( 0, 0.8125f, 0 );
             player.other.playerColl.height = 1.625f;
         }
-        else
-        {
-            grabbedObject.gameObject.layer = defaultLayer;
-        }
+        
+        ClearGrab();
+    }
 
+    public void ClearGrab()
+    {
+        grabbedObjectColl = grabbedObject == player.other.rb
+            ? player.other.playerColl
+            : grabbedObject.GetComponent<Collider>();
+        grabbedObjectColl.gameObject.layer = grabbedObject == player.other.rb ? playerLayer : defaultLayer;
         grabbedObject.angularVelocity = Vector3.zero;
         grabbedObject.linearVelocity = Vector3.zero;
         grabbedObject = null;
         isHolding = false;
     }
-
-
+    
     TargetType checkTarget( out RaycastHit hit )
     {
         Ray ray = new Ray( cameraPosition.position, cameraPosition.forward );

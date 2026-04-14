@@ -107,6 +107,13 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
     public Animator animator;
     [ ReadOnly ]
     public float camrotangle;
+    [ReadOnly]
+    public Transform modelHead;
+    [ReadOnly]
+    public Transform modelNeck;
+
+    [ ReadOnly ]
+    public bool moving;
 
     private bool groundedLastFrame;
     private bool activateAugment;
@@ -164,6 +171,15 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         {
             animator.SetBool( Moving, false );
         }
+        if((Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
+            inputDir.magnitude > 0.0f )
+        {
+            moving = true;
+        }
+        else
+        {
+            moving = true;
+        }
         
         if( flipping )
         {
@@ -219,7 +235,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     private void airMove()
     {
-        Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
+        Vector3 moveDir = transform.right * inputDir.x + transform.forward * inputDir.z;
 
         moveDir.y = 0.0f;
 
@@ -236,7 +252,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     private void groundMove()
     {
-        Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
+        Vector3 moveDir = transform.right * inputDir.x + transform.forward * inputDir.z;
 
         moveDir.y = 0.0f;
         

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class PlayerBodyRefs : MonoBehaviour
 {
@@ -6,4 +7,6 @@ public class PlayerBodyRefs : MonoBehaviour
     public GameObject m_cameraPosition;
     public GameObject m_backPack;
     public Animator m_animator;
+    public Transform m_modelHead;
+    public Transform m_modelNeck;
 }
