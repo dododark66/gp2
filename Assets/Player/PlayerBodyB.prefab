@@ -113,6 +113,8 @@ MonoBehaviour:
   m_backPack: {fileID: 5387865510767186663}
   m_animator: {fileID: 8886911971321086662}
   m_renderer: {fileID: 7147606149186219955}
+  m_modelHead: {fileID: 6199525973447614400}
+  m_modelNeck: {fileID: 6278435071813417466}
 --- !u!1001 &2877246334546947150
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -427,7 +429,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6827381248309634046, guid: c24c8a009649c1140b7c9130e28ba36f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8166156917099578744}
+    - targetCorrespondingSourceObject: {fileID: 6827381248309634046, guid: c24c8a009649c1140b7c9130e28ba36f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4079395060206215049}
   m_SourcePrefab: {fileID: 100100000, guid: c24c8a009649c1140b7c9130e28ba36f, type: 3}
+--- !u!4 &6199525973447614400 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8207577545379427214, guid: c24c8a009649c1140b7c9130e28ba36f, type: 3}
+  m_PrefabInstance: {fileID: 2877246334546947150}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6278435071813417466 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8128842446273369524, guid: c24c8a009649c1140b7c9130e28ba36f, type: 3}
 --- !u!137 &7147606149186219955 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4962805849577964541, guid: c24c8a009649c1140b7c9130e28ba36f, type: 3}
@@ -466,6 +479,18 @@ CapsuleCollider:
   m_Height: 1.625
   m_Direction: 1
   m_Center: {x: 0, y: 0.8125, z: 0}
+--- !u!114 &4079395060206215049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8741965570265550768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c450dcfb97814949b6854384f5df576, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationEvents
 --- !u!95 &8886911971321086662 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 6681845507879710344, guid: c24c8a009649c1140b7c9130e28ba36f, type: 3}
