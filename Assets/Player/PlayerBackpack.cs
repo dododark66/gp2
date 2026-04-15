@@ -29,7 +29,7 @@ public class PlayerBackpack : MonoBehaviour
         {
             return;
         }
-        player.grab.release();
+        player.grab.ClearGrab();
         if( occupied )
         {
             DropToHands();
@@ -60,6 +60,7 @@ public class PlayerBackpack : MonoBehaviour
 
         item.transform.localRotation = player.backPackPos.localRotation;
         item.transform.localPosition = Vector3.zero;
+        AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerAttach, player.transform.position );
         current = item;
         occupied = true;
         OnBackpacked?.Invoke( item.gameObject );
@@ -86,6 +87,9 @@ public class PlayerBackpack : MonoBehaviour
             player.other.thisPlayerSwitchable = true;
             player.other.playerColl.enabled = true;
             player.other.conductorColl.enabled = true;
+            player.other.rb.freezeRotation = true;
+            player.other.playerColl.center = new Vector3( 0, 0.8125f, 0 );
+            player.other.playerColl.height = 1.625f;
             player.other.animator.SetBool( Grabbed, false );
         }
         else
@@ -103,6 +107,7 @@ public class PlayerBackpack : MonoBehaviour
             player.currentEquipped.UnEquip();
             player.currentEquipped = null;
         }
+        AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerThrow, player.transform.position );
 
         occupied = false;
     }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using FMOD.Studio;
 using FMODUnity;
 using Sirenix.OdinInspector;
 using Tooling.SignalLogic;
@@ -72,7 +73,11 @@ namespace Tooling.Conductors
         private Vector2 _lastCapsuleScale;
         private bool _powerSuppressed = false;
 
-        public IReadOnlyCollection<Conductor> StaticLinks => _staticLinks;
+        private EventReference collisionSfx;
+        private Rigidbody rb;
+        private float collisionForce;
+
+    public IReadOnlyCollection<Conductor> StaticLinks => _staticLinks;
 
         public bool IsPowered { get; private set; }
 
@@ -311,6 +316,12 @@ namespace Tooling.Conductors
             }
         }
 
+        public void Start()
+        {
+            rb = GetComponent<Rigidbody>();
+            collisionSfx = FMODEvents.Instance.m_itemCollision;
+        }
+
         public void Update()
         {
             if( !useInfluence ) return;
@@ -337,6 +348,16 @@ namespace Tooling.Conductors
         }
 
         public void SetPowered( bool powered ) => IsPowered = powered;
+
+        private void OnCollisionEnter( Collision other )
+        {
+            collisionForce = (1 - (1 / (1 + other.relativeVelocity.magnitude * 0.2f))) * 0.65f;
+            EventInstance collide = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_itemCollision );
+            collide.setParameterByName( "Force", collisionForce );
+            collide.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( gameObject ) );
+            collide.start();
+            collide.release();
+        }
 
         private void OnCollisionStay( Collision collision )
         {

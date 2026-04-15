@@ -114,6 +114,13 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     [ ReadOnly ]
     public float camrotangle;
+    [ReadOnly]
+    public Transform modelHead;
+    [ReadOnly]
+    public Transform modelNeck;
+
+    [ ReadOnly ]
+    public bool moving;
 
     private bool groundedLastFrame;
     private bool activateAugment;
@@ -137,13 +144,6 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
     [ HideInInspector ]
     public SkinnedMeshRenderer bodyRenderer;
 
-    private EventInstance footstepInstance;
-
-    private void Start()
-    {
-        footstepInstance = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_playerFootsteps );
-    }
-
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
@@ -165,14 +165,13 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
     {
         if( !thisPlayerSwitchable )
         {
-            UpdateSound();
             return;
         }
 
         grounded = groundCheck();
         animator.SetBool( InAir, !grounded );
 
-        if( (Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
+        if( grounded && (Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
             inputDir.magnitude > 0.0f )
         {
             animator.SetBool( Moving, true );
@@ -181,7 +180,16 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         {
             animator.SetBool( Moving, false );
         }
-
+        if((Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
+            inputDir.magnitude > 0.0f )
+        {
+            moving = true;
+        }
+        else
+        {
+            moving = false;
+        }
+        
         if( flipping )
         {
             fliptimer += Time.deltaTime;
@@ -224,9 +232,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         {
             moveOnPlatform();
         }
-
-        UpdateSound();
-
+        
         if( grounded && !groundedLastFrame )
         {
             AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerLand, groundedHit.point );
@@ -237,7 +243,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     private void airMove()
     {
-        Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
+        Vector3 moveDir = transform.right * inputDir.x + transform.forward * inputDir.z;
 
         moveDir.y = 0.0f;
 
@@ -253,7 +259,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     private void groundMove()
     {
-        Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
+        Vector3 moveDir = transform.right * inputDir.x + transform.forward * inputDir.z;
 
         moveDir.y = 0.0f;
 
@@ -437,22 +443,6 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
     {
         animkill = !animkill;
         animator.SetBool( Animkill, animkill );
-    }
-
-    private void UpdateSound()
-    {
-        if( isActivePlayer && grounded && rb.linearVelocity.magnitude > 0f )
-        {
-            footstepInstance.getPlaybackState( out PLAYBACK_STATE playbackState );
-            if( playbackState == PLAYBACK_STATE.STOPPED )
-            {
-                footstepInstance.start();
-            }
-        }
-        else
-        {
-            footstepInstance.stop( STOP_MODE.ALLOWFADEOUT );
-        }
     }
 
     private PlayerInput m_input;
