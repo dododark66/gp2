@@ -143,15 +143,15 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 55519731}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: 978efa747c5842f479c2375848246cc2, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 0}
-  m_SortingOrder: 0
+  sourceAsset: {fileID: 9197481963319205126, guid: 454551fb50c8d6c4fb203a83cf9fe314, type: 3}
+  m_SortingOrder: 10
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
@@ -630,8 +630,8 @@ MonoBehaviour:
   m_MaxDepthBias: 0.001
   m_ShadowResolution:
     m_Override: 512
-    m_UseOverride: 1
-    m_Level: 0
+    m_UseOverride: 0
+    m_Level: 3
   m_ShadowDimmer: 1
   m_VolumetricShadowDimmer: 1
   m_ShadowFadeDistance: 10000
@@ -909,7 +909,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1527550176}
   m_Layer: 0
-  m_Name: UI
+  m_Name: Interface
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -931,6 +931,7 @@ Transform:
   - {fileID: 171393281}
   - {fileID: 1576470286}
   - {fileID: 55519733}
+  - {fileID: 2066620817}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1576470285
@@ -981,7 +982,7 @@ MonoBehaviour:
   m_PanelSettings: {fileID: 11400000, guid: 978efa747c5842f479c2375848246cc2, type: 2}
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 4567992a3ae73274695fcfb0f5a9dca3, type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
@@ -1037,6 +1038,7 @@ Transform:
   - {fileID: 423746022}
   - {fileID: 511770250}
   - {fileID: 896065592}
+  - {fileID: 1952795284}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1878764037
@@ -1089,7 +1091,7 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.3
+  near clip plane: 0.01
   far clip plane: 100
   field of view: 90
   orthographic: 0
@@ -1277,6 +1279,53 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 0}
+--- !u!1 &1952795283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1952795284}
+  - component: {fileID: 1952795285}
+  m_Layer: 0
+  m_Name: InterfaceManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1952795284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952795283}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1766171340}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1952795285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1952795283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f1a5daccaa997b4481b88fbc9f61994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  m_mainMenuDocument: {fileID: 1576470287}
+  m_pauseMenuDocument: {fileID: 55519732}
+  m_hudDocument: {fileID: 2066620818}
 --- !u!1 &1989307254
 GameObject:
   m_ObjectHideFlags: 0
@@ -1323,18 +1372,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FMODEvents
   m_ambience:
     Guid:
-      Data1: 495980165
-      Data2: 1232630754
-      Data3: -313906015
-      Data4: -1314247149
-    Path: event:/Ambience/Soundscapes/Soundscape 2
+      Data1: 1225654569
+      Data2: 1251357141
+      Data3: 1138865570
+      Data4: 631349234
+    Path: event:/Ambience/Soundscapes/Soundscape 3
   m_playerFootsteps:
     Guid:
-      Data1: 1506157302
-      Data2: 1274787841
-      Data3: -377457250
-      Data4: -2085604602
-    Path: event:/Foley/Character/Temporary Footsteps
+      Data1: 1446576337
+      Data2: 1331280483
+      Data3: -1284189514
+      Data4: -1201326607
+    Path: event:/Foley/Character/Footsteps
   m_playerJump:
     Guid:
       Data1: 1694760970
@@ -1349,6 +1398,27 @@ MonoBehaviour:
       Data3: 157657486
       Data4: -664072989
     Path: event:/Foley/Character/Landings
+  m_playerHandsFull:
+    Guid:
+      Data1: 1601135060
+      Data2: 1193631640
+      Data3: 1453206155
+      Data4: 52122558
+    Path: event:/Foley/Character/Hands Full
+  m_playerAttach:
+    Guid:
+      Data1: -1580879453
+      Data2: 1087585478
+      Data3: 860321186
+      Data4: 1405333824
+    Path: event:/Foley/Character/Attach
+  m_playerThrow:
+    Guid:
+      Data1: -1771227322
+      Data2: 1146959501
+      Data3: -1417195895
+      Data4: 977503712
+    Path: event:/Foley/Character/Throw
   m_gateOpen:
     Guid:
       Data1: -1967006433
@@ -1363,6 +1433,20 @@ MonoBehaviour:
       Data3: 1787015306
       Data4: 921943003
     Path: event:/Foley/Gate/Gate Close
+  m_glassGateOpen:
+    Guid:
+      Data1: 1969029478
+      Data2: 1245342951
+      Data3: -810763374
+      Data4: -668599237
+    Path: event:/Foley/Gate/Glass Gate Open
+  m_glassGateClose:
+    Guid:
+      Data1: -1286759187
+      Data2: 1141601056
+      Data3: -1970078332
+      Data4: 626947801
+    Path: event:/Foley/Gate/Glass Gate Close
   m_magnetEnabled:
     Guid:
       Data1: -1249534610
@@ -1384,6 +1468,27 @@ MonoBehaviour:
       Data3: -665994063
       Data4: -1085918707
     Path: event:/Foley/Augments/Magnet Augment
+  m_batteryEnabled:
+    Guid:
+      Data1: 1184038706
+      Data2: 1146596064
+      Data3: -1829148487
+      Data4: 1885787716
+    Path: event:/Foley/Augments/Battery On
+  m_batteryDisabled:
+    Guid:
+      Data1: 156320161
+      Data2: 1116622584
+      Data3: -1551612288
+      Data4: -556624037
+    Path: event:/Foley/Augments/Battery Off
+  m_batteryActive:
+    Guid:
+      Data1: 1932187416
+      Data2: 1199396201
+      Data3: 1948723094
+      Data4: 2109568277
+    Path: event:/Foley/Augments/Battery Augment
   m_circuitryEnabled:
     Guid:
       Data1: -1466890417
@@ -1405,6 +1510,74 @@ MonoBehaviour:
       Data3: -1920000870
       Data4: -124636248
     Path: event:/Foley/Circuitry/Circuitry Hum
+--- !u!1 &2066620816
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2066620817}
+  - component: {fileID: 2066620818}
+  - component: {fileID: 2066620819}
+  m_Layer: 0
+  m_Name: HUD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2066620817
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2066620816}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1527550176}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2066620818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2066620816}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 978efa747c5842f479c2375848246cc2, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 4a7d4535d3ff1664f82fa015d0c8bf99, type: 3}
+  m_SortingOrder: 1
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &2066620819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2066620816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97dc7a05262e408797c48debbbe7a2d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HUD
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
