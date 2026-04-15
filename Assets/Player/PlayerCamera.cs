@@ -63,7 +63,10 @@ public class PlayerCamera : MonoBehaviour
         PlayerMovement active = pairManager.activePlayer;
         PlayerMovement inactive = pairManager.inactivePlayer;
         
-        inactive.modelHead.localRotation = Quaternion.Euler( -prevY,0,0 );
+        if( inactive )
+        {
+            inactive.modelHead.localRotation = Quaternion.Euler( -prevY,0,0 );
+        }
 
         if( !active || !active.isActivePlayer )
         {

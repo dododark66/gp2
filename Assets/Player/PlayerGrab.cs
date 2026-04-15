@@ -101,7 +101,7 @@ public class PlayerGrab : MonoBehaviour
             pressed = false;
             if( !grabbedObject )
             {
-                tryInteract( );
+                tryInteract( hit );
             }
             else
             {
@@ -155,7 +155,7 @@ public class PlayerGrab : MonoBehaviour
         isHolding = true;
     }
 
-    private void tryInteract()
+    private void tryInteract( RaycastHit hit )
     {
         TargetType target = currentTargetType;
         if( target == TargetType.Grabbable )
