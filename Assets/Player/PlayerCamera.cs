@@ -60,15 +60,18 @@ public class PlayerCamera : MonoBehaviour
 
     void LateUpdate()
     {
-        PlayerMovement active = pairManager.activePlayer;
-        PlayerMovement inactive = pairManager.inactivePlayer;
-        
-        inactive.modelHead.localRotation = Quaternion.Euler( -prevY,0,0 );
+        PlayerClass active = pairManager.activePlayer;
+        PlayerClass inactive = pairManager.inactivePlayer;
 
+        inactive.modelHead.localRotation = Quaternion.Euler(-inactive.headRotation, 0 , 0);
+        active.modelHead.localRotation = Quaternion.Euler(-active.headRotation, 0, 0  );
         if( !active || !active.isActivePlayer )
         {
+            prevY = currentY;
             return;
         }
+        
+        
 
         modelHead = active.modelHead;
 
@@ -82,6 +85,8 @@ public class PlayerCamera : MonoBehaviour
             currentX += lookDir.x * sensitivity;
             currentY -= lookDir.y * sensitivity;
         }
+
+        cameraPosition.localPosition = new Vector3( 0, active.movement.cameraHeight, 0 );
         
         currentY = Mathf.Clamp( currentY, yMinValue, yMaxValue );
         
@@ -89,12 +94,12 @@ public class PlayerCamera : MonoBehaviour
         
         bodyYrot = currentX;
         
+        
         Quaternion playerRot = Quaternion.Euler( 0.0f, bodyYrot, active.camrotangle );
         active.transform.rotation = playerRot;
         Quaternion rotation = Quaternion.Euler( currentY, currentX, active.camrotangle );
         mainCamera.transform.rotation = rotation;
         cameraPosition.rotation = rotation;
-        modelHead.localRotation = Quaternion.Euler(-currentY, 0 , 0);
         
     }
 
