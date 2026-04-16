@@ -4,15 +4,16 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
 
-namespace Rendering.Test
+namespace Rendering
 {
     [ Serializable ]
     public class GhostScanPass : CustomPass
     {
-        private static readonly List<(Renderer renderer, Material material)> ghostRenderers = new();
+        private static readonly List<(Renderer renderer, Material fill, Material stroke)> ghostRenderers = new();
+        private static readonly int Color1 = Shader.PropertyToID("_Color");
 
-        public static void Register( Renderer renderer, Material material )
-            => ghostRenderers.Add( (renderer, material) );
+        public static void Register( Renderer renderer, Material fill, Material stroke )
+            => ghostRenderers.Add( (renderer, fill, stroke) );
 
         public static void Unregister( Renderer renderer )
             => ghostRenderers.RemoveAll( e => e.renderer == renderer );
@@ -27,17 +28,21 @@ namespace Rendering.Test
 
             CoreUtils.SetRenderTarget( ctx.cmd, ctx.cameraColorBuffer, ctx.cameraDepthBuffer );
 
-            foreach( var (renderer, material) in ghostRenderers )
+            foreach (var (renderer, fill, stroke) in ghostRenderers)
             {
-                if( renderer == null || material == null ) continue;
-                if( material.GetFloat( "_Fade" ) <= 0f ) continue;
+                if (renderer == null || fill == null || stroke == null) continue;
+                if (fill.GetColor(Color1).a <= 0f) continue;
 
-                for( var i = 0; i < renderer.sharedMaterials.Length; i++ )
-                    ctx.cmd.DrawRenderer( renderer, material, i, 0 );
+                for (var i = 0; i < renderer.sharedMaterials.Length; i++)
+                {
+                    ctx.cmd.DrawRenderer(renderer, stroke, i, 0); // OutlineVisible
+                    ctx.cmd.DrawRenderer(renderer, stroke, i, 1); // OutlineOccluded
+                    ctx.cmd.DrawRenderer(renderer, fill,   i, 0); // FillVisible
+                    ctx.cmd.DrawRenderer(renderer, fill,   i, 1); // FillOccluded
+                }
             }
         }
 
-        protected override void Cleanup()
-            => ghostRenderers.Clear();
+        protected override void Cleanup() => ghostRenderers.Clear();
     }
 }

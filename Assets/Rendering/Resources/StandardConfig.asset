@@ -12,7 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4aad2672b1e44ccbbbc41eb8559ca6af, type: 3}
   m_Name: StandardConfig
   m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScanTagSettings
-  lightUpColor: {r: 0.19188325, g: 0.4294859, b: 0.8301887, a: 1}
+  lightUpColor: {r: 0.24056602, g: 0.6723929, b: 1, a: 1}
+  bayerTexture: {fileID: 2800000, guid: 241b0ec68bfc967438583b43f647b110, type: 3}
+  falloffExponent: 2.3
+  behindDepthColorScale: 0.3
+  emissionMultiplier: 3.72
+  outlinePush: 8
   minTagScreenPercent: 0.05
   maxTagScreenPercent: 0.1
   tagScaleNearDistance: 2

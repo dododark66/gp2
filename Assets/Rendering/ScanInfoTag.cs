@@ -74,7 +74,7 @@ namespace Rendering
             // accent bar
             var accentGo = new GameObject( "Accent" );
             accentGo.transform.SetParent( panelGo.transform, false );
-            accentGo.AddComponent<Image>().color = Settings.lightUpColor;
+            accentGo.AddComponent<Image>().color = scannable.EffectiveColor;
             tag.accentRect = accentGo.GetComponent<RectTransform>();
             tag.accentRect.sizeDelta = new Vector2( 0.08f, panelHeight );
             tag.accentRect.anchorMin = tag.accentRect.anchorMax = new Vector2( 0f, 0.5f );
@@ -87,7 +87,7 @@ namespace Rendering
             tag.nameText = nameGo.AddComponent<TextMeshProUGUI>();
             tag.nameText.text = scannable.tagName.ToUpper();
             tag.nameText.fontSize = 0.28f;
-            tag.nameText.color = Settings.lightUpColor;
+            tag.nameText.color = scannable.EffectiveColor;
             tag.nameText.alignment = TextAlignmentOptions.MidlineLeft;
             tag.nameText.fontStyle = FontStyles.Bold;
             var nameRect = nameGo.GetComponent<RectTransform>();
