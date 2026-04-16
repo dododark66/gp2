@@ -60,6 +60,10 @@ namespace Tooling.Conductors
         [ MinValue( -0.5f ), MaxValue( 10.0f ), SuffixLabel( "x = radius, y = height" ) ]
         public Vector2 capsuleScale = Vector2.zero;
 
+        [ ToggleGroup( "useInfluence" ) ]
+        [ BoxGroup("useInfluence/Settings") ]
+        public Vector3 colliderCenter = Vector3.zero;
+
         [ Title( "Static Links" ) ]
         [ SerializeField ]
         private List<Conductor> _staticLinks = new();
@@ -84,7 +88,7 @@ namespace Tooling.Conductors
         public void SetPowerSuppressed( bool suppressed )
         {
             _powerSuppressed = suppressed;
-            
+
             var influenceChild = transform.Find( "InfluenceArea" );
             if( influenceChild is not null )
                 influenceChild.gameObject.SetActive( !suppressed );
@@ -178,7 +182,7 @@ namespace Tooling.Conductors
 
                     if( _boxCollider == null ) return;
                     _boxCollider.isTrigger = true;
-                    _boxCollider.center = Vector3.zero;
+                    _boxCollider.center = colliderCenter;
                     break;
                 }
                 case InfluenceTypes.Sphere:
@@ -200,7 +204,7 @@ namespace Tooling.Conductors
 
                     if( _sphereCollider == null ) return;
                     _sphereCollider.isTrigger = true;
-                    _sphereCollider.center = Vector3.zero;
+                    _sphereCollider.center = colliderCenter;
                     break;
                 }
                 case InfluenceTypes.Capsule:
@@ -222,7 +226,7 @@ namespace Tooling.Conductors
 
                     if( _capsuleCollider == null ) return;
                     _capsuleCollider.isTrigger = true;
-                    _capsuleCollider.center = Vector3.zero;
+                    _capsuleCollider.center = colliderCenter;
                     break;
                 }
             }
@@ -349,14 +353,17 @@ namespace Tooling.Conductors
 
         public void SetPowered( bool powered ) => IsPowered = powered;
 
-        private void OnCollisionEnter( Collision other )
+        private void OnCollisionEnter( Collision collision )
         {
-            collisionForce = (1 - (1 / (1 + other.relativeVelocity.magnitude * 0.2f))) * 0.65f;
-            EventInstance collide = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_itemCollision );
-            collide.setParameterByName( "Force", collisionForce );
-            collide.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( gameObject ) );
-            collide.start();
-            collide.release();
+                collisionForce = (1 - (1 / (1 + collision.relativeVelocity.magnitude * 0.2f))) * 0.65f;
+                if( collisionForce > 0.34f )
+                {
+                    EventInstance collide = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_itemCollision );
+                    collide.setParameterByName( "Force", collisionForce);
+                    collide.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( gameObject ) );
+                    collide.start();
+                    collide.release();
+                }
         }
 
         private void OnCollisionStay( Collision collision )

@@ -19,7 +19,7 @@ public class GravityAugment : AugmentBase
         if( !owner )
             return;
         timer += Time.deltaTime;
-        if( timer >= timeBetweenFlip || owner.grounded)
+        if( timer >= timeBetweenFlip || owner.movement.grounded)
         {
             flipAllowed = true;
         }
@@ -34,7 +34,7 @@ public class GravityAugment : AugmentBase
     private void startTimer()
     {
         flipAllowed = false;
-        owner.grounded = false;
+        owner.movement.grounded = false;
         timer = 0.0f;
     }
 

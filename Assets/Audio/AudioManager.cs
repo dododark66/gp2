@@ -28,6 +28,11 @@ public class AudioManager : Singleton<AudioManager>
         CleanUp();
     }
 
+    private void Update()
+    {
+        m_ambienceInstance.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( Camera.main.transform ) ); //Remove this when new banks set the right type of audio for soundscapes
+    }
+
     public void PlayOneShot( EventReference _sound, Vector3 _position )
     {
         RuntimeManager.PlayOneShot( _sound, _position );
@@ -50,7 +55,7 @@ public class AudioManager : Singleton<AudioManager>
 
     private void SetupAmbience( EventReference _ambienceEventReference )
     {
-        m_ambienceInstance = RuntimeManager.CreateInstance( _ambienceEventReference );
+        m_ambienceInstance = CreateEventInstance( _ambienceEventReference );
         m_ambienceInstance.start();
     }
 

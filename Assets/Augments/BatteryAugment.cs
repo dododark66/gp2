@@ -36,7 +36,7 @@ public class BatteryAugment : AugmentBase
         powerSource.enabled = false;
     }
 
-    public override void Equip( PlayerMovement newOwner )
+    public override void Equip( PlayerClass newOwner )
     {
         base.Equip(newOwner);
         conductor.SetPowerSuppressed( false );
