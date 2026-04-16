@@ -32,7 +32,7 @@ public class InterfaceManager : Singleton<InterfaceManager>
             {
                 SetCrosshairText( "RELEASE" );
             }
-            else if( activeGrab.currentTargetType is PlayerGrab.TargetType.Grabbable or PlayerGrab.TargetType.Player )
+            else if( activeGrab.currentTargetType == PlayerGrab.TargetType.Grabbable )
             {
                 SetCrosshairText( "GRAB" );
             }

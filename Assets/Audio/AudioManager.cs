@@ -17,7 +17,7 @@ public class AudioManager : Singleton<AudioManager>
         m_eventInstances = new List<EventInstance>();
         m_eventEmitters = new List<StudioEventEmitter>();
     }
-
+    
     private void Start()
     {
         SetupAmbience( FMODEvents.Instance.m_ambience );

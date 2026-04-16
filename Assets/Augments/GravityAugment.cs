@@ -9,7 +9,7 @@ public class GravityAugment : AugmentBase
     [ SerializeField ]
     private float timeBetweenFlip;
     
-    void Start()
+    protected override void Start()
     {
         flipAllowed = true;
     }
@@ -62,10 +62,14 @@ public class GravityAugment : AugmentBase
     }
     public override void UnEquip()
     {
-        owner.rb.useGravity = true;
-        owner.TryFlip( Vector3.down, 0 );
-        //owner.camrotangle = 0;
-        owner.isFlipped = false;
+        Debug.Log( owner.gameObject );
+        if( owner.isFlipped )
+        {
+            owner.rb.useGravity = true;
+            owner.TryFlip( Vector3.down, 0 );
+            //owner.camrotangle = 0;
+            owner.isFlipped = false;
+        }
         base.UnEquip();
     }
 }

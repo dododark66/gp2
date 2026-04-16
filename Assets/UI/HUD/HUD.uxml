@@ -1,10 +1,10 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Theme.uss?fileID=7433441132597879392&amp;guid=8bf226e10f1e53443add3fc1d83a78d2&amp;type=3#Theme"/>
     <ui:VisualElement name="root" style="flex-grow: 1; flex-direction: column-reverse;">
-        <ui:VisualElement name="crosshair-root" class="crosshair-root">
-            <ui:Image source="project://database/Assets/UI/Text.aseprite?fileID=-781209054648108216&amp;guid=21ec3a94d10bb7a488fdde1cbcb686e3&amp;type=3#Bracket" name="leftBracket" class="crosshair-bracket"/>
-            <ui:Label text="" name="content" class="crosshair-content" style="color: rgb(255, 255, 255); font-size: 56px;"/>
-            <ui:Image source="project://database/Assets/UI/Text.aseprite?fileID=-781209054648108216&amp;guid=21ec3a94d10bb7a488fdde1cbcb686e3&amp;type=3#Bracket" name="rightBracket" class="crosshair-bracket" style="scale: -1 1;"/>
+        <ui:VisualElement name="crosshair-root" class="crosshair-root" style="min-width: 4%; min-height: 4%; flex-shrink: 0; transition-duration: 0.3s; transform-origin: left;">
+            <ui:Image source="project://database/Assets/UI/Text.aseprite?fileID=-781209054648108216&amp;guid=21ec3a94d10bb7a488fdde1cbcb686e3&amp;type=3#Bracket" name="leftBracket" class="crosshair-bracket" style="align-self: flex-start;"/>
+            <ui:Label text="" name="content" class="crosshair-content" style="font-size: 48px; min-width: 200%;"/>
+            <ui:Image source="project://database/Assets/UI/Text.aseprite?fileID=-781209054648108216&amp;guid=21ec3a94d10bb7a488fdde1cbcb686e3&amp;type=3#Bracket" name="rightBracket" class="crosshair-bracket" style="scale: -1 1; align-self: flex-end;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

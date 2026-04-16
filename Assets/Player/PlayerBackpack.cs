@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class PlayerBackpack : MonoBehaviour
 {
+    private static readonly int Grabbed = Animator.StringToHash("Grabbed");
+
     [ ReadOnly ]
     public bool occupied;
 
@@ -23,7 +25,11 @@ public class PlayerBackpack : MonoBehaviour
 
     public void tryInsert( Rigidbody item )
     {
-        player.grab.release();
+        if( player.grab.checkWallRange( player.transform.position, player.transform.forward, player.grab.holdDistance + 0.25f ) )
+        {
+            return;
+        }
+        player.grab.ClearGrab();
         if( occupied )
         {
             DropToHands();
@@ -42,6 +48,7 @@ public class PlayerBackpack : MonoBehaviour
         {
             player.other.grab.canGrab = false;
             player.other.thisPlayerSwitchable = false;
+            player.other.animator.SetBool( Grabbed, true );
         }
 
         var augment = item.GetComponent<AugmentBase>();
@@ -53,6 +60,7 @@ public class PlayerBackpack : MonoBehaviour
 
         item.transform.localRotation = player.backPackPos.localRotation;
         item.transform.localPosition = Vector3.zero;
+        AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerAttach, player.transform.position );
         current = item;
         occupied = true;
         OnBackpacked?.Invoke( item.gameObject );
@@ -71,23 +79,35 @@ public class PlayerBackpack : MonoBehaviour
             current.transform.position.z );
         current.isKinematic = false;
         current.AddForce( force, ForceMode.VelocityChange );
+        
         if( current == player.other.rb )
         {
-            player.other.grab.canGrab = true;
             playerDeployed = true;
+            player.other.grab.canGrab = true;
             player.other.thisPlayerSwitchable = true;
             player.other.playerColl.enabled = true;
             player.other.conductorColl.enabled = true;
+            player.other.rb.freezeRotation = true;
+            player.other.playerColl.center = new Vector3( 0, 0.8125f, 0 );
+            player.other.playerColl.height = 1.625f;
+            player.other.animator.SetBool( Grabbed, false );
         }
         else
         {
             current.GetComponent<Collider>().enabled = true;
+            Transform child = current.transform.Find( "InfluenceArea" );
+            if( child is not null )
+            {
+                child.GetComponent<Collider>().enabled = true;
+            }
         }
 
         if( player.currentEquipped )
         {
             player.currentEquipped.UnEquip();
+            player.currentEquipped = null;
         }
+        AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerThrow, player.transform.position );
 
         occupied = false;
     }
@@ -107,26 +127,22 @@ public class PlayerBackpack : MonoBehaviour
             player.other.playerColl.enabled = true;
             player.other.conductorColl.enabled = true;
             player.other.playerColl.gameObject.layer = player.grab.heldObjectLayer;
+            current.freezeRotation = false;
         }
         else
         {
             current.GetComponent<Collider>().enabled = true;
             current.gameObject.layer = player.grab.heldObjectLayer;
         }
+        
         if( player.currentEquipped )
         {
             player.currentEquipped.UnEquip();
-        }
-
-        Transform child = current.transform.Find( "InfluenceArea" );
-        if( child is not null )
-        {
-            child.gameObject.layer = player.grab.heldObjectLayer;
+            player.currentEquipped = null;
         }
 
         player.grab.grabbedObject = current;
 
         occupied = false;
-        
     }
 }

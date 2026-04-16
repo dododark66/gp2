@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Cursor = UnityEngine.Cursor;
 
 [ RequireComponent( typeof(UIDocument) ) ]
 public class MainMenu : MonoBehaviour
@@ -31,6 +32,8 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
+        InterfaceManager.Instance.OpenMainMenu();
+
         m_document = GetComponent<UIDocument>();
         m_root = m_document.rootVisualElement;
 
@@ -120,7 +123,7 @@ public class MainMenu : MonoBehaviour
     {
         try
         {
-            m_document.enabled = false;
+            InterfaceManager.Instance.CloseMainMenu();
             LevelManager.Instance.SpawnNextLevel();
             await LevelManager.Instance.WaitForSpawningFinished();
             PairManager.Instance.SetSpawnpoints(
@@ -128,6 +131,8 @@ public class MainMenu : MonoBehaviour
                 LevelManager.Instance.m_spawnPoints[ 1 ].transform
             );
             PairManager.Instance.SpawnPlayers();
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
         }
         catch( Exception e )
         {

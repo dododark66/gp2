@@ -1,12 +1,9 @@
 using System.Collections;
-using Player;
+using FMODUnity;
 using Sirenix.OdinInspector;
-using Tooling.DevConsole;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
-//aa
 [ RequireComponent( typeof(PlayerCamera) ) ]
 public class PairManager : Singleton<PairManager>
 {
@@ -47,8 +44,7 @@ public class PairManager : Singleton<PairManager>
 
     private PlayerCamera playerCamera;
     private Camera mainCamera;
-    private PlayerScanAbility PlayerAScan;
-    private PlayerScanAbility PlayerBScan;
+    private StudioListener studioListener;
 
     void Start()
     {
@@ -60,12 +56,16 @@ public class PairManager : Singleton<PairManager>
         playerCamera = GetComponent<PlayerCamera>();
         playerCamera.BindPlayerInput( playerInput );
 
+        mainCamera = Camera.main;
+        if( mainCamera != null )
+        {
+            studioListener = mainCamera.gameObject.GetComponent<StudioListener>();
+        }
+
         if( autoSpawnPlayers )
         {
             SpawnPlayers();
         }
-
-        mainCamera = Camera.main;
     }
 
     void Update()
@@ -102,29 +102,32 @@ public class PairManager : Singleton<PairManager>
         activePlayer = playerA.GetComponent<PlayerMovement>();
         inactivePlayer = playerB.GetComponent<PlayerMovement>();
 
-        PlayerAScan = playerA.GetComponent<PlayerScanAbility>();
-        PlayerBScan = playerB.GetComponent<PlayerScanAbility>();
-
         activePlayer.cameraPosition = playerABodyRefs.m_cameraPosition.transform;
         activePlayer.playerModel = playerABodyRefs.m_body.transform;
         activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<CapsuleCollider>();
         activePlayer.backPackPos = playerABodyRefs.m_backPack.transform;
         activePlayer.other = inactivePlayer;
+        activePlayer.animator = playerABodyRefs.m_animator;
+        activePlayer.modelHead = playerABodyRefs.m_modelHead;
+        activePlayer.modelNeck = playerABodyRefs.m_modelNeck;
 
         inactivePlayer.cameraPosition = playerBBodyRefs.m_cameraPosition.transform;
         inactivePlayer.playerModel = playerBBodyRefs.m_body.transform;
         inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<CapsuleCollider>();
         inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
         inactivePlayer.other = activePlayer;
-
+        inactivePlayer.animator = playerBBodyRefs.m_animator;
+        inactivePlayer.modelHead = playerBBodyRefs.m_modelHead;
+        inactivePlayer.modelNeck = playerBBodyRefs.m_modelNeck;
+            
         activePlayer.SetupGrab();
         inactivePlayer.SetupGrab();
-        
-        activePlayer.SetupScan();
-        inactivePlayer.SetupScan();
-        
+
         activePlayer.backPack = playerA.GetComponent<PlayerBackpack>();
         inactivePlayer.backPack = playerB.GetComponent<PlayerBackpack>();
+
+        activePlayer.bodyRenderer = playerABodyRefs.m_renderer;
+        inactivePlayer.bodyRenderer = playerBBodyRefs.m_renderer;
 
         inactivePlayer.setActive( false );
         activePlayer.setActive( true );
@@ -132,8 +135,10 @@ public class PairManager : Singleton<PairManager>
 
         playerCamera.cameraPosition = activePlayer.cameraPosition;
         playerCamera.playerRotation = activePlayer.playerModel;
-        
+
+
         AttachInstant( activePlayer );
+        studioListener.AttenuationObject = activePlayer.gameObject;
     }
 
     public void SetSpawnpoints( Transform _spawnpoint1, Transform _spawnpoint2 )
@@ -214,9 +219,11 @@ public class PairManager : Singleton<PairManager>
 
         playerCamera.currentY = endPitch;
         playerCamera.currentX = endYaw;
-        playerCamera.playerRotation = to.playerModel;
+        playerCamera.prevY = startPitch;
+        playerCamera.prevX = startYaw;
         playerCamera.cameraPosition = toPos;
         to.setActive( true );
         isCameraTransitioning = false;
+        studioListener.AttenuationObject = to.gameObject;
     }
 }

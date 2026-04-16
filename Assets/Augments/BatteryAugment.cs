@@ -6,18 +6,25 @@ public class BatteryAugment : AugmentBase
     private PowerSource powerSource;
 
     private Conductor conductor;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    protected override void onAwake()
+
+    protected override void Awake()
     {
+        base.Awake();
         powerSource = GetComponent<PowerSource>();
         conductor = GetComponent<Conductor>();
         powerSource.enabled = false;
         conductor.SetPowerSuppressed( true );
     }
 
-    // Update is called once per frame
-    void Update()
+    protected override void Start()
     {
+        SetAudio( FMODEvents.Instance.m_batteryActive, FMODEvents.Instance.m_batteryEnabled, FMODEvents.Instance.m_batteryDisabled );
+        base.Start();
+    }
+
+    public override void Update()
+    {
+        base.Update();
         powerSource.enabled = isActive;
         conductor.SetPowerSuppressed( !isActive );
     }

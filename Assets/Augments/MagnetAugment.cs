@@ -1,5 +1,8 @@
-using System;
+using FMOD;
+using FMOD.Studio;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
+using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class MagnetAugment : AugmentBase
 {
@@ -10,6 +13,12 @@ public class MagnetAugment : AugmentBase
     [ SerializeField ]
     private float Strength = 10.0f;
 
+    protected override void Start()
+    {
+        SetAudio( FMODEvents.Instance.m_magnetActive, FMODEvents.Instance.m_magnetEnabled, FMODEvents.Instance.m_magnetDisabled );
+        base.Start();
+    }
+
     private void FixedUpdate()
     {
         if( !isActive || !owner )
@@ -19,16 +28,31 @@ public class MagnetAugment : AugmentBase
 
     private void Pull()
     {
-        Collider[] colliders = Physics.OverlapSphere( transform.position, Radius );
+        Collider[] results = Physics.OverlapSphere( transform.position, Radius );
 
-        foreach( var col in colliders )
+        foreach( Collider col in results )
         {
-            if( !col.TryGetComponent<Rigidbody>( out var rb ) )
+            if( !col.TryGetComponent<Rigidbody>( out var otherRb ) )
                 continue;
-            if( rb.isKinematic )
+            if( otherRb.isKinematic )
                 continue;
-            Vector3 dir = (transform.position - rb.position).normalized;
-            rb.AddForce( dir * Strength, ForceMode.Acceleration );
+            Vector3 dir = (transform.position - otherRb.position).normalized;
+            otherRb.AddForce( dir * Strength, ForceMode.Acceleration );
         }
+    }
+
+    public override void Toggle()
+    {
+        bool currentlyActive = isActive;
+        base.Toggle();
+        if( isActive == currentlyActive )
+        {
+            return;
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.DrawWireSphere( transform.position, Radius );
     }
 }

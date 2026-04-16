@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4776494554548711293}
   - component: {fileID: 6492644074249117806}
-  - component: {fileID: 942972136525083203}
   m_Layer: 2
   m_Name: InfluenceArea
   m_TagString: Untagged
@@ -56,27 +55,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!135 &942972136525083203
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2733291845612712334}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 1.8660254
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8358016544760775936
 GameObject:
   m_ObjectHideFlags: 0
@@ -95,7 +73,7 @@ GameObject:
   - component: {fileID: 9146955552225305496}
   m_Layer: 7
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -172,6 +150,7 @@ MonoBehaviour:
   camrotangle: 0
   isFlipped: 0
   gravityDir: {x: 0, y: 0, z: 0}
+  animator: {fileID: 0}
 --- !u!114 &2451877381695928533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273,32 +252,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b6d4546e67040d5886370c54adf5286, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerScanAbility
-  duration: 1.5
+  duration: 1
   cooldown: 1
-  fadeOutDuration: 2
+  fadeOutDuration: 1
   maxRange: 100
   expansionCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.1
-      inSlope: -3.150793
-      outSlope: -3.150793
+      value: 0.20041755
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.20633526
+      outWeight: 0
     - serializedVersion: 3
       time: 0.2
       value: 1
-      inSlope: 0.12074783
-      outSlope: 0.12074783
+      inSlope: 6.596787
+      outSlope: 6.596787
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.40743902
+      inWeight: 0.044481058
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  scanTagSettings: {fileID: 11400000, guid: 996f022200516de42b16bdb6f6b2f7f2, type: 2}
