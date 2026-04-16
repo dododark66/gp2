@@ -1,3 +1,4 @@
+using System;
 using Interactable;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -57,6 +58,8 @@ public class PlayerGrab : MonoBehaviour
 
     private PlayerClass player;
 
+    private RaycastHit m_hit;
+
     public TargetType currentTargetType;
 
     public enum TargetType
@@ -76,6 +79,12 @@ public class PlayerGrab : MonoBehaviour
         heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
         defaultLayer = LayerMask.NameToLayer( "Default" );
         ignoreRaycastLayer = LayerMask.NameToLayer( "Ignore Raycast" );
+    }
+
+    private void Update()
+    {
+        currentTargetType = checkTarget( out var hit );
+        m_hit = hit;
     }
 
     private void FixedUpdate()
@@ -125,11 +134,10 @@ public class PlayerGrab : MonoBehaviour
 
     public void tryInteract()
     {
-        currentTargetType = checkTarget( out var hit );
         if( currentTargetType == TargetType.Grabbable )
         {
-            if( !hit.collider ) return;
-            Rigidbody rb = hit.rigidbody;
+            if( !m_hit.collider ) return;
+            Rigidbody rb = m_hit.rigidbody;
             if( !rb ) return;
             if( rb == player.otherPlayer.grab.grabbedObject )
             {
@@ -137,7 +145,7 @@ public class PlayerGrab : MonoBehaviour
             }
 
             grabbedObject = rb;
-            grabbedObjectColl = hit.collider;
+            grabbedObjectColl = m_hit.collider;
             grabbedObject.gameObject.layer = heldObjectLayer;
 
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
@@ -166,7 +174,7 @@ public class PlayerGrab : MonoBehaviour
 
         if( currentTargetType == TargetType.Pressable )
         {
-            if( hit.collider.gameObject.TryGetComponent( out IInteractable interactable ) )
+            if( m_hit.collider.gameObject.TryGetComponent( out IInteractable interactable ) )
             {
                 interactable.Interact();
             }
