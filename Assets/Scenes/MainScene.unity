@@ -477,7 +477,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ad62c61d1f24e2e9cb776d38831f396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.DevConsole.DevConsoleTarget
-  targetCamera: {fileID: 0}
+  targetCamera: {fileID: 1878764039}
   maxDistance: 20
 --- !u!114 &453717200
 MonoBehaviour:
@@ -493,7 +493,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.DevConsole.DevConsoleWindow
   maxLogLines: 100
   consoleHeightPercent: 0.3
-  playerInput: {fileID: 0}
+  playerInput: {fileID: 1511068433}
 --- !u!1 &476920219
 GameObject:
   m_ObjectHideFlags: 0
@@ -1043,6 +1043,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5353513381103798331, guid: 6a517ef126645ae45a701d152fe42c94, type: 3}
   m_PrefabInstance: {fileID: 1423428561}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1511068433 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 608518431862710272, guid: d0c53bf59e40f764fb84b987f0f15102, type: 3}
+  m_PrefabInstance: {fileID: 368665794}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
 --- !u!1 &1527550175
 GameObject:
   m_ObjectHideFlags: 0
@@ -1185,6 +1196,7 @@ Transform:
   - {fileID: 896065592}
   - {fileID: 1952795284}
   - {fileID: 453717198}
+  - {fileID: 1891263246}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1878764037
@@ -1425,6 +1437,54 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 0}
+--- !u!1 &1891263245
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1891263246}
+  - component: {fileID: 1891263247}
+  m_Layer: 0
+  m_Name: TagLayoutSolver
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1891263246
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1891263245}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1766171340}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1891263247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1891263245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f051e1a19a454f0fbf4c81ca08410a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScanTagLayoutSolver
+  slideSpeed: 8
+  padding: 15
+  stiffness: 0.3
+  solverIterations: 12
 --- !u!1 &1952795283
 GameObject:
   m_ObjectHideFlags: 0
