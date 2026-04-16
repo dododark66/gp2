@@ -56,6 +56,7 @@ public class PlayerCamera : MonoBehaviour
             Cursor.visible = false;
             Cursor.lockState = CursorLockMode.Locked;
         }
+        
     }
 
     void LateUpdate()

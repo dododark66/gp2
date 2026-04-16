@@ -1,3 +1,4 @@
+using System;
 using Interactable;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -57,6 +58,8 @@ public class PlayerGrab : MonoBehaviour
 
     private PlayerClass player;
 
+    private RaycastHit m_hit;
+
     public enum TargetType
     {
         None = default,
@@ -73,10 +76,15 @@ public class PlayerGrab : MonoBehaviour
         player = GetComponent<PlayerClass>();
         wallLayer = LayerMask.GetMask( "Wall" );
         playerMask = LayerMask.GetMask( "Player" );
-        playerLayer = LayerMask.NameToLayer( "Player" );
         heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
         defaultLayer = LayerMask.NameToLayer( "Default" );
         ignoreRaycastLayer = LayerMask.NameToLayer( "Ignore Raycast" );
+    }
+
+    private void Update()
+    {
+        currentTargetType = checkTarget( out var hit );
+        m_hit = hit;
     }
 
     private void FixedUpdate()
@@ -126,11 +134,10 @@ public class PlayerGrab : MonoBehaviour
 
     public void tryInteract( RaycastHit hit )
     {
-        TargetType target = currentTargetType;
-        if( target == TargetType.Grabbable )
+        if( currentTargetType == TargetType.Grabbable )
         {
-            if( !hit.collider ) return;
-            Rigidbody rb = hit.rigidbody;
+            if( !m_hit.collider ) return;
+            Rigidbody rb = m_hit.rigidbody;
             if( !rb ) return;
             if( rb == player.otherPlayer.grab.grabbedObject )
             {
@@ -138,13 +145,13 @@ public class PlayerGrab : MonoBehaviour
             }
 
             grabbedObject = rb;
-            grabbedObjectColl = hit.collider;
+            grabbedObjectColl = m_hit.collider;
             grabbedObject.gameObject.layer = heldObjectLayer;
 
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
-        if( target == TargetType.Player )
+        if( currentTargetType == TargetType.Player )
         {
             if( !canGrab )
                 return;
@@ -159,14 +166,15 @@ public class PlayerGrab : MonoBehaviour
             player.otherPlayer.playerColl.height = 1;
             
             grabbedObjectColl = player.otherPlayer.playerColl;
+            playerLayer = grabbedObject.gameObject.layer;
             grabbedObjectColl.gameObject.layer = heldObjectLayer;
 
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
-        if( target == TargetType.Pressable )
+        if( currentTargetType == TargetType.Pressable )
         {
-            if( hit.collider.gameObject.TryGetComponent( out IInteractable interactable ) )
+            if( m_hit.collider.gameObject.TryGetComponent( out IInteractable interactable ) )
             {
                 interactable.Interact();
             }

@@ -64,7 +64,9 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     [ ReadOnly ]
     public Animator animator;
-
+    [ ReadOnly ]
+    public Animator viewModelAnimator;
+    
     private bool groundedLastFrame;
     private bool currentlyCrouched;
     private bool crouchLastFrame;
@@ -104,12 +106,18 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
         if( grounded && (Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
             inputs.InputDir.magnitude > 0.0f )
+        {
+            viewModelAnimator.SetBool( Moving, true );
             animator.SetBool( Moving, true );
+        }
         else
+        {
+            viewModelAnimator.SetBool( Moving, false );
             animator.SetBool( Moving, false );
-
-        TryCrouch( inputs.Crouch );
-
+        }
+        
+        TryCrouch(inputs.Crouch);
+        
         if( inputs.Jump )
         {
             inputs.Jump = false;
