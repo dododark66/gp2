@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6799504397418880911}
   - component: {fileID: 5179687516259103205}
   - component: {fileID: 7910739191889206000}
+  - component: {fileID: -3930489223803682135}
   m_Layer: 0
   m_Name: Socket
   m_TagString: Untagged
@@ -162,6 +163,7 @@ MonoBehaviour:
   boxScale: {x: 0.1, y: 0.4, z: 0.1}
   sphereScale: 1
   capsuleScale: {x: 0, y: 0}
+  colliderCenter: {x: 0, y: 0, z: 0}
   _staticLinks: []
 --- !u!114 &7910739191889206000
 MonoBehaviour:
@@ -184,6 +186,24 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
+--- !u!114 &-3930489223803682135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3176233983237765526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
+  overrideColor: 0
+  lightUpColor: {r: 0, g: 0.9, b: 1, a: 1}
+  fadeDuration: 5
+  hasTag: 1
+  tagName: Loose wire
+  tagSubtext: Unpowered
 --- !u!1 &6777519106839821033
 GameObject:
   m_ObjectHideFlags: 0
