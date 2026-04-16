@@ -22,7 +22,7 @@ public class PlayerInputClass : MonoBehaviour
     }
 
     public Inputs InputMap = new();
-    
+
     public void BindPlayerInput()
     {
         PlayerInput input = PlayerInputHolder.Instance.m_input;
@@ -46,9 +46,11 @@ public class PlayerInputClass : MonoBehaviour
 
         input.actions[ "Attack" ].performed += OnGrab;
         input.actions[ "Attack" ].canceled += OnGrab;
-        
+
+        input.actions[ "Scan" ].performed += OnScan;
+        input.actions[ "Scan" ].canceled += OnScan;
     }
-    
+
     public void UnbindPlayerInput()
     {
         PlayerInput input = PlayerInputHolder.Instance.m_input;
@@ -59,7 +61,7 @@ public class PlayerInputClass : MonoBehaviour
 
         input.actions[ "Move" ].performed -= OnMove;
         input.actions[ "Move" ].canceled -= OnMove;
-        
+
         input.actions[ "Jump" ].performed -= OnJump;
         input.actions[ "Jump" ].canceled -= OnJump;
 
@@ -77,9 +79,11 @@ public class PlayerInputClass : MonoBehaviour
 
         input.actions[ "Attack" ].performed -= OnGrab;
         input.actions[ "Attack" ].canceled -= OnGrab;
-        
+
+        input.actions[ "Scan" ].performed -= OnScan;
+        input.actions[ "Scan" ].canceled -= OnScan;
     }
-    
+
     private void OnMove( InputAction.CallbackContext ctx )
     {
         InputMap.InputDir = ctx.ReadValue<Vector2>();
@@ -88,7 +92,6 @@ public class PlayerInputClass : MonoBehaviour
     private void OnJump( InputAction.CallbackContext ctx )
     {
         InputMap.Jump = ctx.ReadValueAsButton();
-        Debug.Log( "Jump" );
     }
 
     private void OnAttach( InputAction.CallbackContext ctx )
@@ -110,9 +113,14 @@ public class PlayerInputClass : MonoBehaviour
     {
         InputMap.Crouch = ctx.ReadValueAsButton();
     }
-    
+
     private void OnGrab( InputAction.CallbackContext ctx )
     {
         InputMap.Grab = ctx.ReadValueAsButton();
+    }
+
+    private void OnScan( InputAction.CallbackContext ctx )
+    {
+        InputMap.Scan = ctx.ReadValueAsButton();
     }
 }

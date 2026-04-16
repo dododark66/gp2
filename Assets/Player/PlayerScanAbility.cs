@@ -39,27 +39,37 @@ namespace Player
         [ SerializeField ]
         private ScanTagSettings scanTagSettings;
 
-        private bool shouldScan;
-        private PlayerInput scanInput;
-
         private bool isScanning;
         private bool onCooldown;
         private float progress;
         private float cooldownTimer;
         private bool isFading;
         private float fadeProgress;
-        private PlayerMovement selfRef;
+        private PlayerMovement selfMovement;
 
         private readonly HashSet<Scannable> activated = new();
         private Scannable[] scannables;
         private Vector3 scanOrigin;
 
-        public void FireScanAbility()
+
+        private void Awake()
+        {
+            ScanInfoTag.Initialize( scanTagSettings );
+            Shader.SetGlobalFloat( ScanFade, 0f );
+            Shader.SetGlobalFloat( MaxScanRange, maxRange );
+        }
+
+        public void Initialize( PlayerMovement movement )
+        {
+            selfMovement = movement;
+        }
+
+        private void TryFireScanAbility()
         {
             if( isScanning || onCooldown ) return;
             scannables = FindObjectsByType<Scannable>( FindObjectsInactive.Exclude );
 
-            scanOrigin = selfRef.groundedHit.point;
+            scanOrigin = selfMovement.groundedHit.point;
             activated.Clear();
             Shader.SetGlobalVector( ScanOrigin, scanOrigin );
             Shader.SetGlobalFloat( MaxScanRange, maxRange );
@@ -69,25 +79,11 @@ namespace Player
             isScanning = true;
         }
 
-        private void Awake()
+        public void ScanUpdate( ref PlayerInputClass.Inputs inputs )
         {
-            ScanInfoTag.Initialize( scanTagSettings );
-            selfRef = GetComponent<PlayerMovement>();
-            Shader.SetGlobalFloat( ScanFade, 0f );
-            Shader.SetGlobalFloat( MaxScanRange, maxRange );
-        }
-
-        private void OnScan( InputAction.CallbackContext ctx )
-        {
-            shouldScan = ctx.ReadValueAsButton();
-        }
-
-        private void Update()
-        {
-            if( shouldScan )
+            if( inputs.Scan )
             {
-                FireScanAbility();
-                shouldScan = false;
+                TryFireScanAbility();
             }
 
             if( onCooldown )
@@ -132,17 +128,6 @@ namespace Player
                 if( fadeProgress <= 0f )
                     isFading = false;
             }
-        }
-
-        public void BindPlayerInput( PlayerInput input )
-        {
-            scanInput = input;
-            scanInput.actions[ "Scan" ].performed += OnScan;
-        }
-        
-        public void UnbindPlayerInput()
-        {
-            scanInput.actions[ "Scan" ].performed -= OnScan;
         }
     }
 }
