@@ -72,6 +72,8 @@ public class PlayerClass : MonoBehaviour
     private float fliptimer;
     private float targetAngle;
 
+    public SkinnedMeshRenderer bodyRenderer;
+
     private void Start()
     {
         movement = GetComponent<PlayerMovement>();
@@ -89,6 +91,7 @@ public class PlayerClass : MonoBehaviour
     public void setActive( bool active )
     {
         isActivePlayer = active;
+        bodyRenderer.enabled = !active;
         if( !active )
         {
             otherPlayer.input.InputMap.InputDir = input.InputMap.InputDir;
@@ -143,11 +146,13 @@ public class PlayerClass : MonoBehaviour
             TryDetach();
         if( input.InputMap.Activate )
             TryActivate();
+
+        grab.currentTargetType = grab.checkTarget( out RaycastHit hit );
         if( input.InputMap.Grab )
         {
             input.InputMap.Grab = false;
             if( !grab.grabbedObject )
-                grab.tryInteract();
+                grab.tryInteract( hit );
             else
                 grab.release();
         }
