@@ -77,6 +77,7 @@ public class PlayerClass : MonoBehaviour
         movement = GetComponent<PlayerMovement>();
         movement.animator = animator;
         rb = GetComponent<Rigidbody>();
+        movement.Initialize( rb );
     }
 
     public void SetupGrab()
@@ -97,6 +98,7 @@ public class PlayerClass : MonoBehaviour
             input.InputMap.InputDir = Vector2.zero;
             //playerModel.transform.localRotation = Quaternion.identity;
             input.InputMap.Crouch = false;
+            input.InputMap.Jump = false;
         }
     }
 
@@ -107,6 +109,7 @@ public class PlayerClass : MonoBehaviour
             return;
         playerColl.center = new Vector3( playerColl.center.x, movement.colliderCenterHeight, playerColl.center.z );
         playerColl.height = movement.colliderHeight;
+        cameraPosition.localPosition = new Vector3( 0, movement.cameraHeight, 0 );
 
         if( !thisPlayerSwitchable )
         {
@@ -125,6 +128,7 @@ public class PlayerClass : MonoBehaviour
             t = Mathf.Clamp01( t );
             transform.rotation = Quaternion.Slerp( startFlipRot, targetFlipRot, t );
             camrotangle = Mathf.Lerp( camrotangle, targetAngle, t );
+            headRotation = Mathf.Lerp( 0, headRotation, t );
             if( t >= 1 )
             {
                 flipping = false;
@@ -132,7 +136,7 @@ public class PlayerClass : MonoBehaviour
                 fliptimer = 0.0f;
             }
         }
-        movement.MovementUpdate( input.InputMap );
+        movement.MovementUpdate( ref input.InputMap );
 
         if( !isActivePlayer )
             return;

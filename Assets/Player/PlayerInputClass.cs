@@ -88,6 +88,7 @@ public class PlayerInputClass : MonoBehaviour
     private void OnJump( InputAction.CallbackContext ctx )
     {
         InputMap.Jump = ctx.ReadValueAsButton();
+        Debug.Log( "Jump" );
     }
 
     private void OnAttach( InputAction.CallbackContext ctx )

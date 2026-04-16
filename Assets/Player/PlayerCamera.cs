@@ -85,8 +85,6 @@ public class PlayerCamera : MonoBehaviour
             currentX += lookDir.x * sensitivity;
             currentY -= lookDir.y * sensitivity;
         }
-
-        cameraPosition.localPosition = new Vector3( 0, active.movement.cameraHeight, 0 );
         
         currentY = Mathf.Clamp( currentY, yMinValue, yMaxValue );
         

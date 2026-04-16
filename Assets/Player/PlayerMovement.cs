@@ -84,12 +84,12 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         animkill = false;
     }
 
-    private void Start()
+    public void Initialize(Rigidbody _rb)
     {
-        rb = GetComponent<Rigidbody>();
+        rb = _rb;
     }
 
-    public void MovementUpdate(PlayerInputClass.Inputs inputs)
+    public void MovementUpdate(ref PlayerInputClass.Inputs inputs)
     {
         grounded = groundCheck();
         animator.SetBool( InAir, !grounded );
@@ -103,9 +103,8 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
             animator.SetBool( Moving, true );
         else
             animator.SetBool( Moving, false );
-
-        if( inputs.Crouch && crouchLastFrame != inputs.Crouch )
-            TryCrouch();
+        
+        TryCrouch(inputs.Crouch);
         
         if( inputs.Jump )
         {
@@ -189,13 +188,12 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     private bool headCheck()
     {
-        Ray ray = new Ray( transform.position, -gravityDir );
+        Ray ray = new Ray( transform.position - new Vector3(0, 0.25f, 0), -gravityDir );
         if( Physics.SphereCast( ray, 0.4f, out var _, 0.75f ) )
         {
             tempSpeed = crouchSpeed;
             return false;
         }
-
         return true;
     }
 
@@ -210,9 +208,9 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         rb.MovePosition( rb.position + platformDelta );
     }
     
-    private void TryCrouch()
+    private void TryCrouch(bool crouch)
     {
-        if( !headCheck() )
+        if( crouch )
         {
             tempSpeed = crouchSpeed;
             colliderHeight = 1.22f;
@@ -220,7 +218,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
             cameraHeight = 0;
             currentlyCrouched = true;
         }
-        else
+        else if(headCheck())
         {
             tempSpeed = moveSpeed;
             colliderHeight = 1.625f;
