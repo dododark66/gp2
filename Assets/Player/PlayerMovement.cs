@@ -243,7 +243,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         if( !grounded )
             return;
         if( onPlatform )
-            rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, 0.0f,
+            rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, platformVel.y,
                 rb.linearVelocity.z + platformVel.z );
         else
             rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
