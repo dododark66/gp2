@@ -6,7 +6,7 @@ using STOP_MODE = FMOD.Studio.STOP_MODE;
 public abstract class AugmentBase : MonoBehaviour
 {
    protected bool isActive;
-   protected PlayerMovement owner;
+   protected PlayerClass owner;
    protected Vector3 startPos;
    protected Quaternion startRot;
 
@@ -33,7 +33,7 @@ public abstract class AugmentBase : MonoBehaviour
       activeInstance = AudioManager.Instance.CreateEventInstance( activeSfx );
    }
 
-   public virtual void Equip( PlayerMovement newOwner )
+   public virtual void Equip( PlayerClass newOwner )
    {
       owner = newOwner;
       isActive = false;
