@@ -33,10 +33,10 @@ public class PairManager : Singleton<PairManager>
 
     [ Header( "Debug" ) ]
     [ ReadOnly ]
-    public PlayerMovement activePlayer;
+    public PlayerClass activePlayer;
 
     [ ReadOnly ]
-    public PlayerMovement inactivePlayer;
+    public PlayerClass inactivePlayer;
 
     private bool isCameraTransitioning;
 
@@ -99,26 +99,29 @@ public class PairManager : Singleton<PairManager>
         playerBBodySpawner.SpawnBody();
         PlayerBodyRefs playerBBodyRefs = playerB.GetComponentInChildren<PlayerBodyRefs>();
 
-        activePlayer = playerA.GetComponent<PlayerMovement>();
-        inactivePlayer = playerB.GetComponent<PlayerMovement>();
+        activePlayer = playerA.GetComponent<PlayerClass>();
+        inactivePlayer = playerB.GetComponent<PlayerClass>();
+
+        activePlayer.input = activePlayer.gameObject.AddComponent<PlayerInputClass>();
+        inactivePlayer.input = inactivePlayer.gameObject.AddComponent<PlayerInputClass>();
 
         activePlayer.cameraPosition = playerABodyRefs.m_cameraPosition.transform;
         activePlayer.playerModel = playerABodyRefs.m_body.transform;
         activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<CapsuleCollider>();
         activePlayer.backPackPos = playerABodyRefs.m_backPack.transform;
-        activePlayer.other = inactivePlayer;
         activePlayer.animator = playerABodyRefs.m_animator;
         activePlayer.modelHead = playerABodyRefs.m_modelHead;
         activePlayer.modelNeck = playerABodyRefs.m_modelNeck;
+        activePlayer.otherPlayer = inactivePlayer;
 
         inactivePlayer.cameraPosition = playerBBodyRefs.m_cameraPosition.transform;
         inactivePlayer.playerModel = playerBBodyRefs.m_body.transform;
         inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<CapsuleCollider>();
         inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
-        inactivePlayer.other = activePlayer;
         inactivePlayer.animator = playerBBodyRefs.m_animator;
         inactivePlayer.modelHead = playerBBodyRefs.m_modelHead;
         inactivePlayer.modelNeck = playerBBodyRefs.m_modelNeck;
+        inactivePlayer.otherPlayer = activePlayer;
             
         activePlayer.SetupGrab();
         inactivePlayer.SetupGrab();
@@ -131,7 +134,7 @@ public class PairManager : Singleton<PairManager>
 
         inactivePlayer.setActive( false );
         activePlayer.setActive( true );
-        activePlayer.BindPlayerInput( PlayerInputHolder.Instance.m_input );
+        activePlayer.input.BindPlayerInput();
 
         playerCamera.cameraPosition = activePlayer.cameraPosition;
         playerCamera.playerRotation = activePlayer.playerModel;
@@ -147,7 +150,7 @@ public class PairManager : Singleton<PairManager>
         spawnpoint2 = _spawnpoint2;
     }
 
-    private void AttachInstant( PlayerMovement player )
+    private void AttachInstant( PlayerClass player )
     {
         playerCamera.cameraPosition = player.cameraPosition;
         playerCamera.transform.localRotation = player.cameraPosition.rotation;
@@ -162,17 +165,17 @@ public class PairManager : Singleton<PairManager>
     {
         if( isCameraTransitioning || !inactivePlayer.thisPlayerSwitchable )
             return;
-        PlayerMovement previousActive = activePlayer;
+        PlayerClass previousActive = activePlayer;
 
         previousActive.setActive( false );
         activePlayer = inactivePlayer;
         inactivePlayer = previousActive;
-        activePlayer.BindPlayerInput( PlayerInputHolder.Instance.m_input );
+        activePlayer.input.BindPlayerInput();
 
         StartCoroutine( SwapCamera( previousActive, activePlayer ) );
     }
 
-    IEnumerator SwapCamera( PlayerMovement from, PlayerMovement to )
+    IEnumerator SwapCamera( PlayerClass from, PlayerClass to )
     {
         isCameraTransitioning = true;
         Transform fromPos = from.cameraPosition;

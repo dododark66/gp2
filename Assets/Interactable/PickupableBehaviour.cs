@@ -46,14 +46,14 @@ namespace Interactable
             _rigidbody.useGravity = useGravity;
         }
 
-        public void ApplyPlayerOffset()
+        /*public void ApplyPlayerOffset()
         {
             _playerMovement.playerModel.position += new Vector3( 0, 0.5f, 0 );
         }
         public void RemovePlayerOffset()
         {
             _playerMovement.playerModel.position -= new Vector3( 0, 0.5f, 0 );
-        }
+        }*/
 
         public void Interact()
         {
