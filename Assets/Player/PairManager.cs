@@ -110,6 +110,7 @@ public class PairManager : Singleton<PairManager>
         activePlayer.playerColl = playerABodyRefs.m_body.GetComponent<CapsuleCollider>();
         activePlayer.backPackPos = playerABodyRefs.m_backPack.transform;
         activePlayer.animator = playerABodyRefs.m_animator;
+        activePlayer.viewModelAnimator = playerABodyRefs.m_viewModelAnimator;
         activePlayer.modelHead = playerABodyRefs.m_modelHead;
         activePlayer.modelNeck = playerABodyRefs.m_modelNeck;
         activePlayer.otherPlayer = inactivePlayer;
@@ -119,6 +120,7 @@ public class PairManager : Singleton<PairManager>
         inactivePlayer.playerColl = playerBBodyRefs.m_body.GetComponent<CapsuleCollider>();
         inactivePlayer.backPackPos = playerBBodyRefs.m_backPack.transform;
         inactivePlayer.animator = playerBBodyRefs.m_animator;
+        inactivePlayer.viewModelAnimator = playerBBodyRefs.m_viewModelAnimator;
         inactivePlayer.modelHead = playerBBodyRefs.m_modelHead;
         inactivePlayer.modelNeck = playerBBodyRefs.m_modelNeck;
         inactivePlayer.otherPlayer = activePlayer;
@@ -130,8 +132,10 @@ public class PairManager : Singleton<PairManager>
         inactivePlayer.backPack = playerB.GetComponent<PlayerBackpack>();
 
         activePlayer.bodyRenderer = playerABodyRefs.m_renderer;
+        activePlayer.viewModel = playerABodyRefs.m_viewModel;
         inactivePlayer.bodyRenderer = playerBBodyRefs.m_renderer;
-
+        inactivePlayer.viewModel = playerBBodyRefs.m_viewModel;
+        
         inactivePlayer.setActive( false );
         activePlayer.setActive( true );
         activePlayer.input.BindPlayerInput();
@@ -172,7 +176,7 @@ public class PairManager : Singleton<PairManager>
         inactivePlayer = previousActive;
         activePlayer.input.BindPlayerInput();
         activePlayer.movement.cameraHeight = inactivePlayer.movement.cameraHeight;
-
+        
         StartCoroutine( SwapCamera( previousActive, activePlayer ) );
     }
 

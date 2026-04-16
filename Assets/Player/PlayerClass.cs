@@ -31,6 +31,9 @@ public class PlayerClass : MonoBehaviour
 
     public PlayerMovement movement;
 
+    public SkinnedMeshRenderer bodyRenderer;
+    public SkinnedMeshRenderer viewModel;
+
     [ Header( "Debug" ) ]
     [ ReadOnly ]
     public Transform backPackPos;
@@ -55,6 +58,8 @@ public class PlayerClass : MonoBehaviour
     [ ReadOnly ]
     public Animator animator;
     [ ReadOnly ]
+    public Animator viewModelAnimator;
+    [ ReadOnly ]
     public float camrotangle;
     [ReadOnly]
     public Transform modelHead;
@@ -76,6 +81,7 @@ public class PlayerClass : MonoBehaviour
     {
         movement = GetComponent<PlayerMovement>();
         movement.animator = animator;
+        movement.viewModelAnimator = viewModelAnimator;
         rb = GetComponent<Rigidbody>();
         movement.Initialize( rb );
     }
@@ -90,6 +96,8 @@ public class PlayerClass : MonoBehaviour
     public void setActive( bool active )
     {
         isActivePlayer = active;
+        viewModel.enabled = active;
+        bodyRenderer.enabled = !active;
         if( !active )
         {
             otherPlayer.input.InputMap.InputDir = input.InputMap.InputDir;

@@ -57,7 +57,9 @@ public class PlayerGrab : MonoBehaviour
 
     private PlayerClass player;
 
-    private enum TargetType
+    public TargetType currentTargetType;
+
+    public enum TargetType
     {
         None = default,
         Grabbable,
@@ -71,7 +73,6 @@ public class PlayerGrab : MonoBehaviour
         player = GetComponent<PlayerClass>();
         wallLayer = LayerMask.GetMask( "Wall" );
         playerMask = LayerMask.GetMask( "Player" );
-        playerLayer = LayerMask.NameToLayer( "Player" );
         heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
         defaultLayer = LayerMask.NameToLayer( "Default" );
         ignoreRaycastLayer = LayerMask.NameToLayer( "Ignore Raycast" );
@@ -124,8 +125,8 @@ public class PlayerGrab : MonoBehaviour
 
     public void tryInteract()
     {
-        TargetType target = checkTarget( out var hit );
-        if( target == TargetType.Grabbable )
+        currentTargetType = checkTarget( out var hit );
+        if( currentTargetType == TargetType.Grabbable )
         {
             if( !hit.collider ) return;
             Rigidbody rb = hit.rigidbody;
@@ -142,7 +143,7 @@ public class PlayerGrab : MonoBehaviour
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
-        if( target == TargetType.Player )
+        if( currentTargetType == TargetType.Player )
         {
             if( !canGrab )
                 return;
@@ -157,12 +158,13 @@ public class PlayerGrab : MonoBehaviour
             player.otherPlayer.playerColl.height = 1;
             
             grabbedObjectColl = player.otherPlayer.playerColl;
+            playerLayer = grabbedObject.gameObject.layer;
             grabbedObjectColl.gameObject.layer = heldObjectLayer;
 
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
         }
 
-        if( target == TargetType.Pressable )
+        if( currentTargetType == TargetType.Pressable )
         {
             if( hit.collider.gameObject.TryGetComponent( out IInteractable interactable ) )
             {
