@@ -8204,7 +8204,7 @@ Transform:
   m_GameObject: {fileID: 2675975837227245470}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 30, z: -1}
+  m_LocalPosition: {x: -2, y: 30, z: -1}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24927,7 +24927,7 @@ Transform:
   m_GameObject: {fileID: 8089486494751789746}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 32, z: -3}
+  m_LocalPosition: {x: -2, y: 32, z: -3}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25506,6 +25506,7 @@ MonoBehaviour:
   boxScale: {x: 0, y: 0, z: 0}
   sphereScale: 1
   capsuleScale: {x: 0, y: 0}
+  colliderCenter: {x: 0, y: 0, z: 0}
   _staticLinks: []
 --- !u!114 &1696507628068008812
 MonoBehaviour:
@@ -25540,6 +25541,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1c257d29b1e4142935cb9789cd62348, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.Conductors.PowerSource
+  shouldHum: 0
 --- !u!1 &8476638164836868275
 GameObject:
   m_ObjectHideFlags: 0
@@ -26275,7 +26277,7 @@ Transform:
   m_GameObject: {fileID: 8899318536601851720}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 30, z: -3}
+  m_LocalPosition: {x: -2, y: 30, z: -3}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26947,7 +26949,7 @@ Transform:
   m_GameObject: {fileID: 9004247191676189665}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 32, z: -1}
+  m_LocalPosition: {x: -2, y: 32, z: -1}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -27620,6 +27622,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4774024516633834825, guid: 779a8eb863835214ab04801034609cf4, type: 3}
+      propertyPath: config
+      value: 
+      objectReference: {fileID: 11400000, guid: 6c20d289f24927f4fb7249468e2a90b8, type: 2}
     - target: {fileID: 4774024516633834825, guid: 779a8eb863835214ab04801034609cf4, type: 3}
       propertyPath: spline
       value: 

@@ -119,9 +119,9 @@ namespace Rendering
             line.startWidth = 0.02f;
             line.endWidth = 0.005f;
             line.material = new Material( Shader.Find( "Sprites/Default" ) );
-            line.startColor = Settings.lightUpColor;
-            line.endColor = new Color( Settings.lightUpColor.r, Settings.lightUpColor.g,
-                Settings.lightUpColor.b, 0.3f );
+            line.startColor = scannable.EffectiveColor;
+            line.endColor = new Color( scannable.EffectiveColor.r, scannable.EffectiveColor.g,
+                scannable.EffectiveColor.b, 0.3f );
             line.enabled = false;
             tag.leaderLine = line;
 

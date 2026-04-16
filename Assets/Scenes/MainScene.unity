@@ -839,6 +839,7 @@ MonoBehaviour:
   fadeRadius: 0
   priority: 0
   customPasses:
+  - rid: 7072616611843407946
   - rid: 4481666603769921606
   injectionPoint: 2
   m_TargetCamera: {fileID: 0}
@@ -860,6 +861,16 @@ MonoBehaviour:
         materialPassIndex: 0
         materialPassName: Custom Pass 0
         fetchColorBuffer: 0
+    - rid: 7072616611843407946
+      type: {class: GhostScanPass, ns: Rendering, asm: Assembly-CSharp}
+      data:
+        m_Name: GhostScanPass
+        enabled: 1
+        targetColorBuffer: 0
+        targetDepthBuffer: 0
+        clearFlags: 0
+        passFoldout: 0
+        m_Version: 0
 --- !u!1 &896065591
 GameObject:
   m_ObjectHideFlags: 0

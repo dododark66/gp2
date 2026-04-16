@@ -68,6 +68,7 @@ GameObject:
   - component: {fileID: 8235869327669275101}
   - component: {fileID: -8036716868434425220}
   - component: {fileID: 6914106927797316240}
+  - component: {fileID: 1238907121030676995}
   m_Layer: 0
   m_Name: Magnet Augment
   m_TagString: Grabbable
@@ -208,6 +209,7 @@ MonoBehaviour:
   boxScale: {x: 0.1, y: 0.3, z: 0.1}
   sphereScale: 1
   capsuleScale: {x: 0, y: 0}
+  colliderCenter: {x: 0, y: 0, z: 0}
   _staticLinks: []
 --- !u!64 &6914106927797316240
 MeshCollider:
@@ -231,3 +233,21 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1238907121030676995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452306786743608086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
+  overrideColor: 0
+  lightUpColor: {r: 0, g: 0.9, b: 1, a: 1}
+  fadeDuration: 5
+  hasTag: 0
+  tagName: 
+  tagSubtext: 

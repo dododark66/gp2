@@ -236,9 +236,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b6d4546e67040d5886370c54adf5286, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerScanAbility
-  duration: 1
-  cooldown: 1
-  fadeOutDuration: 1
+  duration: 0.5
+  cooldown: 0.5
+  fadeOutDuration: 0.5
   maxRange: 100
   expansionCurve:
     serializedVersion: 2
@@ -264,6 +264,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  scanTagSettings: {fileID: 0}
 --- !u!114 &480262248329132825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -287,6 +288,7 @@ MonoBehaviour:
   conductorColl: {fileID: 6492644074249117806}
   input: {fileID: 0}
   movement: {fileID: 0}
+  scanAbility: {fileID: 0}
   backPackPos: {fileID: 0}
   backPack: {fileID: 0}
   currentEquipped: {fileID: 0}

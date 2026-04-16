@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1116047051217694783}
   - component: {fileID: 5827845556733863849}
   - component: {fileID: 9085616839189556629}
+  - component: {fileID: -8258836766090097854}
   m_Layer: 0
   m_Name: Conductor
   m_TagString: Untagged
@@ -161,8 +162,27 @@ MonoBehaviour:
   boxScale: {x: 0.1, y: 0.4, z: 0.1}
   sphereScale: 1
   capsuleScale: {x: 0, y: 0}
+  colliderCenter: {x: 0, y: 0, z: 0}
   _staticLinks:
   - {fileID: 0}
+--- !u!114 &-8258836766090097854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6689834036883643176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
+  overrideColor: 0
+  lightUpColor: {r: 0, g: 0.9, b: 1, a: 1}
+  fadeDuration: 5
+  hasTag: 0
+  tagName: 
+  tagSubtext: 
 --- !u!1 &8994576797997883245
 GameObject:
   m_ObjectHideFlags: 0
