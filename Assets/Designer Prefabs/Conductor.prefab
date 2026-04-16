@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5827845556733863849}
   - component: {fileID: 9085616839189556629}
   - component: {fileID: -8258836766090097854}
+  - component: {fileID: -7368467843503438258}
   m_Layer: 0
   m_Name: Conductor
   m_TagString: Untagged
@@ -183,6 +184,19 @@ MonoBehaviour:
   hasTag: 0
   tagName: 
   tagSubtext: 
+--- !u!114 &-7368467843503438258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6689834036883643176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 0}
 --- !u!1 &8994576797997883245
 GameObject:
   m_ObjectHideFlags: 0
