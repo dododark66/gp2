@@ -88,7 +88,7 @@ namespace Tooling.Conductors
         public void SetPowerSuppressed( bool suppressed )
         {
             _powerSuppressed = suppressed;
-            
+
             var influenceChild = transform.Find( "InfluenceArea" );
             if( influenceChild is not null )
                 influenceChild.gameObject.SetActive( !suppressed );
@@ -353,14 +353,17 @@ namespace Tooling.Conductors
 
         public void SetPowered( bool powered ) => IsPowered = powered;
 
-        private void OnCollisionEnter( Collision other )
+        private void OnCollisionEnter( Collision collision )
         {
-            collisionForce = (1 - (1 / (1 + other.relativeVelocity.magnitude * 0.2f))) * 0.65f;
-            EventInstance collide = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_itemCollision );
-            collide.setParameterByName( "Force", collisionForce );
-            collide.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( gameObject ) );
-            collide.start();
-            collide.release();
+                collisionForce = (1 - (1 / (1 + collision.relativeVelocity.magnitude * 0.2f))) * 0.65f;
+                if( collisionForce > 0.34f )
+                {
+                    EventInstance collide = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_itemCollision );
+                    collide.setParameterByName( "Force", collisionForce);
+                    collide.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( gameObject ) );
+                    collide.start();
+                    collide.release();
+                }
         }
 
         private void OnCollisionStay( Collision collision )

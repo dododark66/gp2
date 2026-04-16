@@ -1,10 +1,12 @@
 using System;
+using Player;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 public class PlayerClass : MonoBehaviour
 {
     public bool isActivePlayer;
+
     [ ReadOnly ]
     public PlayerGrab grab;
 
@@ -31,6 +33,8 @@ public class PlayerClass : MonoBehaviour
 
     public PlayerMovement movement;
 
+    public PlayerScanAbility scanAbility;
+
     [ Header( "Debug" ) ]
     [ ReadOnly ]
     public Transform backPackPos;
@@ -45,30 +49,36 @@ public class PlayerClass : MonoBehaviour
     public bool thisPlayerSwitchable;
 
     public PlayerClass otherPlayer;
-    
+
     [ ReadOnly ]
     public bool isFlipped;
+
     [ ReadOnly ]
     public RaycastHit groundedHit;
+
     [ ReadOnly ]
     private LayerMask heldObjectLayer;
+
     [ ReadOnly ]
     public Animator animator;
+
     [ ReadOnly ]
     public float camrotangle;
-    [ReadOnly]
+
+    [ ReadOnly ]
     public Transform modelHead;
-    [ReadOnly]
+
+    [ ReadOnly ]
     public Transform modelNeck;
 
     public float headRotation;
-    
+
     private bool flipping;
     private bool animkill;
-    
+
     private Quaternion startFlipRot;
     private Quaternion targetFlipRot;
-    
+
     private float fliptimer;
     private float targetAngle;
 
@@ -79,6 +89,10 @@ public class PlayerClass : MonoBehaviour
         movement = GetComponent<PlayerMovement>();
         movement.animator = animator;
         rb = GetComponent<Rigidbody>();
+        movement.Initialize( rb );
+
+        scanAbility = GetComponent<PlayerScanAbility>();
+        scanAbility.Initialize( movement );
     }
 
     public void SetupGrab()
@@ -87,7 +101,7 @@ public class PlayerClass : MonoBehaviour
         grab.cameraPosition = cameraPosition;
         thisPlayerSwitchable = true;
     }
-    
+
     public void setActive( bool active )
     {
         isActivePlayer = active;
@@ -100,27 +114,28 @@ public class PlayerClass : MonoBehaviour
             input.InputMap.InputDir = Vector2.zero;
             //playerModel.transform.localRotation = Quaternion.identity;
             input.InputMap.Crouch = false;
+            input.InputMap.Jump = false;
         }
     }
 
     private void FixedUpdate()
     {
-       
         if( !input )
             return;
         playerColl.center = new Vector3( playerColl.center.x, movement.colliderCenterHeight, playerColl.center.z );
         playerColl.height = movement.colliderHeight;
+        cameraPosition.localPosition = new Vector3( 0, movement.cameraHeight, 0 );
 
         if( !thisPlayerSwitchable )
         {
             headRotation = 0;
             return;
         }
-        
+
         headRotation = cameraPosition.rotation.eulerAngles.x;
         if( headRotation > 180 ) headRotation -= 360;
         headRotation = Mathf.Clamp( headRotation, -45, 45 );
-        
+
         if( flipping )
         {
             fliptimer += Time.deltaTime;
@@ -128,6 +143,7 @@ public class PlayerClass : MonoBehaviour
             t = Mathf.Clamp01( t );
             transform.rotation = Quaternion.Slerp( startFlipRot, targetFlipRot, t );
             camrotangle = Mathf.Lerp( camrotangle, targetAngle, t );
+            headRotation = Mathf.Lerp( 0, headRotation, t );
             if( t >= 1 )
             {
                 flipping = false;
@@ -135,11 +151,13 @@ public class PlayerClass : MonoBehaviour
                 fliptimer = 0.0f;
             }
         }
-        movement.MovementUpdate( input.InputMap );
+
+        movement.MovementUpdate( ref input.InputMap );
+        scanAbility.ScanUpdate( ref input.InputMap );
 
         if( !isActivePlayer )
             return;
-        
+
         if( input.InputMap.Attach )
             TryAttach();
         if( input.InputMap.Detach )
@@ -157,7 +175,7 @@ public class PlayerClass : MonoBehaviour
                 grab.release();
         }
     }
-    
+
     private void TryAttach()
     {
         if( grab.isHolding )
@@ -171,7 +189,7 @@ public class PlayerClass : MonoBehaviour
             backPack.DropToHands();
         }
     }
-    
+
     private void TryDetach()
     {
         if( backPack.occupied )
@@ -181,7 +199,7 @@ public class PlayerClass : MonoBehaviour
                              (transform.up * upwardsForce) );
         }
     }
-    
+
     private void TryActivate()
     {
         if( currentEquipped )
@@ -190,15 +208,15 @@ public class PlayerClass : MonoBehaviour
             currentEquipped.Toggle();
         }
     }
-    
-    public void SetPlayerFlip(Quaternion startRot, Quaternion targetRot)
+
+    public void SetPlayerFlip( Quaternion startRot, Quaternion targetRot )
     {
         startFlipRot = startRot;
         targetFlipRot = targetRot;
         targetAngle = 0;
         flipping = true;
     }
-    
+
     public void TryFlip( Vector3 toDir, float target )
     {
         if( flipping )
@@ -210,5 +228,4 @@ public class PlayerClass : MonoBehaviour
         targetAngle = target;
         flipping = true;
     }
-    
 }

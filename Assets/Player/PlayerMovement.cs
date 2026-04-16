@@ -1,6 +1,7 @@
 using System;
 using FMOD.Studio;
 using Sirenix.OdinInspector;
+using Tooling.DevConsole;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,9 +9,9 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 {
     private static readonly int Moving = Animator.StringToHash( "Moving" );
-    private static readonly int InAir = Animator.StringToHash("InAir");
-    private static readonly int Jump = Animator.StringToHash("Jump");
-    private static readonly int Animkill = Animator.StringToHash("animkill");
+    private static readonly int InAir = Animator.StringToHash( "InAir" );
+    private static readonly int Jump = Animator.StringToHash( "Jump" );
+    private static readonly int Animkill = Animator.StringToHash( "animkill" );
 
     [ InlineEditor ]
     public PlayerSettings settings;
@@ -30,51 +31,54 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     [ SerializeField ]
     private float jumpForce;
-    
+
     [ SerializeField ]
     private float airControlClampValue;
-    [ReadOnly]
+
+    [ ReadOnly ]
     public Vector3 moveDir;
 
     [ Header( "Dependencies" ) ]
-
     public float cameraHeight;
 
     public float colliderHeight;
     public float colliderCenterHeight;
 
     [ Header( "Debug" ) ]
-    
     [ ReadOnly ]
     public bool grounded;
 
     private float tempSpeed;
-    
+
     [ ReadOnly ]
     public bool onPlatform;
+
     [ ReadOnly ]
     public Vector3 gravityDir;
+
     [ ReadOnly ]
     public RaycastHit groundedHit;
+
     [ ReadOnly ]
     private LayerMask heldObjectLayer;
+
     [ ReadOnly ]
     public Animator animator;
-    
+
     private bool groundedLastFrame;
     private bool currentlyCrouched;
     private bool crouchLastFrame;
     private bool animkill;
-    
+
     private GameObject platform;
-    
+
     private Vector3 groundNormal;
     private Vector3 platformLastPos;
     private Vector3 platformVel;
 
     private Rigidbody rb;
-    
-    
+
+
     private void OnEnable()
     {
         tempSpeed = moveSpeed;
@@ -84,19 +88,19 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         animkill = false;
     }
 
-    private void Start()
+    public void Initialize( Rigidbody _rb )
     {
-        rb = GetComponent<Rigidbody>();
+        rb = _rb;
     }
 
-    public void MovementUpdate(PlayerInputClass.Inputs inputs)
+    public void MovementUpdate( ref PlayerInputClass.Inputs inputs )
     {
         grounded = groundCheck();
         animator.SetBool( InAir, !grounded );
-        
+
         moveDir = transform.right * inputs.InputDir.x + transform.forward * inputs.InputDir.y;
         moveDir.y = 0.0f;
-        
+
 
         if( grounded && (Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
             inputs.InputDir.magnitude > 0.0f )
@@ -104,9 +108,8 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         else
             animator.SetBool( Moving, false );
 
-        if( inputs.Crouch && crouchLastFrame != inputs.Crouch )
-            TryCrouch();
-        
+        TryCrouch( inputs.Crouch );
+
         if( inputs.Jump )
         {
             inputs.Jump = false;
@@ -127,12 +130,11 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
         if( onPlatform && grounded )
             moveOnPlatform();
-        
+
         if( grounded && !groundedLastFrame )
             AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerLand, groundedHit.point );
 
         groundedLastFrame = grounded;
-        
     }
 
     private void airMove()
@@ -145,7 +147,6 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
             Vector3 accelVec = Vector3.ClampMagnitude( desired, maxAccel );
             rb.linearVelocity += new Vector3( accelVec.x, 0.0f, accelVec.z );
         }
-        
     }
 
     private void groundMove()
@@ -189,7 +190,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     private bool headCheck()
     {
-        Ray ray = new Ray( transform.position, -gravityDir );
+        Ray ray = new Ray( transform.position - new Vector3( 0, 0.25f, 0 ), -gravityDir );
         if( Physics.SphereCast( ray, 0.4f, out var _, 0.75f ) )
         {
             tempSpeed = crouchSpeed;
@@ -209,10 +210,10 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
         rb.MovePosition( rb.position + platformDelta );
     }
-    
-    private void TryCrouch()
+
+    private void TryCrouch( bool crouch )
     {
-        if( !headCheck() )
+        if( crouch )
         {
             tempSpeed = crouchSpeed;
             colliderHeight = 1.22f;
@@ -220,7 +221,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
             cameraHeight = 0;
             currentlyCrouched = true;
         }
-        else
+        else if( headCheck() )
         {
             tempSpeed = moveSpeed;
             colliderHeight = 1.625f;
@@ -249,12 +250,13 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerJump, groundedHit.point );
     }
 
+    [ ConsoleCommand( "tAnim", "toggles animations", requiresTarget: true ) ]
     public void funnyAnimationKillHAHA()
     {
         animkill = !animkill;
         animator.SetBool( Animkill, animkill );
     }
-    
+
     public void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.blue;

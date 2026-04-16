@@ -171,6 +171,7 @@ public class PairManager : Singleton<PairManager>
         activePlayer = inactivePlayer;
         inactivePlayer = previousActive;
         activePlayer.input.BindPlayerInput();
+        activePlayer.movement.cameraHeight = inactivePlayer.movement.cameraHeight;
 
         StartCoroutine( SwapCamera( previousActive, activePlayer ) );
     }
