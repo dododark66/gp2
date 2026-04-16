@@ -64,13 +64,16 @@ public class PlayerGrab : MonoBehaviour
 
     private PlayerMovement player;
 
-    private enum TargetType
+    public enum TargetType
     {
         None = default,
         Grabbable,
         Pressable,
         Player
     }
+
+    [ HideInInspector ]
+    public TargetType currentTargetType;
 
     private void Start()
     {
@@ -90,14 +93,14 @@ public class PlayerGrab : MonoBehaviour
             return;
         }
 
-        TargetType target = checkTarget( out RaycastHit hit );
+        currentTargetType = checkTarget( out RaycastHit hit );
 
         if( pressed )
         {
             pressed = false;
             if( !grabbedObject )
             {
-                tryInteract( hit, target );
+                tryInteract( hit, currentTargetType );
             }
             else
             {
