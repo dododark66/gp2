@@ -55,13 +55,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5387865510767186663}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 1.149, z: -0.109}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8221993961236976906}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &8165180609351656349
 GameObject:
   m_ObjectHideFlags: 0
@@ -112,6 +112,7 @@ MonoBehaviour:
   m_cameraPosition: {fileID: 2609969898395763377}
   m_backPack: {fileID: 5387865510767186663}
   m_animator: {fileID: 8886911971321086662}
+  m_renderer: {fileID: 7147606149186219955}
   m_modelHead: {fileID: 6199525973447614400}
   m_modelNeck: {fileID: 6278435071813417466}
 --- !u!1001 &2877246334546947150
@@ -440,6 +441,9 @@ Transform:
 --- !u!4 &6278435071813417466 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8128842446273369524, guid: c24c8a009649c1140b7c9130e28ba36f, type: 3}
+--- !u!137 &7147606149186219955 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4962805849577964541, guid: c24c8a009649c1140b7c9130e28ba36f, type: 3}
   m_PrefabInstance: {fileID: 2877246334546947150}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &8221993961236976906 stripped

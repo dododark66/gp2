@@ -129,12 +129,16 @@ public class PairManager : Singleton<PairManager>
         activePlayer.backPack = playerA.GetComponent<PlayerBackpack>();
         inactivePlayer.backPack = playerB.GetComponent<PlayerBackpack>();
 
+        activePlayer.bodyRenderer = playerABodyRefs.m_renderer;
+        inactivePlayer.bodyRenderer = playerBBodyRefs.m_renderer;
+
         inactivePlayer.setActive( false );
         activePlayer.setActive( true );
         activePlayer.input.BindPlayerInput();
 
         playerCamera.cameraPosition = activePlayer.cameraPosition;
         playerCamera.playerRotation = activePlayer.playerModel;
+
 
         AttachInstant( activePlayer );
         studioListener.AttenuationObject = activePlayer.gameObject;
