@@ -55,6 +55,13 @@ public class PlayerBackpack : MonoBehaviour
             player.otherPlayer.grab.canGrab = false;
             player.otherPlayer.thisPlayerSwitchable = false;
             player.otherPlayer.movement.animator.SetBool( Grabbed, true );
+            item.transform.localRotation = Quaternion.identity;
+            item.transform.localPosition = new Vector3( 0,1,0  );
+        }
+        else
+        {
+            item.transform.localRotation = Quaternion.Euler( 90, 0, 0 );
+            item.transform.localPosition = Vector3.zero;
         }
 
         var augment = item.GetComponent<AugmentBase>();
@@ -63,9 +70,7 @@ public class PlayerBackpack : MonoBehaviour
             player.currentEquipped = augment;
             augment.Equip( player );
         }
-
-        item.transform.localRotation = player.backPackPos.localRotation;
-        item.transform.localPosition = Vector3.zero;
+        
         AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerAttach, player.transform.position );
         current = item;
         occupied = true;
