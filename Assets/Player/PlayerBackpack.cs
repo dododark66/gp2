@@ -16,6 +16,9 @@ public class PlayerBackpack : MonoBehaviour
 
     public bool playerDeployed = false;
 
+    public Quaternion itemRotation;
+    public Quaternion prevItemRotation;
+
     private void Start()
     {
         player = GetComponent<PlayerClass>();
@@ -29,11 +32,14 @@ public class PlayerBackpack : MonoBehaviour
         {
             return;
         }
+
+        Quaternion saved = itemRotation;
         player.grab.ClearGrab();
         if( occupied )
         {
             DropToHands();
         }
+        prevItemRotation = saved;
         item.isKinematic = true;
         var colliders = item.GetComponentsInChildren<Collider>();
         foreach( var col in colliders )
@@ -141,6 +147,7 @@ public class PlayerBackpack : MonoBehaviour
             player.currentEquipped = null;
         }
 
+        player.grab.SetRelativeRotation( prevItemRotation );
         player.grab.grabbedObject = current;
 
         occupied = false;

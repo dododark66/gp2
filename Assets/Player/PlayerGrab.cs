@@ -149,6 +149,7 @@ public class PlayerGrab : MonoBehaviour
             grabbedObject.gameObject.layer = heldObjectLayer;
 
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
+            player.backPack.itemRotation = relativeRot;
         }
 
         if( currentTargetType == TargetType.Player )
@@ -170,6 +171,7 @@ public class PlayerGrab : MonoBehaviour
             grabbedObjectColl.gameObject.layer = heldObjectLayer;
 
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
+            player.backPack.itemRotation = relativeRot;
         }
 
         if( currentTargetType == TargetType.Pressable )
@@ -179,6 +181,12 @@ public class PlayerGrab : MonoBehaviour
                 interactable.Interact();
             }
         }
+    }
+
+    public void SetRelativeRotation(Quaternion rotation)
+    {
+        relativeRot = rotation;
+        player.backPack.itemRotation = rotation;
     }
 
     public void release()
