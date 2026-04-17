@@ -86,8 +86,6 @@ public class PlayerClass : MonoBehaviour
     private float fliptimer;
     private float targetAngle;
 
-    public SkinnedMeshRenderer bodyRenderer;
-
     private void Start()
     {
         movement = GetComponent<PlayerMovement>();
