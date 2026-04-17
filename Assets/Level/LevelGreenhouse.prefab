@@ -22437,13 +22437,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1899713767328876991}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 5.2599297, y: 34, z: 54.26954}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 5.2599297, y: 34, z: 46.26954}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3581058794691708784}
-  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &1919615621461764944
 GameObject:
   m_ObjectHideFlags: 0
@@ -95483,7 +95483,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04e914b9bc7e0e54590cdc33dd345493, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTriggerEvent
-  m_playersRequired: 1
+  m_playersRequired: 2
   m_onTriggerEnter:
     m_PersistentCalls:
       m_Calls:
@@ -138658,7 +138658,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2817142013228572874, guid: a8ccf0e5c3fe3614aa695df2dc7b804c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2
+      value: -2.0000005
       objectReference: {fileID: 0}
     - target: {fileID: 3065742128041196774, guid: a8ccf0e5c3fe3614aa695df2dc7b804c, type: 3}
       propertyPath: serializationData.Prefab
