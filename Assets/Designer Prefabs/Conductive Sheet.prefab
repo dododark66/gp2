@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5204846721657469006}
   - component: {fileID: 6517241875282605338}
   - component: {fileID: -3862842901635854723}
+  - component: {fileID: -2231591502410606153}
   m_Layer: 0
   m_Name: Conductive Sheet
   m_TagString: Grabbable
@@ -182,6 +183,19 @@ MonoBehaviour:
   hasTag: 0
   tagName: 
   tagSubtext: 
+--- !u!114 &-2231591502410606153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233937526704665515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 0}
 --- !u!1 &4109758522610690429
 GameObject:
   m_ObjectHideFlags: 0
