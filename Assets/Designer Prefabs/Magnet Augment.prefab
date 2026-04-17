@@ -140,6 +140,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 54421350943905172, guid: f29c61d2dfbea88449cd35a100ccfbdb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 62738086915321115}
+    - targetCorrespondingSourceObject: {fileID: 54421350943905172, guid: f29c61d2dfbea88449cd35a100ccfbdb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5829344182035943097}
+    - targetCorrespondingSourceObject: {fileID: 54421350943905172, guid: f29c61d2dfbea88449cd35a100ccfbdb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5956366321188059078}
   m_SourcePrefab: {fileID: 100100000, guid: f29c61d2dfbea88449cd35a100ccfbdb, type: 3}
 --- !u!4 &2816034963546940825 stripped
 Transform:
@@ -235,3 +241,34 @@ MonoBehaviour:
   capsuleScale: {x: 0, y: 0}
   colliderCenter: {x: 0, y: 0.1, z: 0}
   _staticLinks: []
+--- !u!114 &5829344182035943097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197344962194439971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 8926484042661614526, guid: a57fd2f3d04391342aa6d9d3d0aa25d3, type: 3}
+--- !u!114 &5956366321188059078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197344962194439971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
+  overrideColor: 0
+  lightUpColor: {r: 0, g: 0.9, b: 1, a: 1}
+  fadeDuration: 4
+  hasTag: 0
+  tagName: 
+  tagSubtext: 

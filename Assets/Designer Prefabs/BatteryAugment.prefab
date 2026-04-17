@@ -70,6 +70,7 @@ GameObject:
   - component: {fileID: 3719370120215641618}
   - component: {fileID: 1451057172868346993}
   - component: {fileID: 5028798405137923696}
+  - component: {fileID: 4050199880048896616}
   m_Layer: 0
   m_Name: BatteryAugment
   m_TagString: Grabbable
@@ -259,10 +260,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
   overrideColor: 0
   lightUpColor: {r: 0, g: 0.9, b: 1, a: 1}
-  fadeDuration: 2
+  fadeDuration: 4
   hasTag: 0
   tagName: 
   tagSubtext: 
+--- !u!114 &4050199880048896616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8292813615627741826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 8926484042661614526, guid: a57fd2f3d04391342aa6d9d3d0aa25d3, type: 3}
 --- !u!1 &8487782289861093713
 GameObject:
   m_ObjectHideFlags: 0
@@ -273,6 +287,7 @@ GameObject:
   m_Component:
   - component: {fileID: 88429465444440781}
   - component: {fileID: 8925098888596042541}
+  - component: {fileID: 4691292129606899286}
   m_Layer: 0
   m_Name: ScanTagPos
   m_TagString: Untagged
@@ -313,3 +328,16 @@ MonoBehaviour:
   hasTag: 1
   tagName: Battery Augment
   tagSubtext: Equip and activate to power anything within it's radius
+--- !u!114 &4691292129606899286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8487782289861093713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 0}
