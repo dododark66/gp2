@@ -138,6 +138,11 @@ public class PlayerBackpack : MonoBehaviour
         else
         {
             current.GetComponent<Collider>().enabled = true;
+            Transform child = current.transform.Find( "InfluenceArea" );
+            if( child is not null )
+            {
+                child.GetComponent<Collider>().enabled = true;
+            }
             current.gameObject.layer = player.grab.heldObjectLayer;
         }
         
