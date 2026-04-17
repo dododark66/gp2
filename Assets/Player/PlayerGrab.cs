@@ -60,8 +60,6 @@ public class PlayerGrab : MonoBehaviour
 
     private RaycastHit m_hit;
 
-    public TargetType currentTargetType;
-
     public enum TargetType
     {
         None = default,
@@ -69,7 +67,9 @@ public class PlayerGrab : MonoBehaviour
         Pressable,
         Player
     }
-    
+
+    [ HideInInspector ]
+    public TargetType currentTargetType;
 
     private void Start()
     {
@@ -132,7 +132,7 @@ public class PlayerGrab : MonoBehaviour
         isHolding = true;
     }
 
-    public void tryInteract()
+    public void tryInteract( RaycastHit hit )
     {
         if( currentTargetType == TargetType.Grabbable )
         {
@@ -222,7 +222,7 @@ public class PlayerGrab : MonoBehaviour
         isHolding = false;
     }
     
-    TargetType checkTarget( out RaycastHit hit )
+    public TargetType checkTarget( out RaycastHit hit )
     {
         Ray ray = new Ray( cameraPosition.position, cameraPosition.forward );
         if( !Physics.Raycast( ray, out hit, maxReach ) )

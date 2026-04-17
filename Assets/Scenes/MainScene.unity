@@ -477,7 +477,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ad62c61d1f24e2e9cb776d38831f396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.DevConsole.DevConsoleTarget
-  targetCamera: {fileID: 0}
+  targetCamera: {fileID: 1878764039}
   maxDistance: 20
 --- !u!114 &453717200
 MonoBehaviour:
@@ -493,7 +493,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.DevConsole.DevConsoleWindow
   maxLogLines: 100
   consoleHeightPercent: 0.3
-  playerInput: {fileID: 0}
+  playerInput: {fileID: 1511068433}
 --- !u!1 &476920219
 GameObject:
   m_ObjectHideFlags: 0
@@ -523,7 +523,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
-  m_Intensity: 100000
+  m_Intensity: 3
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -779,11 +779,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   m_spawnAllLevelsOnStart: 0
   m_levelPrefabs:
-  - {fileID: 970961674836203085, guid: da8e7db8534629b45be8a7a22fad0a56, type: 3}
   - {fileID: 8374013409446818174, guid: 01e558e72cfd6224c8d77840fc49a7b5, type: 3}
   - {fileID: 9006347252117191129, guid: 98d717280a83e064aa9527726cdbdf38, type: 3}
   - {fileID: 4048576198618210885, guid: f7a4e81f17a7e994e856be2ab87a2854, type: 3}
   - {fileID: 4929084799991305105, guid: 1431cb487b753a44ea4d9c06ac8d193a, type: 3}
+  - {fileID: 970961674836203085, guid: da8e7db8534629b45be8a7a22fad0a56, type: 3}
   - {fileID: 780949925505685153, guid: 81e9acd24829922479d698f76b871e49, type: 3}
   OnLevelSpawned:
     m_PersistentCalls:
@@ -839,6 +839,7 @@ MonoBehaviour:
   fadeRadius: 0
   priority: 0
   customPasses:
+  - rid: 7072616611843407946
   - rid: 4481666603769921606
   injectionPoint: 2
   m_TargetCamera: {fileID: 0}
@@ -860,6 +861,16 @@ MonoBehaviour:
         materialPassIndex: 0
         materialPassName: Custom Pass 0
         fetchColorBuffer: 0
+    - rid: 7072616611843407946
+      type: {class: GhostScanPass, ns: Rendering, asm: Assembly-CSharp}
+      data:
+        m_Name: GhostScanPass
+        enabled: 1
+        targetColorBuffer: 0
+        targetDepthBuffer: 0
+        clearFlags: 0
+        passFoldout: 0
+        m_Version: 0
 --- !u!1 &896065591
 GameObject:
   m_ObjectHideFlags: 0
@@ -1032,6 +1043,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5353513381103798331, guid: 6a517ef126645ae45a701d152fe42c94, type: 3}
   m_PrefabInstance: {fileID: 1423428561}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1511068433 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 608518431862710272, guid: d0c53bf59e40f764fb84b987f0f15102, type: 3}
+  m_PrefabInstance: {fileID: 368665794}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
 --- !u!1 &1527550175
 GameObject:
   m_ObjectHideFlags: 0
@@ -1174,6 +1196,7 @@ Transform:
   - {fileID: 896065592}
   - {fileID: 1952795284}
   - {fileID: 453717198}
+  - {fileID: 1891263246}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1878764037
@@ -1414,6 +1437,54 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 0}
+--- !u!1 &1891263245
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1891263246}
+  - component: {fileID: 1891263247}
+  m_Layer: 0
+  m_Name: TagLayoutSolver
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1891263246
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1891263245}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1766171340}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1891263247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1891263245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f051e1a19a454f0fbf4c81ca08410a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScanTagLayoutSolver
+  slideSpeed: 8
+  padding: 15
+  stiffness: 0.3
+  solverIterations: 12
 --- !u!1 &1952795283
 GameObject:
   m_ObjectHideFlags: 0
@@ -1507,11 +1578,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FMODEvents
   m_ambience:
     Guid:
-      Data1: 1225654569
-      Data2: 1251357141
-      Data3: 1138865570
-      Data4: 631349234
-    Path: event:/Ambience/Soundscapes/Soundscape 3
+      Data1: 495980165
+      Data2: 1232630754
+      Data3: -313906015
+      Data4: -1314247149
+    Path: event:/Ambience/Soundscapes/Soundscape 2
   m_playerFootsteps:
     Guid:
       Data1: 1446576337

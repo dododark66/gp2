@@ -54,7 +54,7 @@ CapsuleCollider:
   m_Radius: 0.8660254
   m_Height: 2
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: -0.15, z: 0}
 --- !u!1 &8358016544760775936
 GameObject:
   m_ObjectHideFlags: 0
@@ -161,6 +161,7 @@ MonoBehaviour:
   heldObjectLayer:
     serializedVersion: 2
     m_Bits: 0
+  currentTargetType: 0
 --- !u!54 &4126571056075283733
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -221,6 +222,7 @@ MonoBehaviour:
   boxScale: {x: -0.2, y: 0.8, z: -0.2}
   sphereScale: 1
   capsuleScale: {x: 0, y: 0}
+  colliderCenter: {x: 0, y: -0.15, z: 0}
   _staticLinks: []
 --- !u!114 &9146955552225305496
 MonoBehaviour:
@@ -234,9 +236,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b6d4546e67040d5886370c54adf5286, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerScanAbility
-  duration: 1
-  cooldown: 1
-  fadeOutDuration: 1
+  duration: 0.5
+  cooldown: 0.5
+  fadeOutDuration: 0.5
   maxRange: 100
   expansionCurve:
     serializedVersion: 2
@@ -262,6 +264,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  scanTagSettings: {fileID: 11400000, guid: 996f022200516de42b16bdb6f6b2f7f2, type: 2}
 --- !u!114 &480262248329132825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,8 +279,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerClass
   isActivePlayer: 0
   grab: {fileID: 0}
-  forwardForce: 15
-  upwardsForce: 30
+  forwardForce: 5
+  upwardsForce: 12
   rb: {fileID: 0}
   playerModel: {fileID: 0}
   cameraPosition: {fileID: 0}
@@ -285,6 +288,7 @@ MonoBehaviour:
   conductorColl: {fileID: 6492644074249117806}
   input: {fileID: 0}
   movement: {fileID: 0}
+  scanAbility: {fileID: 0}
   backPackPos: {fileID: 0}
   backPack: {fileID: 0}
   currentEquipped: {fileID: 0}
@@ -296,3 +300,4 @@ MonoBehaviour:
   modelHead: {fileID: 0}
   modelNeck: {fileID: 0}
   headRotation: 0
+  bodyRenderer: {fileID: 0}

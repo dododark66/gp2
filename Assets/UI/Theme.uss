@@ -75,28 +75,36 @@
 
 .crosshair-root {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    flex-direction: row;
-    align-items: center;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+
+    flex-grow: 0;
+    flex-shrink: 0;
+
     justify-content: center;
-    translate: -50% -50%;
+    align-items: center;
+    flex-direction: row;
+
+    overflow: hidden;
+    white-space: nowrap;
+    transition-property: width;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out-cubic;
 }
 
 .crosshair-content {
-    margin: 0;
     padding: 0;
     -unity-font-definition: url("project://database/Assets/UI/Rajdhani-Medium.ttf?fileID=12800000&guid=2ed946aa60dfaba4b8116877a37b44d1&type=3#Rajdhani-Medium");
     -unity-text-align: middle-center;
-    color: rgb(255, 255, 255);
-    font-size: 36px;
-    align-self: center;
+    white-space: nowrap;
+    margin: 0 10px;
 }
 
 .crosshair-bracket {
-    height: 100%;
-    flex-basis: 5px;
-    min-width: 24px;
-    min-height: 50%;
+    flex-grow: 0;
     flex-shrink: 0;
+    width: 24px;
+    height: 48px;
 }
