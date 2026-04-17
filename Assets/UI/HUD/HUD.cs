@@ -23,7 +23,7 @@ public class HUD : MonoBehaviour
         {
             yield return null;
         }
-        
+
         m_crosshairRoot = m_UIDocument.rootVisualElement.Q<VisualElement>( "crosshair-root" );
         m_crosshairText = m_crosshairRoot.Q<Label>( "content" );
     }
