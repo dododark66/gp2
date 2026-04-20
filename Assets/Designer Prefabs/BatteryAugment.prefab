@@ -51,7 +51,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 8.34641
+  m_Radius: 24.34641
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8292813615627741826
 GameObject:
@@ -196,7 +196,7 @@ MonoBehaviour:
   influenceType: 1
   debugShowInfluenceInEditor: 0
   boxScale: {x: 0, y: 0, z: 0}
-  sphereScale: 8
+  sphereScale: 24
   capsuleScale: {x: 0, y: 0}
   colliderCenter: {x: 0, y: 0, z: 0}
   _staticLinks: []
@@ -212,7 +212,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1c257d29b1e4142935cb9789cd62348, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.Conductors.PowerSource
-  shouldHum: 0
 --- !u!114 &3719370120215641618
 MonoBehaviour:
   m_ObjectHideFlags: 0

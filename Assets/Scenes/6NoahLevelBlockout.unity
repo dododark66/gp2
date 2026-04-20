@@ -92596,6 +92596,51 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1511261097}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1514919586
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1514919588}
+  - component: {fileID: 1514919587}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1514919587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514919586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e3051fea976505468fd2c60906dab29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+--- !u!4 &1514919588
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514919586}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2132378253}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1516171285
 GameObject:
   m_ObjectHideFlags: 0
@@ -131692,6 +131737,225 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2130124152}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2132378252
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2132378253}
+  - component: {fileID: 2132378254}
+  m_Layer: 0
+  m_Name: FMODEvents
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2132378253
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132378252}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1514919588}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2132378254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132378252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6fe063b6e607eb45979d2e6c7c64bf1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FMODEvents
+  m_ambience:
+    Guid:
+      Data1: 495980165
+      Data2: 1232630754
+      Data3: -313906015
+      Data4: -1314247149
+    Path: event:/Ambience/Soundscapes/Soundscape 2
+  m_playerFootsteps:
+    Guid:
+      Data1: 1446576337
+      Data2: 1331280483
+      Data3: -1284189514
+      Data4: -1201326607
+    Path: event:/Foley/Character/Footsteps
+  m_playerJump:
+    Guid:
+      Data1: 1694760970
+      Data2: 1242708762
+      Data3: 1965933454
+      Data4: -973489534
+    Path: event:/Foley/Character/Jumps
+  m_playerLand:
+    Guid:
+      Data1: -81613113
+      Data2: 1202147435
+      Data3: 157657486
+      Data4: -664072989
+    Path: event:/Foley/Character/Landings
+  m_playerHandsFull:
+    Guid:
+      Data1: 1601135060
+      Data2: 1193631640
+      Data3: 1453206155
+      Data4: 52122558
+    Path: event:/Foley/Character/Hands Full
+  m_playerAttach:
+    Guid:
+      Data1: -1580879453
+      Data2: 1087585478
+      Data3: 860321186
+      Data4: 1405333824
+    Path: event:/Foley/Character/Attach
+  m_playerThrow:
+    Guid:
+      Data1: -1771227322
+      Data2: 1146959501
+      Data3: -1417195895
+      Data4: 977503712
+    Path: event:/Foley/Character/Throw
+  m_playerGrab:
+    Guid:
+      Data1: -2069393424
+      Data2: 1247785314
+      Data3: -1193038448
+      Data4: 303431550
+    Path: event:/Foley/Objects/Item pickup
+  m_gateOpen:
+    Guid:
+      Data1: -1967006433
+      Data2: 1092763722
+      Data3: -910937178
+      Data4: -2041588720
+    Path: event:/Foley/Gate/Gate Open
+  m_gateClose:
+    Guid:
+      Data1: -1734555065
+      Data2: 1294507694
+      Data3: 1787015306
+      Data4: 921943003
+    Path: event:/Foley/Gate/Gate Close
+  m_glassGateOpen:
+    Guid:
+      Data1: 1969029478
+      Data2: 1245342951
+      Data3: -810763374
+      Data4: -668599237
+    Path: event:/Foley/Gate/Glass Gate Open
+  m_glassGateClose:
+    Guid:
+      Data1: -1286759187
+      Data2: 1141601056
+      Data3: -1970078332
+      Data4: 626947801
+    Path: event:/Foley/Gate/Glass Gate Close
+  m_magnetEnabled:
+    Guid:
+      Data1: -1249534610
+      Data2: 1223347225
+      Data3: 1950194064
+      Data4: -807958201
+    Path: event:/Foley/Augments/Magnet On
+  m_magnetDisabled:
+    Guid:
+      Data1: 875321980
+      Data2: 1173696299
+      Data3: 337988263
+      Data4: -239018030
+    Path: event:/Foley/Augments/Magnet Off
+  m_magnetActive:
+    Guid:
+      Data1: 1477403687
+      Data2: 1149870591
+      Data3: -665994063
+      Data4: -1085918707
+    Path: event:/Foley/Augments/Magnet Augment
+  m_batteryEnabled:
+    Guid:
+      Data1: 1184038706
+      Data2: 1146596064
+      Data3: -1829148487
+      Data4: 1885787716
+    Path: event:/Foley/Augments/Battery On
+  m_batteryDisabled:
+    Guid:
+      Data1: 156320161
+      Data2: 1116622584
+      Data3: -1551612288
+      Data4: -556624037
+    Path: event:/Foley/Augments/Battery Off
+  m_batteryActive:
+    Guid:
+      Data1: 1932187416
+      Data2: 1199396201
+      Data3: 1948723094
+      Data4: 2109568277
+    Path: event:/Foley/Augments/Battery Augment
+  m_circuitryEnabled:
+    Guid:
+      Data1: -1466890417
+      Data2: 1253634949
+      Data3: 1604746400
+      Data4: -677270827
+    Path: event:/Foley/Circuitry/Circuitry On
+  m_circuitryDisabled:
+    Guid:
+      Data1: -2125963281
+      Data2: 1276013547
+      Data3: 1675738754
+      Data4: 1803519921
+    Path: event:/Foley/Circuitry/Circuitry Off
+  m_circuitryHum:
+    Guid:
+      Data1: 2027616905
+      Data2: 1126957606
+      Data3: -1920000870
+      Data4: -124636248
+    Path: event:/Foley/Circuitry/Circuitry Hum
+  m_itemCollision:
+    Guid:
+      Data1: -1773250500
+      Data2: 1172671789
+      Data3: 1249534901
+      Data4: -1872863141
+    Path: event:/Foley/Objects/Metal Collision
+  m_steamHeavy:
+    Guid:
+      Data1: -1448361474
+      Data2: 1293161301
+      Data3: -160195153
+      Data4: 1600804384
+    Path: event:/SFX/Steam folder/Steam Continuous 2
+  m_steamLight:
+    Guid:
+      Data1: 1644410354
+      Data2: 1326952778
+      Data3: 447668404
+      Data4: -506877758
+    Path: event:/SFX/Steam folder/Steam Continuous 1
+  m_button:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1 &2135033759
 GameObject:
   m_ObjectHideFlags: 0
@@ -132180,3 +132444,4 @@ SceneRoots:
   - {fileID: 2053714002}
   - {fileID: 1325565163}
   - {fileID: 351454309}
+  - {fileID: 1514919588}
