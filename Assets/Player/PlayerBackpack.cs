@@ -16,6 +16,9 @@ public class PlayerBackpack : MonoBehaviour
 
     public bool playerDeployed = false;
 
+    public Quaternion itemRotation;
+    public Quaternion prevItemRotation;
+
     private void Start()
     {
         player = GetComponent<PlayerClass>();
@@ -29,11 +32,14 @@ public class PlayerBackpack : MonoBehaviour
         {
             return;
         }
+
+        Quaternion saved = itemRotation;
         player.grab.ClearGrab();
         if( occupied )
         {
             DropToHands();
         }
+        prevItemRotation = saved;
         item.isKinematic = true;
         var colliders = item.GetComponentsInChildren<Collider>();
         foreach( var col in colliders )
@@ -49,6 +55,13 @@ public class PlayerBackpack : MonoBehaviour
             player.otherPlayer.grab.canGrab = false;
             player.otherPlayer.thisPlayerSwitchable = false;
             player.otherPlayer.movement.animator.SetBool( Grabbed, true );
+            item.transform.localRotation = Quaternion.identity;
+            item.transform.localPosition = new Vector3( 0,1,0  );
+        }
+        else
+        {
+            item.transform.localRotation = Quaternion.Euler( 90, 0, 0 );
+            item.transform.localPosition = Vector3.zero;
         }
 
         var augment = item.GetComponent<AugmentBase>();
@@ -57,9 +70,7 @@ public class PlayerBackpack : MonoBehaviour
             player.currentEquipped = augment;
             augment.Equip( player );
         }
-
-        item.transform.localRotation = player.backPackPos.localRotation;
-        item.transform.localPosition = Vector3.zero;
+        
         AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerAttach, player.transform.position );
         current = item;
         occupied = true;
@@ -82,6 +93,7 @@ public class PlayerBackpack : MonoBehaviour
         
         if( current == player.otherPlayer.rb )
         {
+            current.transform.rotation = player.transform.rotation;
             playerDeployed = true;
             player.otherPlayer.grab.canGrab = true;
             player.otherPlayer.thisPlayerSwitchable = true;
@@ -132,6 +144,11 @@ public class PlayerBackpack : MonoBehaviour
         else
         {
             current.GetComponent<Collider>().enabled = true;
+            Transform child = current.transform.Find( "InfluenceArea" );
+            if( child is not null )
+            {
+                child.GetComponent<Collider>().enabled = true;
+            }
             current.gameObject.layer = player.grab.heldObjectLayer;
         }
         
@@ -141,6 +158,7 @@ public class PlayerBackpack : MonoBehaviour
             player.currentEquipped = null;
         }
 
+        player.grab.SetRelativeRotation( prevItemRotation );
         player.grab.grabbedObject = current;
 
         occupied = false;

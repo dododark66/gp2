@@ -364,6 +364,11 @@ namespace Tooling.Conductors
                     collide.start();
                     collide.release();
                 }
+
+                if( IsPowered )
+                {
+                    AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_circuitryEnabled, transform.position );
+                }
         }
 
         private void OnCollisionStay( Collision collision )
