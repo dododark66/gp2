@@ -32,4 +32,13 @@ public class PlayerRevival : SignalReceiver
             player = other.gameObject;
         }
     }
+
+    private void OnTriggerExit( Collider other )
+    {
+        if( other.name == "Conductive Box" )
+        {
+            playerInside = false;
+            player = null;
+        }
+    }
 }
