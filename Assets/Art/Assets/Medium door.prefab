@@ -326,6 +326,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2834033841324634914}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6710510481473739720}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8256169304756403802}
     - targetCorrespondingSourceObject: {fileID: -1418236722947599238, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7738831403739744925}
@@ -347,6 +353,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5101289201391872514, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1579962641987400064}
+    - targetCorrespondingSourceObject: {fileID: 5101289201391872514, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6005899374345713084}
+    - targetCorrespondingSourceObject: {fileID: 5101289201391872514, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5951422625863398173}
     - targetCorrespondingSourceObject: {fileID: -3568125556563837156, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8503763587456856728}
@@ -356,6 +368,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -3568125556563837156, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 156140076250432148}
+    - targetCorrespondingSourceObject: {fileID: -3568125556563837156, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7375242737174525896}
+    - targetCorrespondingSourceObject: {fileID: -3568125556563837156, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6892856035147466864}
     - targetCorrespondingSourceObject: {fileID: 8891818365996116047, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2529384408539918861}
@@ -365,6 +383,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8891818365996116047, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5019116810897610398}
+    - targetCorrespondingSourceObject: {fileID: 8891818365996116047, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8157060381203559851}
+    - targetCorrespondingSourceObject: {fileID: 8891818365996116047, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8969342525015444150}
   m_SourcePrefab: {fileID: 100100000, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
 --- !u!1 &1146001747701924289 stripped
 GameObject:
@@ -496,6 +520,37 @@ MonoBehaviour:
   gateConfig: {fileID: 0}
   jamDelay: 0.05
   jamNormalThreshold: 0.75
+--- !u!114 &6710510481473739720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2444564591143396919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
+  overrideColor: 1
+  lightUpColor: {r: 1, g: 0.5764706, b: 0, a: 1}
+  fadeDuration: 2
+  hasTag: 0
+  tagName: Door
+  tagSubtext: Closed by default
+--- !u!114 &8256169304756403802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2444564591143396919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 8926484042661614526, guid: a57fd2f3d04391342aa6d9d3d0aa25d3, type: 3}
 --- !u!4 &3073432038215908493 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
@@ -619,6 +674,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04b0342a4c2848afa06ec34e8a73be1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.Gates.GateDoorHalf
+--- !u!114 &8157060381203559851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218251639928304425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 8926484042661614526, guid: a57fd2f3d04391342aa6d9d3d0aa25d3, type: 3}
+--- !u!114 &8969342525015444150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218251639928304425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
+  overrideColor: 0
+  lightUpColor: {r: 0, g: 0.9, b: 1, a: 1}
+  fadeDuration: 5
+  hasTag: 0
+  tagName: 
+  tagSubtext: 
 --- !u!1 &7158128477777978490 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3568125556563837156, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
@@ -685,6 +771,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04b0342a4c2848afa06ec34e8a73be1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.Gates.GateDoorHalf
+--- !u!114 &7375242737174525896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7158128477777978490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 8926484042661614526, guid: a57fd2f3d04391342aa6d9d3d0aa25d3, type: 3}
+--- !u!114 &6892856035147466864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7158128477777978490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
+  overrideColor: 0
+  lightUpColor: {r: 0, g: 0.9, b: 1, a: 1}
+  fadeDuration: 5
+  hasTag: 0
+  tagName: 
+  tagSubtext: 
 --- !u!1 &7775135843377426788 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5101289201391872514, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
@@ -712,6 +829,37 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4291186814788291777, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
+--- !u!114 &6005899374345713084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7775135843377426788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 8926484042661614526, guid: a57fd2f3d04391342aa6d9d3d0aa25d3, type: 3}
+--- !u!114 &5951422625863398173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7775135843377426788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
+  overrideColor: 0
+  lightUpColor: {r: 0, g: 0.9, b: 1, a: 1}
+  fadeDuration: 5
+  hasTag: 0
+  tagName: 
+  tagSubtext: 
 --- !u!1 &9136375711931572725 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6045891285613853331, guid: 44e8ec7ca053686489b9af33b4ce23db, type: 3}
