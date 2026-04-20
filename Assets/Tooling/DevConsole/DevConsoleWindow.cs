@@ -17,6 +17,7 @@ namespace Tooling.DevConsole
         [ SerializeField ]
         private PlayerInput playerInput;
 
+        private bool initialized;
         private bool isOpen;
         private string input = string.Empty;
         private readonly List<LogEntry> log = new();
@@ -157,6 +158,12 @@ namespace Tooling.DevConsole
             isOpen = !isOpen;
             if( isOpen )
             {
+                if( !initialized )
+                {
+                    DevConsoleRegistry.Discover();
+                    initialized = true;
+                }
+
                 focusInput = true;
                 playerInput?.DeactivateInput();
                 Cursor.visible = true;

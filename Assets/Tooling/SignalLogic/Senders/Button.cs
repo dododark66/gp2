@@ -30,6 +30,7 @@ namespace Tooling.SignalLogic.Senders
         {
             _internalTime = activeTime;
             _buttonPressed = true;
+            AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_button, transform.position );
         }
     }
 }

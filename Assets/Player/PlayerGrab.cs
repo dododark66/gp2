@@ -1,3 +1,4 @@
+using System;
 using Interactable;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -10,11 +11,6 @@ public class PlayerGrab : MonoBehaviour
 
     [ Header( "References" ) ]
     public Transform cameraPosition;
-
-    [ SerializeField ]
-    private Rigidbody playerRb;
-
-    public Collider playerColl;
 
     [ Header( "Grab Settings" ) ]
     [ SerializeField ]
@@ -35,9 +31,7 @@ public class PlayerGrab : MonoBehaviour
     private float rotationDamping;
 
     [ Header( "Debug" ) ]
-    [ ReadOnly ]
-    public bool pressed;
-
+    
     [ ReadOnly ]
     public bool isHolding;
 
@@ -49,7 +43,7 @@ public class PlayerGrab : MonoBehaviour
 
     [ ReadOnly ]
     public LayerMask heldObjectLayer;
-
+    
     private Collider grabbedObjectColl;
     
     private LayerMask wallLayer;
@@ -62,7 +56,9 @@ public class PlayerGrab : MonoBehaviour
     
     private Vector3 grabbedobjpos;
 
-    private PlayerMovement player;
+    private PlayerClass player;
+
+    private RaycastHit m_hit;
 
     public enum TargetType
     {
@@ -77,42 +73,24 @@ public class PlayerGrab : MonoBehaviour
 
     private void Start()
     {
-        player = GetComponent<PlayerMovement>();
+        player = GetComponent<PlayerClass>();
         wallLayer = LayerMask.GetMask( "Wall" );
         playerMask = LayerMask.GetMask( "Player" );
-        playerLayer = LayerMask.NameToLayer( "Player" );
         heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
         defaultLayer = LayerMask.NameToLayer( "Default" );
         ignoreRaycastLayer = LayerMask.NameToLayer( "Ignore Raycast" );
     }
 
-    void Update()
+    private void Update()
     {
-        if( !player.isActivePlayer )
-        {
-            return;
-        }
-
-        currentTargetType = checkTarget( out RaycastHit hit );
-
-        if( pressed )
-        {
-            pressed = false;
-            if( !grabbedObject )
-            {
-                tryInteract( hit, currentTargetType );
-            }
-            else
-            {
-                release();
-            }
-        }
+        currentTargetType = checkTarget( out var hit );
+        m_hit = hit;
     }
 
     private void FixedUpdate()
     {
         if( !grabbedObject ) return;
-        if( grabbedObject == player.other.rb )
+        if( grabbedObject == player.otherPlayer.rb )
         {
             grabbedobjpos = new Vector3( grabbedObject.position.x, grabbedObject.position.y - 0.5f,
                 grabbedObject.position.z );
@@ -154,86 +132,97 @@ public class PlayerGrab : MonoBehaviour
         isHolding = true;
     }
 
-    private void tryInteract( RaycastHit hit, TargetType target )
+    public void tryInteract( RaycastHit hit )
     {
-        if( target == TargetType.Grabbable )
+        if( currentTargetType == TargetType.Grabbable )
         {
-            if( !hit.collider ) return;
-            Rigidbody rb = hit.rigidbody;
+            if( !m_hit.collider ) return;
+            Rigidbody rb = m_hit.rigidbody;
             if( !rb ) return;
-            if( rb == player.other.grab.grabbedObject )
+            if( rb == player.otherPlayer.grab.grabbedObject )
             {
-                player.other.grab.release();
+                player.otherPlayer.grab.release();
             }
 
             grabbedObject = rb;
-            grabbedObjectColl = hit.collider;
+            grabbedObjectColl = m_hit.collider;
             grabbedObject.gameObject.layer = heldObjectLayer;
 
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
+            player.backPack.itemRotation = relativeRot;
         }
 
-        if( target == TargetType.Player )
+        if( currentTargetType == TargetType.Player )
         {
             if( !canGrab )
                 return;
-            grabbedObject = player.other.rb;
+            grabbedObject = player.otherPlayer.rb;
             grabbedObject.freezeRotation = false;
             
-            player.other.animator.SetBool( Grabbed, true );
-            player.other.animator.SetBool( InAir, true );
-            player.other.grab.canGrab = false;
-            player.other.thisPlayerSwitchable = false;
-            player.other.playerColl.center = new Vector3( 0, 0.5f, 0 );
-            player.other.playerColl.height = 1;
+            player.otherPlayer.movement.animator.SetBool( Grabbed, true );
+            player.otherPlayer.movement.animator.SetBool( InAir, true );
+            player.otherPlayer.grab.canGrab = false;
+            player.otherPlayer.thisPlayerSwitchable = false;
+            player.otherPlayer.playerColl.center = new Vector3( 0, 0.5f, 0 );
+            player.otherPlayer.playerColl.height = 1;
             
-            grabbedObjectColl = player.other.playerColl;
+            grabbedObjectColl = player.otherPlayer.playerColl;
+            playerLayer = grabbedObject.gameObject.layer;
             grabbedObjectColl.gameObject.layer = heldObjectLayer;
 
             relativeRot = Quaternion.Inverse( cameraPosition.rotation ) * grabbedObject.rotation;
+            player.backPack.itemRotation = relativeRot;
         }
 
-        if( target == TargetType.Pressable )
+        if( currentTargetType == TargetType.Pressable )
         {
-            if( hit.collider.gameObject.TryGetComponent( out IInteractable interactable ) )
+            if( m_hit.collider.gameObject.TryGetComponent( out IInteractable interactable ) )
             {
                 interactable.Interact();
             }
         }
     }
 
+    public void SetRelativeRotation(Quaternion rotation)
+    {
+        relativeRot = rotation;
+        player.backPack.itemRotation = rotation;
+    }
+
     public void release()
     {
         if( !grabbedObjectColl )
             return;
-        if( grabbedObject == player.other.rb )
+        if( grabbedObject == player.otherPlayer.rb )
         {
-            player.other.thisPlayerSwitchable = true;
-            player.other.grab.canGrab = true;
-            player.other.conductorColl.enabled = true;
-            player.other.rb.freezeRotation = true;
-            player.other.dropped = true;
+            player.otherPlayer.thisPlayerSwitchable = true;
+            player.otherPlayer.grab.canGrab = true;
+            player.otherPlayer.conductorColl.enabled = true;
+            player.otherPlayer.rb.freezeRotation = true;
             
-            player.other.SetPlayerFlip( player.other.transform.rotation,
-                Quaternion.Euler( 0, player.other.transform.rotation.eulerAngles.y, 0 ) );
+            player.otherPlayer.SetPlayerFlip( player.otherPlayer.transform.rotation,
+                Quaternion.Euler( 0, player.otherPlayer.transform.rotation.eulerAngles.y, 0 ) );
             
-            player.other.playerColl.gameObject.layer = playerLayer;
-            player.other.playerColl.center = new Vector3( 0, 0.8125f, 0 );
-            player.other.playerColl.height = 1.625f;
+            player.otherPlayer.playerColl.center = new Vector3( 0, 0.8125f, 0 );
+            player.otherPlayer.playerColl.height = 1.625f;
         }
-        else
-        {
-            grabbedObject.gameObject.layer = defaultLayer;
-        }
+        
+        ClearGrab();
+    }
 
+    public void ClearGrab()
+    {
+        grabbedObjectColl = grabbedObject == player.otherPlayer.rb
+            ? player.otherPlayer.playerColl
+            : grabbedObject.GetComponent<Collider>();
+        grabbedObjectColl.gameObject.layer = grabbedObject == player.otherPlayer.rb ? playerLayer : defaultLayer;
         grabbedObject.angularVelocity = Vector3.zero;
         grabbedObject.linearVelocity = Vector3.zero;
         grabbedObject = null;
         isHolding = false;
     }
-
-
-    TargetType checkTarget( out RaycastHit hit )
+    
+    public TargetType checkTarget( out RaycastHit hit )
     {
         Ray ray = new Ray( cameraPosition.position, cameraPosition.forward );
         if( !Physics.Raycast( ray, out hit, maxReach ) )
@@ -246,32 +235,7 @@ public class PlayerGrab : MonoBehaviour
             return TargetType.Pressable;
         return TargetType.None;
     }
-
-    private PlayerInput m_input;
-
-    public void BindPlayerInput( PlayerInput _playerInput )
-    {
-        m_input = _playerInput;
-        m_input.actions[ "Attack" ].performed += onInteract;
-        m_input.actions[ "Attack" ].canceled += onInteract;
-    }
-
-    public void UnbindPlayerInput()
-    {
-        if( m_input is null )
-        {
-            return;
-        }
-
-        m_input.actions[ "Attack" ].performed -= onInteract;
-        m_input.actions[ "Attack" ].canceled -= onInteract;
-    }
-
-    public void onInteract( InputAction.CallbackContext ctx )
-    {
-        pressed = ctx.ReadValueAsButton();
-    }
-
+    
     public bool checkWallRange( Vector3 origin, Vector3 direction, float distance )
     {
         Ray ray = new Ray( origin, direction );

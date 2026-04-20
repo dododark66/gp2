@@ -54,7 +54,7 @@ CapsuleCollider:
   m_Radius: 0.8660254
   m_Height: 2
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: -0.2, z: 0}
 --- !u!1 &8358016544760775936
 GameObject:
   m_ObjectHideFlags: 0
@@ -71,6 +71,7 @@ GameObject:
   - component: {fileID: 201510953521714548}
   - component: {fileID: 3268776337926607669}
   - component: {fileID: 9146955552225305496}
+  - component: {fileID: 480262248329132825}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -120,37 +121,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6fa4a975cf2b914a97aec252c379d0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  isActivePlayer: 0
   settings: {fileID: 11400000, guid: e170ec4a3fef4094184adda4367002f0, type: 2}
   moveSpeed: 5
   acceleration: 30
   airAcceleration: 15
   crouchSpeed: 2.5
   jumpForce: 300
-  forwardForce: 5
-  upwardsForce: 12
   airControlClampValue: 8
-  rb: {fileID: 4126571056075283733}
-  playerModel: {fileID: 0}
-  cameraPosition: {fileID: 0}
-  playerColl: {fileID: 0}
-  conductorColl: {fileID: 6492644074249117806}
-  crouch: 0
-  jumped: 0
-  attach: 0
-  detach: 0
+  moveDir: {x: 0, y: 0, z: 0}
+  cameraHeight: 0.5
+  colliderHeight: 1.625
+  colliderCenterHeight: 0.8125
   grounded: 0
-  other: {fileID: 0}
-  grab: {fileID: 0}
-  backPackPos: {fileID: 0}
-  backPack: {fileID: 0}
-  currentEquipped: {fileID: 0}
-  thisPlayerSwitchable: 0
   onPlatform: 0
-  camrotangle: 0
-  isFlipped: 0
   gravityDir: {x: 0, y: 0, z: 0}
   animator: {fileID: 0}
+  viewModelAnimator: {fileID: 0}
 --- !u!114 &2451877381695928533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,21 +150,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGrab
   cameraPosition: {fileID: 0}
-  playerRb: {fileID: 4126571056075283733}
-  playerColl: {fileID: 0}
   maxReach: 2.5
   holdDistance: 1.5
   followStrength: 800
   followDamping: 50
   rotationStrength: 400
   rotationDamping: 50
-  pressed: 0
   isHolding: 0
   grabbedObject: {fileID: 0}
   canGrab: 1
   heldObjectLayer:
     serializedVersion: 2
     m_Bits: 0
+  currentTargetType: 0
 --- !u!54 &4126571056075283733
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -239,6 +223,7 @@ MonoBehaviour:
   boxScale: {x: -0.2, y: 0.8, z: -0.2}
   sphereScale: 1
   capsuleScale: {x: 0, y: 0}
+  colliderCenter: {x: 0, y: -0.2, z: 0}
   _staticLinks: []
 --- !u!114 &9146955552225305496
 MonoBehaviour:
@@ -252,8 +237,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b6d4546e67040d5886370c54adf5286, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerScanAbility
-  duration: 1
-  cooldown: 1
+  duration: 1.5
+  cooldown: 3
   fadeOutDuration: 1
   maxRange: 100
   expansionCurve:
@@ -262,12 +247,12 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0.20041755
-      inSlope: 0
-      outSlope: 0
+      inSlope: -0.029393917
+      outSlope: -0.029393917
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0
+      outWeight: 0.0675
     - serializedVersion: 3
       time: 0.2
       value: 1
@@ -280,3 +265,42 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  scanTagSettings: {fileID: 11400000, guid: 996f022200516de42b16bdb6f6b2f7f2, type: 2}
+--- !u!114 &480262248329132825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8358016544760775936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f6855ba9d549a64b8453150f00288ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerClass
+  isActivePlayer: 0
+  grab: {fileID: 0}
+  forwardForce: 5
+  upwardsForce: 12
+  rb: {fileID: 0}
+  playerModel: {fileID: 0}
+  cameraPosition: {fileID: 0}
+  playerColl: {fileID: 0}
+  conductorColl: {fileID: 6492644074249117806}
+  input: {fileID: 0}
+  movement: {fileID: 0}
+  bodyRenderer: {fileID: 0}
+  viewModel: {fileID: 0}
+  scanAbility: {fileID: 0}
+  backPackPos: {fileID: 0}
+  backPack: {fileID: 0}
+  currentEquipped: {fileID: 0}
+  thisPlayerSwitchable: 0
+  otherPlayer: {fileID: 0}
+  isFlipped: 0
+  animator: {fileID: 0}
+  viewModelAnimator: {fileID: 0}
+  camrotangle: 0
+  modelHead: {fileID: 0}
+  modelNeck: {fileID: 0}
+  headRotation: 0

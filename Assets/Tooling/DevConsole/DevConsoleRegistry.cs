@@ -19,13 +19,7 @@ namespace Tooling.DevConsole
             }
         }
 
-        [ RuntimeInitializeOnLoadMethod( RuntimeInitializeLoadType.BeforeSceneLoad ) ]
-        private static void Initialize()
-        {
-            if( _commands == null ) Discover();
-        }
-
-        private static void Discover()
+        public static void Discover()
         {
             _commands = new Dictionary<string, ConsoleCommandEntry>();
 
