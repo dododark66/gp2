@@ -51,7 +51,7 @@ namespace Tooling.Conductors
         [ ToggleGroup( "useInfluence" ) ]
         [ BoxGroup( "useInfluence/Settings" ) ]
         [ ShowIf( "influenceType", InfluenceTypes.Sphere ) ]
-        [ MinValue( 0.001f ), MaxValue( 10.0f ), SuffixLabel( "added scale" ) ]
+        [ MinValue( -10.0f ), MaxValue( 30.0f ), SuffixLabel( "added scale" ) ]
         public float sphereScale = 1.0f;
 
         [ ToggleGroup( "useInfluence" ) ]
@@ -363,6 +363,11 @@ namespace Tooling.Conductors
                     collide.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( gameObject ) );
                     collide.start();
                     collide.release();
+                }
+
+                if( IsPowered )
+                {
+                    AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_circuitryEnabled, transform.position );
                 }
         }
 
