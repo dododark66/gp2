@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerRevival : SignalReceiver
 {
     private bool playerInside;
-    private PlayerClass player;
+    private GameObject player;
     private bool active;
     
 
@@ -16,21 +16,20 @@ public class PlayerRevival : SignalReceiver
 
     private void Update()
     {
-        if(player&& active && player.Dead )
+        if(playerInside && active )
         {
-            player.Dead = false;
-            player.thisPlayerSwitchable = true;
-            PairManager.Instance.forceSwap = true;
-            player.playerColl.material = player.pMaterial;
-            player.animator.SetBool( "Dead", false );
+            playerInside = false;
+            PairManager.Instance.SpawnPlayer2();
+            Destroy( player );
         }
     }
 
     private void OnTriggerEnter( Collider other )
     {
-        if( other.CompareTag( "Player" ) )
+        if( other.name == "Conductive Box" )
         {
-            player = other.GetComponent<PlayerClass>();
+            playerInside = true;
+            player = other.gameObject;
         }
     }
 }

@@ -90,7 +90,7 @@ public class PlayerGrab : MonoBehaviour
     private void FixedUpdate()
     {
         if( !grabbedObject ) return;
-        if( player.otherPlayer != null && !player.otherPlayer.Dead && grabbedObject == player.otherPlayer.rb )
+        if( player.otherPlayer != null && grabbedObject == player.otherPlayer.rb )
         {
             grabbedobjpos = new Vector3( grabbedObject.position.x, grabbedObject.position.y - 0.5f,
                 grabbedObject.position.z );
@@ -201,13 +201,13 @@ public class PlayerGrab : MonoBehaviour
             
             player.otherPlayer.SetPlayerFlip( player.otherPlayer.transform.rotation,
                 Quaternion.Euler( 0, player.otherPlayer.transform.rotation.eulerAngles.y, 0 ) );
-            if( !player.otherPlayer.Dead )
-            {
-                player.otherPlayer.thisPlayerSwitchable = true;
-                player.otherPlayer.grab.canGrab = true;
-                player.otherPlayer.playerColl.center = new Vector3( 0, 0.8125f, 0 );
-                player.otherPlayer.playerColl.height = 1.625f;
-            }
+            
+            
+            player.otherPlayer.thisPlayerSwitchable = true;
+            player.otherPlayer.grab.canGrab = true;
+            player.otherPlayer.playerColl.center = new Vector3( 0, 0.8125f, 0 );
+            player.otherPlayer.playerColl.height = 1.625f;
+            
             
         }
         

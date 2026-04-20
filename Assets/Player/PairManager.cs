@@ -78,8 +78,6 @@ public class PairManager : Singleton<PairManager>
                 SpawnPlayer1();
             }
         }
-
-        LevelManager.Instance.OnLevelSpawned.AddListener(( int levelIndex, GameObject levelObject ) => { if(levelIndex == 1)SpawnPlayer2(); }  );
     }
 
     void Update()
@@ -175,9 +173,7 @@ public class PairManager : Singleton<PairManager>
         inactivePlayer.bodyRenderer = playerBBodyRefs.m_renderer;
         inactivePlayer.viewModel = playerBBodyRefs.m_viewModel;
 
-        inactivePlayer.setActive( false );
-        inactivePlayer.thisPlayerSwitchable = false;
-        inactivePlayer.Dead = true;
+        swap();
     }
 
     public void SpawnPlayers()
