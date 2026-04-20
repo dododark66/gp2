@@ -51,7 +51,7 @@ namespace Tooling.Conductors
         [ ToggleGroup( "useInfluence" ) ]
         [ BoxGroup( "useInfluence/Settings" ) ]
         [ ShowIf( "influenceType", InfluenceTypes.Sphere ) ]
-        [ MinValue( 0.001f ), MaxValue( 10.0f ), SuffixLabel( "added scale" ) ]
+        [ MinValue( -10.0f ), MaxValue( 10.0f ), SuffixLabel( "added scale" ) ]
         public float sphereScale = 1.0f;
 
         [ ToggleGroup( "useInfluence" ) ]
