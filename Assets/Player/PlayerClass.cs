@@ -58,6 +58,8 @@ public class PlayerClass : MonoBehaviour
     [ ReadOnly ]
     public RaycastHit groundedHit;
 
+    public bool Dead;
+
     [ ReadOnly ]
     private LayerMask heldObjectLayer;
 
@@ -80,6 +82,10 @@ public class PlayerClass : MonoBehaviour
     private bool flipping;
     private bool animkill;
 
+    public PhysicsMaterial pMaterial;
+
+    private PhysicsMaterial deadPMaterial;
+
     private Quaternion startFlipRot;
     private Quaternion targetFlipRot;
 
@@ -96,6 +102,8 @@ public class PlayerClass : MonoBehaviour
 
         scanAbility = GetComponent<PlayerScanAbility>();
         scanAbility.Initialize( movement );
+        animator.SetBool( "Dead", Dead );
+        deadPMaterial = new PhysicsMaterial();
     }
 
     public void SetupGrab()
@@ -126,9 +134,21 @@ public class PlayerClass : MonoBehaviour
     {
         if( !input )
             return;
+        if( Dead )
+        {
+            movement.colliderCenterHeight = 0.5f;
+            movement.colliderHeight = 1;
+            rb.freezeRotation = false;
+            playerColl.material = deadPMaterial;
+            return;
+        }
+        
+        
         playerColl.center = new Vector3( playerColl.center.x, movement.colliderCenterHeight, playerColl.center.z );
         playerColl.height = movement.colliderHeight;
         cameraPosition.localPosition = new Vector3( 0, movement.cameraHeight, 0 );
+        
+        
 
         if( !thisPlayerSwitchable )
         {

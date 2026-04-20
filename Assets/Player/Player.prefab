@@ -204,6 +204,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBackpack
   occupied: 0
   playerDeployed: 0
+  itemRotation: {x: 0, y: 0, z: 0, w: 0}
+  prevItemRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &3268776337926607669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298,9 +300,11 @@ MonoBehaviour:
   thisPlayerSwitchable: 0
   otherPlayer: {fileID: 0}
   isFlipped: 0
+  Dead: 0
   animator: {fileID: 0}
   viewModelAnimator: {fileID: 0}
   camrotangle: 0
   modelHead: {fileID: 0}
   modelNeck: {fileID: 0}
   headRotation: 0
+  pMaterial: {fileID: 13400000, guid: 387982d4e8af09145af6d5e87e8d6ea9, type: 2}
