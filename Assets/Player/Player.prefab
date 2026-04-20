@@ -204,6 +204,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBackpack
   occupied: 0
   playerDeployed: 0
+  itemRotation: {x: 0, y: 0, z: 0, w: 0}
+  prevItemRotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &3268776337926607669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288,7 +290,7 @@ MonoBehaviour:
   playerColl: {fileID: 0}
   conductorColl: {fileID: 6492644074249117806}
   input: {fileID: 0}
-  movement: {fileID: 0}
+  movement: {fileID: 6201785661024441233}
   bodyRenderer: {fileID: 0}
   viewModel: {fileID: 0}
   scanAbility: {fileID: 0}
