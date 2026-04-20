@@ -93,6 +93,7 @@ public class PlayerBackpack : MonoBehaviour
         
         if( current == player.otherPlayer.rb )
         {
+            current.transform.rotation = player.transform.rotation;
             playerDeployed = true;
             player.otherPlayer.grab.canGrab = true;
             player.otherPlayer.thisPlayerSwitchable = true;
