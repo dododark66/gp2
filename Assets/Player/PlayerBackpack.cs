@@ -128,7 +128,6 @@ public class PlayerBackpack : MonoBehaviour
     {
         if( player.grab.checkWallRange( player.transform.position, player.transform.forward, player.grab.holdDistance + 0.25f ) )
         {
-            Debug.Log("ITS FUCKED!"  );
             return;
         }
         current.transform.SetParent( null );
