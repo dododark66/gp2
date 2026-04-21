@@ -65,7 +65,7 @@ public class PlayerBackpack : MonoBehaviour
         {
             item.transform.localRotation = Quaternion.Euler( 90, 0, 0 );
             item.transform.localPosition = Vector3.zero;
-            backpackObjectRenderer = item.GetComponent<MeshRenderer>();
+            backpackObjectRenderer = item.GetComponent<Renderer>();
         }
 
         var augment = item.GetComponent<AugmentBase>();

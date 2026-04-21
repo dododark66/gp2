@@ -48,7 +48,7 @@ public class PlayerRevival : SignalReceiver
     {
         Rigidbody rb = player.GetComponent<Rigidbody>();
         trans = player.transform;
-        rb.AddForce( new Vector3( 0, 0, -10 ), ForceMode.VelocityChange );
+        rb.AddForce( new Vector3( 0, 0, -5 ), ForceMode.VelocityChange );
         rb.freezeRotation = true;
         float time = 0;
         while( time < 3  )
