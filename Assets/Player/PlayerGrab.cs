@@ -202,12 +202,10 @@ public class PlayerGrab : MonoBehaviour
             player.otherPlayer.SetPlayerFlip( player.otherPlayer.transform.rotation,
                 Quaternion.Euler( 0, player.otherPlayer.transform.rotation.eulerAngles.y, 0 ) );
             
-            
             player.otherPlayer.thisPlayerSwitchable = true;
             player.otherPlayer.grab.canGrab = true;
             player.otherPlayer.playerColl.center = new Vector3( 0, 0.8125f, 0 );
             player.otherPlayer.playerColl.height = 1.625f;
-            
             
         }
         

@@ -141,9 +141,9 @@ public class PairManager : Singleton<PairManager>
         studioListener.AttenuationObject = activePlayer.gameObject;
     }
 
-    public void SpawnPlayer2()
+    public void SpawnPlayer2(Transform spawnPoint)
     {
-        spawnpoint2 = LevelManager.Instance.m_spawnPoints[ 1 ].transform;
+        spawnpoint2 = spawnPoint;
         GameObject playerB = Instantiate( m_playerPrefab, spawnpoint2 ? spawnpoint2.position : new Vector3(),
             Quaternion.identity );
         PlayerBodySpawner playerBBodySpawner = playerB.GetComponent<PlayerBodySpawner>();
@@ -172,7 +172,7 @@ public class PairManager : Singleton<PairManager>
 
         inactivePlayer.bodyRenderer = playerBBodyRefs.m_renderer;
         inactivePlayer.viewModel = playerBBodyRefs.m_viewModel;
-
+        
         swap();
     }
 
