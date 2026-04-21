@@ -79,7 +79,7 @@ public class PlayerClass : MonoBehaviour
 
     private bool flipping;
     private bool animkill;
-
+    
     private Quaternion startFlipRot;
     private Quaternion targetFlipRot;
 
@@ -126,10 +126,11 @@ public class PlayerClass : MonoBehaviour
     {
         if( !input )
             return;
+        
         playerColl.center = new Vector3( playerColl.center.x, movement.colliderCenterHeight, playerColl.center.z );
         playerColl.height = movement.colliderHeight;
         cameraPosition.localPosition = new Vector3( 0, movement.cameraHeight, 0 );
-
+        
         if( !thisPlayerSwitchable )
         {
             headRotation = 0;
