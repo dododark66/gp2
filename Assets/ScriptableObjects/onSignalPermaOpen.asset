@@ -23,10 +23,13 @@ MonoBehaviour:
     SerializationNodes:
     - Name: gateBehaviour
       Entry: 7
-      Data: 0|Tooling.Gates.SignaledOnceBehaviour, Assembly-CSharp
+      Data: 0|Tooling.Gates.TimedGateBehaviour, Assembly-CSharp
+    - Name: openDuration
+      Entry: 4
+      Data: 5
     - Name: 
       Entry: 8
       Data: 
   openByDefault: 0
   openSpeed: 1
-  closeSpeed: 1e+14
+  closeSpeed: 1

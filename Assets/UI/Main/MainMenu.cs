@@ -130,7 +130,7 @@ public class MainMenu : MonoBehaviour
                 LevelManager.Instance.m_spawnPoints[ 0 ].transform,
                 LevelManager.Instance.m_spawnPoints[ 1 ].transform
             );
-            PairManager.Instance.SpawnPlayers();
+            PairManager.Instance.SpawnPlayer1();
             Cursor.visible = false;
             Cursor.lockState = CursorLockMode.Locked;
         }
