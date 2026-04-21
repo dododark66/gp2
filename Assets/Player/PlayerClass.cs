@@ -110,6 +110,10 @@ public class PlayerClass : MonoBehaviour
         isActivePlayer = active;
         viewModel.enabled = active;
         bodyRenderer.enabled = !active;
+        if( backPack.current )
+        {
+            backPack.current.GetComponent<Renderer>().enabled = !active;
+        }
         if( !active )
         {
             otherPlayer.input.InputMap.InputDir = input.InputMap.InputDir;
