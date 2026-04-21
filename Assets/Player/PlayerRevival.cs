@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Tooling.SignalLogic.SignalTypes;
 using UnityEngine;
 
@@ -7,6 +8,8 @@ public class PlayerRevival : SignalReceiver
     private bool playerInside;
     private GameObject player;
     private bool active;
+
+    public Transform insidePos;
     
 
     protected override void OnSignalUpdate()
@@ -19,8 +22,27 @@ public class PlayerRevival : SignalReceiver
         if(playerInside && active )
         {
             playerInside = false;
-            PairManager.Instance.SpawnPlayer2();
-            Destroy( player );
+            StartCoroutine( ReviveSequence() );
+        }
+    }
+
+    private IEnumerator ReviveSequence()
+    {
+        Rigidbody rb = player.GetComponent<Rigidbody>();
+        Transform trans = player.transform;
+        rb.AddForce( new Vector3( 0, 0, -10 ), ForceMode.VelocityChange );
+        rb.freezeRotation = true;
+        float time = 0;
+        while( time < 3  )
+        {
+            time += Time.deltaTime;
+            if( time >= 3 && playerInside == false )
+            {
+                PairManager.Instance.SpawnPlayer2( trans );
+                Destroy( player );
+                break;
+            }
+            yield return null;
         }
     }
 
@@ -30,6 +52,9 @@ public class PlayerRevival : SignalReceiver
         {
             playerInside = true;
             player = other.gameObject;
+            PairManager.Instance.activePlayer.grab.release();
+            player.transform.localRotation = Quaternion.identity;
+            player.transform.position = insidePos.position;
         }
     }
 
@@ -38,7 +63,6 @@ public class PlayerRevival : SignalReceiver
         if( other.name == "Conductive Box" )
         {
             playerInside = false;
-            player = null;
         }
     }
 }
