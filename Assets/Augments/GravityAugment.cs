@@ -19,7 +19,7 @@ public class GravityAugment : AugmentBase
         if( !owner )
             return;
         timer += Time.deltaTime;
-        if( timer >= timeBetweenFlip || owner.grounded)
+        if( timer >= timeBetweenFlip || owner.movement.grounded)
         {
             flipAllowed = true;
         }
@@ -34,7 +34,7 @@ public class GravityAugment : AugmentBase
     private void startTimer()
     {
         flipAllowed = false;
-        owner.grounded = false;
+        owner.movement.grounded = false;
         timer = 0.0f;
     }
 
@@ -62,10 +62,14 @@ public class GravityAugment : AugmentBase
     }
     public override void UnEquip()
     {
-        owner.rb.useGravity = true;
-        owner.TryFlip( Vector3.down, 0 );
-        //owner.camrotangle = 0;
-        owner.isFlipped = false;
+        Debug.Log( owner.gameObject );
+        if( owner.isFlipped )
+        {
+            owner.rb.useGravity = true;
+            owner.TryFlip( Vector3.down, 0 );
+            //owner.camrotangle = 0;
+            owner.isFlipped = false;
+        }
         base.UnEquip();
     }
 }

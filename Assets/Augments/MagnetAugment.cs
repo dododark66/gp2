@@ -1,5 +1,7 @@
+using FMOD;
 using FMOD.Studio;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class MagnetAugment : AugmentBase
@@ -11,12 +13,10 @@ public class MagnetAugment : AugmentBase
     [ SerializeField ]
     private float Strength = 10.0f;
 
-    private EventInstance activeInstance;
-
     protected override void Start()
     {
+        SetAudio( FMODEvents.Instance.m_magnetActive, FMODEvents.Instance.m_magnetEnabled, FMODEvents.Instance.m_magnetDisabled );
         base.Start();
-        activeInstance = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_magnetActive );
     }
 
     private void FixedUpdate()
@@ -48,23 +48,6 @@ public class MagnetAugment : AugmentBase
         if( isActive == currentlyActive )
         {
             return;
-        }
-
-        if( isActive )
-        {
-            AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_magnetEnabled, transform.position );
-
-            activeInstance.getPlaybackState( out PLAYBACK_STATE playbackState );
-            if( playbackState == PLAYBACK_STATE.STOPPED )
-            {
-                activeInstance.start();
-            }
-        }
-        else
-        {
-            AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_magnetDisabled, transform.position );
-
-            activeInstance.stop( STOP_MODE.ALLOWFADEOUT );
         }
     }
 

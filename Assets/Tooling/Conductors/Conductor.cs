@@ -1,5 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using FMOD.Studio;
+using FMODUnity;
 using Sirenix.OdinInspector;
 using Tooling.SignalLogic;
 using UnityEngine;
@@ -48,7 +51,7 @@ namespace Tooling.Conductors
         [ ToggleGroup( "useInfluence" ) ]
         [ BoxGroup( "useInfluence/Settings" ) ]
         [ ShowIf( "influenceType", InfluenceTypes.Sphere ) ]
-        [ MinValue( 0.001f ), MaxValue( 10.0f ), SuffixLabel( "added scale" ) ]
+        [ MinValue( -10.0f ), MaxValue( 30.0f ), SuffixLabel( "added scale" ) ]
         public float sphereScale = 1.0f;
 
         [ ToggleGroup( "useInfluence" ) ]
@@ -56,6 +59,10 @@ namespace Tooling.Conductors
         [ ShowIf( "influenceType", InfluenceTypes.Capsule ) ]
         [ MinValue( -0.5f ), MaxValue( 10.0f ), SuffixLabel( "x = radius, y = height" ) ]
         public Vector2 capsuleScale = Vector2.zero;
+
+        [ ToggleGroup( "useInfluence" ) ]
+        [ BoxGroup("useInfluence/Settings") ]
+        public Vector3 colliderCenter = Vector3.zero;
 
         [ Title( "Static Links" ) ]
         [ SerializeField ]
@@ -70,14 +77,18 @@ namespace Tooling.Conductors
         private Vector2 _lastCapsuleScale;
         private bool _powerSuppressed = false;
 
-        public IReadOnlyCollection<Conductor> StaticLinks => _staticLinks;
+        private EventReference collisionSfx;
+        private Rigidbody rb;
+        private float collisionForce;
+
+    public IReadOnlyCollection<Conductor> StaticLinks => _staticLinks;
 
         public bool IsPowered { get; private set; }
 
         public void SetPowerSuppressed( bool suppressed )
         {
             _powerSuppressed = suppressed;
-            
+
             var influenceChild = transform.Find( "InfluenceArea" );
             if( influenceChild is not null )
                 influenceChild.gameObject.SetActive( !suppressed );
@@ -171,7 +182,7 @@ namespace Tooling.Conductors
 
                     if( _boxCollider == null ) return;
                     _boxCollider.isTrigger = true;
-                    _boxCollider.center = Vector3.zero;
+                    _boxCollider.center = colliderCenter;
                     break;
                 }
                 case InfluenceTypes.Sphere:
@@ -193,7 +204,7 @@ namespace Tooling.Conductors
 
                     if( _sphereCollider == null ) return;
                     _sphereCollider.isTrigger = true;
-                    _sphereCollider.center = Vector3.zero;
+                    _sphereCollider.center = colliderCenter;
                     break;
                 }
                 case InfluenceTypes.Capsule:
@@ -215,7 +226,7 @@ namespace Tooling.Conductors
 
                     if( _capsuleCollider == null ) return;
                     _capsuleCollider.isTrigger = true;
-                    _capsuleCollider.center = Vector3.zero;
+                    _capsuleCollider.center = colliderCenter;
                     break;
                 }
             }
@@ -309,6 +320,12 @@ namespace Tooling.Conductors
             }
         }
 
+        public void Start()
+        {
+            rb = GetComponent<Rigidbody>();
+            collisionSfx = FMODEvents.Instance.m_itemCollision;
+        }
+
         public void Update()
         {
             if( !useInfluence ) return;
@@ -335,6 +352,24 @@ namespace Tooling.Conductors
         }
 
         public void SetPowered( bool powered ) => IsPowered = powered;
+
+        private void OnCollisionEnter( Collision collision )
+        {
+                collisionForce = (1 - (1 / (1 + collision.relativeVelocity.magnitude * 0.2f))) * 0.65f;
+                if( collisionForce > 0.34f )
+                {
+                    EventInstance collide = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_itemCollision );
+                    collide.setParameterByName( "Force", collisionForce);
+                    collide.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( gameObject ) );
+                    collide.start();
+                    collide.release();
+                }
+
+                if( IsPowered )
+                {
+                    AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_circuitryEnabled, transform.position );
+                }
+        }
 
         private void OnCollisionStay( Collision collision )
         {

@@ -17,7 +17,7 @@ public class AudioManager : Singleton<AudioManager>
         m_eventInstances = new List<EventInstance>();
         m_eventEmitters = new List<StudioEventEmitter>();
     }
-
+    
     private void Start()
     {
         SetupAmbience( FMODEvents.Instance.m_ambience );
@@ -26,6 +26,11 @@ public class AudioManager : Singleton<AudioManager>
     private void OnDestroy()
     {
         CleanUp();
+    }
+
+    private void Update()
+    {
+        m_ambienceInstance.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( Camera.main.transform ) ); //Remove this when new banks set the right type of audio for soundscapes
     }
 
     public void PlayOneShot( EventReference _sound, Vector3 _position )
@@ -50,7 +55,7 @@ public class AudioManager : Singleton<AudioManager>
 
     private void SetupAmbience( EventReference _ambienceEventReference )
     {
-        m_ambienceInstance = RuntimeManager.CreateInstance( _ambienceEventReference );
+        m_ambienceInstance = CreateEventInstance( _ambienceEventReference );
         m_ambienceInstance.start();
     }
 

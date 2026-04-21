@@ -32,6 +32,8 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
+        InterfaceManager.Instance.OpenMainMenu();
+
         m_document = GetComponent<UIDocument>();
         m_root = m_document.rootVisualElement;
 
@@ -121,7 +123,7 @@ public class MainMenu : MonoBehaviour
     {
         try
         {
-            m_document.enabled = false;
+            InterfaceManager.Instance.CloseMainMenu();
             LevelManager.Instance.SpawnNextLevel();
             await LevelManager.Instance.WaitForSpawningFinished();
             PairManager.Instance.SetSpawnpoints(

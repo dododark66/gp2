@@ -1,6 +1,7 @@
 ﻿using Rendering;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Tooling.DevConsole
 {
@@ -18,6 +19,12 @@ namespace Tooling.DevConsole
             var position = player != null ? player.cameraPosition.position + player.cameraPosition.forward * 2f : Vector3.zero;
             Object.Instantiate( prefab, position, Quaternion.identity );
             return $"Spawned {prefabName}";
+        }
+
+        [ConsoleCommand("rePos", "Resets the position of the player to an available spawn point.")]
+        public static string resetPos()
+        {
+            return null;
         }
     }
 }

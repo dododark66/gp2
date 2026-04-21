@@ -1,12 +1,17 @@
+using System;
 using FMOD.Studio;
 using Sirenix.OdinInspector;
+using Tooling.DevConsole;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 {
-    public bool isActivePlayer = false;
+    private static readonly int Moving = Animator.StringToHash( "Moving" );
+    private static readonly int InAir = Animator.StringToHash( "InAir" );
+    private static readonly int Jump = Animator.StringToHash( "Jump" );
+    private static readonly int Animkill = Animator.StringToHash( "animkill" );
 
     [ InlineEditor ]
     public PlayerSettings settings;
@@ -27,95 +32,54 @@ public class PlayerMovement : MonoBehaviour
     [ SerializeField ]
     private float jumpForce;
 
-    [ Header( "Deployment Settings" ) ]
-    [ SerializeField ]
-    private float forwardForce = 15;
-
-    [ SerializeField ]
-    private float upwardsForce = 30;
-
     [ SerializeField ]
     private float airControlClampValue;
 
-    private Vector3 inputDir;
+    [ ReadOnly ]
+    public Vector3 moveDir;
 
     [ Header( "Dependencies" ) ]
-    [ SerializeField ]
-    public Rigidbody rb;
+    public float cameraHeight;
 
-    public Transform playerModel;
-
-    public Transform cameraPosition;
-
-    public CapsuleCollider playerColl;
-
-    public Collider conductorColl;
+    public float colliderHeight;
+    public float colliderCenterHeight;
 
     [ Header( "Debug" ) ]
     [ ReadOnly ]
-    public bool crouch;
-
-    [ ReadOnly ]
-    public bool jumped;
-
-    [ ReadOnly ]
-    public bool attach;
-
-    [ ReadOnly ]
-    public bool detach;
-
-
-    [ ReadOnly ]
     public bool grounded;
-
-    [ ReadOnly ]
-    public PlayerMovement other;
 
     private float tempSpeed;
 
     [ ReadOnly ]
-    public PlayerGrab grab;
-
-    [ ReadOnly ]
-    public Transform backPackPos;
-
-    [ ReadOnly ]
-    public PlayerBackpack backPack;
-
-    [ ReadOnly ]
-    public AugmentBase currentEquipped;
-
-    [ ReadOnly ]
-    public bool thisPlayerSwitchable;
-
     public bool onPlatform;
 
+    [ ReadOnly ]
+    public Vector3 gravityDir;
 
-    private bool groundedLastFrame;
+    [ ReadOnly ]
+    public RaycastHit groundedHit;
+
+    [ ReadOnly ]
     private LayerMask heldObjectLayer;
-    public  RaycastHit groundedHit;
+
+    [ ReadOnly ]
+    public Animator animator;
+    [ ReadOnly ]
+    public Animator viewModelAnimator;
+    
+    private bool groundedLastFrame;
+    private bool currentlyCrouched;
+    private bool crouchLastFrame;
+    private bool animkill;
+
     private GameObject platform;
+
     private Vector3 groundNormal;
     private Vector3 platformLastPos;
     private Vector3 platformVel;
-    private bool activateAugment;
-    private bool currentlyCrouched;
-    private bool crouchLastFrame;
-    private bool flipping;
-    private Quaternion startFlipRot;
-    private Quaternion targetFlipRot;
-    private float fliptimer;
-    public float camrotangle;
-    public bool isFlipped;
-    public Vector3 gravityDir;
-    private float targetAngle;
 
-    private EventInstance footstepInstance;
+    private Rigidbody rb;
 
-    private void Start()
-    {
-        footstepInstance = AudioManager.Instance.CreateEventInstance( FMODEvents.Instance.m_playerFootsteps );
-    }
 
     private void OnEnable()
     {
@@ -123,37 +87,42 @@ public class PlayerMovement : MonoBehaviour
         heldObjectLayer = LayerMask.GetMask( "HeldObject", "Ignore Raycast" );
         platformLastPos = Vector3.zero;
         gravityDir = Vector3.down;
+        animkill = false;
     }
 
-    public void SetupGrab()
+    public void Initialize( Rigidbody _rb )
     {
-        grab = GetComponent<PlayerGrab>();
-        grab.cameraPosition = cameraPosition;
-        grab.playerColl = playerColl;
-        thisPlayerSwitchable = true;
+        rb = _rb;
     }
 
-    void FixedUpdate()
+    public void MovementUpdate( ref PlayerInputClass.Inputs inputs )
     {
-        if( !thisPlayerSwitchable )
-        {
-            UpdateSound();
-            return;
-        }
-
         grounded = groundCheck();
+        animator.SetBool( InAir, !grounded );
 
-        if( attach )
-            TryAttach();
-
-        if( activateAugment )
-            TryActivate();
-
-        if( detach )
-            TryDetach();
+        moveDir = transform.right * inputs.InputDir.x + transform.forward * inputs.InputDir.y;
+        moveDir.y = 0.0f;
 
 
-        TryCrouch();
+        if( grounded && (Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
+            inputs.InputDir.magnitude > 0.0f )
+        {
+            viewModelAnimator.SetBool( Moving, true );
+            animator.SetBool( Moving, true );
+        }
+        else
+        {
+            viewModelAnimator.SetBool( Moving, false );
+            animator.SetBool( Moving, false );
+        }
+        
+        TryCrouch(inputs.Crouch);
+        
+        if( inputs.Jump )
+        {
+            inputs.Jump = false;
+            TryJump();
+        }
 
         if( grounded )
         {
@@ -163,46 +132,21 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             rb.useGravity = true;
+            animator.SetBool( InAir, true );
             airMove();
         }
 
         if( onPlatform && grounded )
-        {
             moveOnPlatform();
-        }
-
-        UpdateSound();
-
-        transform.rotation = playerModel.rotation;
-        if( flipping )
-        {
-            fliptimer += Time.deltaTime;
-            float t = fliptimer / 0.25f;
-            t = Mathf.Clamp01( t );
-            playerModel.rotation = Quaternion.Slerp( startFlipRot, targetFlipRot, t );
-            camrotangle = Mathf.Lerp( camrotangle, targetAngle, t );
-            if( t >= 1 )
-            {
-                flipping = false;
-                playerModel.rotation = targetFlipRot;
-                fliptimer = 0.0f;
-            }
-        }
 
         if( grounded && !groundedLastFrame )
-        {
             AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerLand, groundedHit.point );
-        }
 
         groundedLastFrame = grounded;
     }
 
     private void airMove()
     {
-        Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
-
-        moveDir.y = 0.0f;
-
         if( rb.linearVelocity.magnitude < airControlClampValue )
         {
             float maxAccel = airAcceleration * Time.fixedDeltaTime;
@@ -215,30 +159,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void groundMove()
     {
-        Vector3 moveDir = playerModel.transform.right * inputDir.x + playerModel.transform.forward * inputDir.z;
-
-        moveDir.y = 0.0f;
-
-
-        if( jumped )
-        {
-            jumped = false;
-            if( onPlatform )
-            {
-                rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, 0.0f,
-                    rb.linearVelocity.z + platformVel.z );
-            }
-            else
-            {
-                rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
-            }
-
-            Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
-            rb.AddForce( jumpVec );
-
-            AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerJump, groundedHit.point );
-        }
-
         moveDir = Vector3.ProjectOnPlane( moveDir, groundNormal ).normalized * tempSpeed;
         float maxAcceleration = acceleration * Time.fixedDeltaTime;
         Vector3 accelerationVec = Vector3.ClampMagnitude( moveDir - rb.linearVelocity, maxAcceleration );
@@ -247,9 +167,9 @@ public class PlayerMovement : MonoBehaviour
 
     private bool groundCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position, gravityDir );
+        Ray ray = new Ray( transform.position, gravityDir );
 
-        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.45f, ~heldObjectLayer ) )
+        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.7f, ~heldObjectLayer ) )
         {
             groundNormal = hit.normal;
             groundedHit = hit;
@@ -278,8 +198,8 @@ public class PlayerMovement : MonoBehaviour
 
     private bool headCheck()
     {
-        Ray ray = new Ray( playerModel.transform.position - new Vector3( 0, 0.5f, 0 ), -gravityDir );
-        if( Physics.SphereCast( ray, 0.4f, out var _, 1.0f ) )
+        Ray ray = new Ray( transform.position - new Vector3( 0, 0.25f, 0 ), -gravityDir );
+        if( Physics.SphereCast( ray, 0.4f, out var _, 0.75f ) )
         {
             tempSpeed = crouchSpeed;
             return false;
@@ -299,192 +219,50 @@ public class PlayerMovement : MonoBehaviour
         rb.MovePosition( rb.position + platformDelta );
     }
 
-    public void setActive( bool active )
+    private void TryCrouch( bool crouch )
     {
-        isActivePlayer = active;
-        if( !active )
-        {
-            other.inputDir = inputDir;
-            other.crouch = crouch;
-            UnbindPlayerInput();
-            inputDir = Vector3.zero;
-            playerModel.transform.localRotation = Quaternion.identity;
-            crouch = false;
-        }
-    }
-
-    public void TryFlip( Vector3 toDir, float target )
-    {
-        if( flipping )
-            return;
-        startFlipRot = playerModel.rotation;
-        Vector3 curForward = playerModel.forward;
-        targetFlipRot = Quaternion.LookRotation( curForward, -toDir );
-        //transform.rotation = targetFlipRot;
-        gravityDir = toDir;
-        targetAngle = target;
-        flipping = true;
-    }
-
-    private void TryAttach()
-    {
-        if( grab.isHolding )
-        {
-            attach = false;
-            backPack.tryInsert( grab.grabbedObject );
-        }
-        else if( !grab.isHolding && backPack.occupied )
-        {
-            attach = false;
-            backPack.DropToHands();
-        }
-    }
-
-    private void TryActivate()
-    {
-        if( currentEquipped )
-        {
-            activateAugment = false;
-            currentEquipped.Toggle();
-        }
-    }
-
-    private void TryDetach()
-    {
-        if( backPack.occupied )
-        {
-            detach = false;
-            backPack.Deploy( (playerModel.transform.forward * forwardForce) +
-                             (playerModel.transform.up * upwardsForce) );
-        }
-    }
-
-    private void TryCrouch()
-    {
-        if( crouchLastFrame == crouch )
-            return;
-
         if( crouch )
         {
             tempSpeed = crouchSpeed;
-            playerColl.height = 1.5f;
-            playerColl.center = new Vector3( playerColl.center.x, -0.25f, playerColl.center.z );
-            cameraPosition.localPosition =
-                new Vector3( cameraPosition.localPosition.x, 0.0f, cameraPosition.localPosition.z );
+            colliderHeight = 1.22f;
+            colliderCenterHeight = 0.61f;
+            cameraHeight = 0;
             currentlyCrouched = true;
         }
         else if( headCheck() )
         {
             tempSpeed = moveSpeed;
-            playerColl.height = 2f;
-            playerColl.center = new Vector3( playerColl.center.x, 0f, playerColl.center.z );
-            cameraPosition.localPosition =
-                new Vector3( cameraPosition.localPosition.x, 0.5f, cameraPosition.localPosition.z );
+            colliderHeight = 1.625f;
+            colliderCenterHeight = 0.8125f;
+            cameraHeight = 0.5f;
             currentlyCrouched = false;
         }
 
         crouchLastFrame = currentlyCrouched;
     }
 
-    private void UpdateSound()
+    private void TryJump()
     {
-        if( isActivePlayer && grounded && rb.linearVelocity.magnitude > 0f )
-        {
-            footstepInstance.getPlaybackState( out PLAYBACK_STATE playbackState );
-            if( playbackState == PLAYBACK_STATE.STOPPED )
-            {
-                footstepInstance.start();
-            }
-        }
-        else
-        {
-            footstepInstance.stop( STOP_MODE.ALLOWFADEOUT );
-        }
-    }
-
-    private PlayerInput m_input;
-
-    public void BindPlayerInput( PlayerInput _playerInput )
-    {
-        m_input = _playerInput;
-        m_input.actions[ "Move" ].performed += onMove;
-        m_input.actions[ "Move" ].canceled += onMove;
-
-        m_input.actions[ "Jump" ].performed += onJump;
-        m_input.actions[ "Jump" ].canceled += onJump;
-
-        m_input.actions[ "Attach" ].performed += onAttach;
-        m_input.actions[ "Attach" ].canceled += onAttach;
-
-        m_input.actions[ "Deploy" ].performed += onDeploy;
-        m_input.actions[ "Deploy" ].canceled += onDeploy;
-
-        m_input.actions[ "Activate" ].performed += onActivate;
-        m_input.actions[ "Activate" ].canceled += onActivate;
-
-        m_input.actions[ "Crouch" ].performed += onCrouch;
-        m_input.actions[ "Crouch" ].canceled += onCrouch;
-
-        grab.BindPlayerInput( m_input );
-    }
-
-    public void UnbindPlayerInput()
-    {
-        if( m_input is null )
-        {
+        if( !grounded )
             return;
-        }
+        if( onPlatform )
+            rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, platformVel.y,
+                rb.linearVelocity.z + platformVel.z );
+        else
+            rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
 
-        m_input.actions[ "Move" ].performed -= onMove;
-        m_input.actions[ "Move" ].canceled -= onMove;
+        Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
+        rb.AddForce( jumpVec );
+        animator.SetBool( Jump, true );
 
-        m_input.actions[ "Jump" ].performed -= onJump;
-        m_input.actions[ "Jump" ].canceled -= onJump;
-
-        m_input.actions[ "Attach" ].performed -= onAttach;
-        m_input.actions[ "Attach" ].canceled -= onAttach;
-
-        m_input.actions[ "Deploy" ].performed -= onDeploy;
-        m_input.actions[ "Deploy" ].canceled -= onDeploy;
-
-        m_input.actions[ "Activate" ].performed -= onActivate;
-        m_input.actions[ "Activate" ].canceled -= onActivate;
-
-        m_input.actions[ "Crouch" ].performed -= onCrouch;
-        m_input.actions[ "Crouch" ].canceled -= onCrouch;
-
-
-        grab.UnbindPlayerInput();
+        AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerJump, groundedHit.point );
     }
 
-    public void onMove( InputAction.CallbackContext ctx )
+    [ ConsoleCommand( "tAnim", "toggles animations", requiresTarget: true ) ]
+    public void funnyAnimationKillHAHA()
     {
-        inputDir = new Vector3( ctx.ReadValue<Vector2>().x, 0.0f, ctx.ReadValue<Vector2>().y );
-    }
-
-    public void onJump( InputAction.CallbackContext ctx )
-    {
-        jumped = ctx.ReadValueAsButton();
-    }
-
-    public void onAttach( InputAction.CallbackContext ctx )
-    {
-        attach = ctx.ReadValueAsButton();
-    }
-
-    public void onDeploy( InputAction.CallbackContext ctx )
-    {
-        detach = ctx.ReadValueAsButton();
-    }
-
-    public void onActivate( InputAction.CallbackContext ctx )
-    {
-        activateAugment = ctx.ReadValueAsButton();
-    }
-
-    public void onCrouch( InputAction.CallbackContext ctx )
-    {
-        crouch = ctx.ReadValueAsButton();
+        animkill = !animkill;
+        animator.SetBool( Animkill, animkill );
     }
 
     public void OnDrawGizmosSelected()

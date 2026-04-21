@@ -1,4 +1,6 @@
 ﻿using System;
+using FMOD.Studio;
+using FMODUnity;
 using UnityEngine;
 
 namespace Tooling.Conductors
@@ -7,7 +9,7 @@ namespace Tooling.Conductors
     public class PowerSource : MonoBehaviour
     {
         private Conductor _conductor;
-
+        
         private void Awake()
         {
             _conductor = GetComponent<Conductor>();
@@ -17,7 +19,7 @@ namespace Tooling.Conductors
         {
             ElectricityManager.Instance.RegisterPowerSource( this );
         }
-
+        
         private void OnDisable()
         {
             ElectricityManager.Instance.UnregisterPowerSource( this );

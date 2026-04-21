@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 3532854267343677311}
   - component: {fileID: 5204846721657469006}
   - component: {fileID: 6517241875282605338}
+  - component: {fileID: -3862842901635854723}
+  - component: {fileID: -2231591502410606153}
   m_Layer: 0
   m_Name: Conductive Sheet
   m_TagString: Grabbable
@@ -70,7 +72,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0faf08228432a664cb2d46f4d1eee2b0, type: 2}
+  - {fileID: 2100000, guid: 79037be6a63fd684082dfe5877b06c30, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -161,7 +163,39 @@ MonoBehaviour:
   boxScale: {x: 0.1, y: 0.1, z: 0.1}
   sphereScale: 1
   capsuleScale: {x: 0, y: 0}
+  colliderCenter: {x: 0, y: 0, z: 0}
   _staticLinks: []
+--- !u!114 &-3862842901635854723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233937526704665515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
+  overrideColor: 0
+  lightUpColor: {r: 0, g: 0.9, b: 1, a: 1}
+  fadeDuration: 4
+  hasTag: 0
+  tagName: 
+  tagSubtext: 
+--- !u!114 &-2231591502410606153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233937526704665515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 8926484042661614526, guid: a57fd2f3d04391342aa6d9d3d0aa25d3, type: 3}
 --- !u!1 &4109758522610690429
 GameObject:
   m_ObjectHideFlags: 0

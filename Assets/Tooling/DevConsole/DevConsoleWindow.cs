@@ -17,6 +17,7 @@ namespace Tooling.DevConsole
         [ SerializeField ]
         private PlayerInput playerInput;
 
+        private bool initialized;
         private bool isOpen;
         private string input = string.Empty;
         private readonly List<LogEntry> log = new();
@@ -26,6 +27,7 @@ namespace Tooling.DevConsole
         private readonly List<string> history = new();
         private int historyIndex = -1;
         private const int MaxHistory = 3;
+        private const string HistoryKey = "DevConsole_History";
 
         private static readonly Color ColorOutput = new(0.8f, 0.8f, 0.8f);
         private static readonly Color ColorError = new(1f, 0.4f, 0.4f);
@@ -35,12 +37,33 @@ namespace Tooling.DevConsole
         private void Awake()
         {
             Application.logMessageReceived += OnUnityLog;
+            LoadHistory();
             Log( "Dev console ready. Type 'help' for commands.", LogType.System );
         }
 
         private void OnDestroy()
         {
             Application.logMessageReceived -= OnUnityLog;
+            SaveHistory();
+        }
+
+        private void SaveHistory()
+        {
+            for( var i = 0; i < history.Count; i++ )
+                PlayerPrefs.SetString( $"{HistoryKey}_{i}", history[ i ] );
+            PlayerPrefs.SetInt( $"{HistoryKey}_count", history.Count );
+            PlayerPrefs.Save();
+        }
+
+        private void LoadHistory()
+        {
+            var count = PlayerPrefs.GetInt( $"{HistoryKey}_count", 0 );
+            for( var i = 0; i < count; i++ )
+            {
+                var entry = PlayerPrefs.GetString( $"{HistoryKey}_{i}", string.Empty );
+                if( !string.IsNullOrEmpty( entry ) )
+                    history.Add( entry );
+            }
         }
 
         private void Update()
@@ -92,14 +115,14 @@ namespace Tooling.DevConsole
             }
 
             GUILayout.EndScrollView();
-            
+
             var upPressed = Event.current.type == EventType.KeyDown
                             && Event.current.keyCode == KeyCode.UpArrow;
 
-            if (upPressed && history.Count > 0)
+            if( upPressed && history.Count > 0 )
             {
                 historyIndex = (historyIndex + 1) % history.Count;
-                input = history[history.Count - 1 - historyIndex];
+                input = history[ history.Count - 1 - historyIndex ];
                 Event.current.Use();
             }
 
@@ -135,6 +158,12 @@ namespace Tooling.DevConsole
             isOpen = !isOpen;
             if( isOpen )
             {
+                if( !initialized )
+                {
+                    DevConsoleRegistry.Discover();
+                    initialized = true;
+                }
+
                 focusInput = true;
                 playerInput?.DeactivateInput();
                 Cursor.visible = true;

@@ -16,8 +16,15 @@ public class BatteryAugment : AugmentBase
         conductor.SetPowerSuppressed( true );
     }
 
-    void Update()
+    protected override void Start()
     {
+        SetAudio( FMODEvents.Instance.m_batteryActive, FMODEvents.Instance.m_batteryEnabled, FMODEvents.Instance.m_batteryDisabled );
+        base.Start();
+    }
+
+    public override void Update()
+    {
+        base.Update();
         powerSource.enabled = isActive;
         conductor.SetPowerSuppressed( !isActive );
     }
@@ -29,7 +36,7 @@ public class BatteryAugment : AugmentBase
         powerSource.enabled = false;
     }
 
-    public override void Equip( PlayerMovement newOwner )
+    public override void Equip( PlayerClass newOwner )
     {
         base.Equip(newOwner);
         conductor.SetPowerSuppressed( false );

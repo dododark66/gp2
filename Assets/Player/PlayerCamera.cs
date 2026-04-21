@@ -24,6 +24,8 @@ public class PlayerCamera : MonoBehaviour
 
     public Transform playerRotation;
     public PairManager pairManager;
+    private Transform modelHead;
+    private Transform modelNeck;
 
     private Vector2 lookDir;
 
@@ -33,8 +35,16 @@ public class PlayerCamera : MonoBehaviour
 
     [ ReadOnly ]
     public float currentY;
+    [ ReadOnly ]
+    public float prevX;
+    [ ReadOnly ]
+    public float prevY;
 
     private Camera mainCamera;
+
+    private float bodyYrot;
+
+    private float timer = 0;
 
 
     void Start()
@@ -46,16 +56,33 @@ public class PlayerCamera : MonoBehaviour
             Cursor.visible = false;
             Cursor.lockState = CursorLockMode.Locked;
         }
+        
     }
 
     void LateUpdate()
     {
-        PlayerMovement active = pairManager.activePlayer;
+        PlayerClass active = pairManager.activePlayer;
+        PlayerClass inactive = pairManager.inactivePlayer;
+
+        if( inactive )
+        {
+            inactive.modelHead.localRotation = Quaternion.Euler(-inactive.headRotation, 0 , 0);
+        }
+
+        if( active )
+        {
+            active.modelHead.localRotation = Quaternion.Euler( -active.headRotation, 0, 0 );
+        }
 
         if( !active || !active.isActivePlayer )
         {
+            prevY = currentY;
             return;
         }
+
+
+
+        modelHead = active.modelHead;
 
         if( active.isFlipped )
         {
@@ -68,20 +95,18 @@ public class PlayerCamera : MonoBehaviour
             currentY -= lookDir.y * sensitivity;
         }
         
-
         currentY = Mathf.Clamp( currentY, yMinValue, yMaxValue );
-
-
+        
         mainCamera.transform.position = cameraPosition.position;
-
+        
+        bodyYrot = currentX;
         
         
-        Quaternion playerRot = Quaternion.Euler( 0.0f, currentX, active.camrotangle );
-        playerRotation.rotation = playerRot;
+        Quaternion playerRot = Quaternion.Euler( 0.0f, bodyYrot, active.camrotangle );
+        active.transform.rotation = playerRot;
         Quaternion rotation = Quaternion.Euler( currentY, currentX, active.camrotangle );
         mainCamera.transform.rotation = rotation;
         cameraPosition.rotation = rotation;
-
         
     }
 
