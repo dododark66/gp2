@@ -50,7 +50,7 @@ public class PlayerBackpack : MonoBehaviour
         }
 
         item.transform.SetParent( player.backPackPos );
-        if( item == player.otherPlayer.rb )
+        if( player.otherPlayer != null && item == player.otherPlayer.rb )
         {
             player.otherPlayer.grab.canGrab = false;
             player.otherPlayer.thisPlayerSwitchable = false;
@@ -91,7 +91,7 @@ public class PlayerBackpack : MonoBehaviour
         current.isKinematic = false;
         current.AddForce( force, ForceMode.VelocityChange );
         
-        if( current == player.otherPlayer.rb )
+        if( player.otherPlayer != null && current == player.otherPlayer.rb )
         {
             current.transform.rotation = player.transform.rotation;
             playerDeployed = true;
@@ -126,14 +126,14 @@ public class PlayerBackpack : MonoBehaviour
 
     public void DropToHands()
     {
-        if( player.grab.checkWallRange( player.transform.position, current.transform.forward, player.grab.holdDistance + 0.25f ) )
+        if( player.grab.checkWallRange( player.transform.position, player.transform.forward, player.grab.holdDistance + 0.25f ) )
         {
             return;
         }
         current.transform.SetParent( null );
         current.transform.position = player.cameraPosition.position + player.cameraPosition.forward * 1.5f;
         current.isKinematic = false;
-        if( current == player.otherPlayer.rb )
+        if( player.otherPlayer != null && current == player.otherPlayer.rb )
         {
             player.otherPlayer.grab.canGrab = false;
             player.otherPlayer.playerColl.enabled = true;
