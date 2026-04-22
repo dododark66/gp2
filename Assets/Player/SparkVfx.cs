@@ -2,6 +2,7 @@ using System;
 using Tooling.Conductors;
 using UnityEngine;
 using UnityEngine.VFX;
+using Random = UnityEngine.Random;
 
 public class SparkVfx : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class SparkVfx : MonoBehaviour
     private VisualEffect vfx;
     private Conductor parentConductor;
     private float _sparkTimer = 0;
+    private float random;
 
     private void Awake()
     {
@@ -26,6 +28,7 @@ public class SparkVfx : MonoBehaviour
     private void Start()
     {
         parentConductor = GetComponent<Conductor>();
+        random = Random.Range( 0, 2 );
     }
     
     private void Update()
@@ -33,10 +36,11 @@ public class SparkVfx : MonoBehaviour
         if(parentConductor.IsLastInCircuit )
         {
             _sparkTimer += Time.deltaTime;
-            if( _sparkTimer > SparkInterval )
+            if( _sparkTimer > SparkInterval + random )
             {
                 vfx.Play();
                 AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_circuitryEnabled, transform.position );
+                random = Random.Range( 0, 2 );
                 _sparkTimer = 0;
             }
         }
