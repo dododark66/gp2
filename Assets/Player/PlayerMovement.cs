@@ -233,7 +233,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         return true;
     }
 
-    private void SetAnimationState()
+    private void SetAnimationState() //i cant believe jesus died for this
     {
         switch( currentState )
         {
