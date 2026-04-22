@@ -110,7 +110,7 @@ public class PlayerClass : MonoBehaviour
         isActivePlayer = active;
         viewModel.enabled = active;
         bodyRenderer.enabled = !active;
-        if( backPack.current )
+        if( backPack.occupied && backPack.current != otherPlayer.rb )
         {
             backPack.current.GetComponent<Renderer>().enabled = !active;
         }
