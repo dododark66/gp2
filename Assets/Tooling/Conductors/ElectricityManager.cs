@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Tooling.DevConsole;
+using UnityEngine;
 
 namespace Tooling.Conductors
 {
@@ -9,6 +11,7 @@ namespace Tooling.Conductors
         private readonly List<PowerSource> _sources = new();
         private readonly HashSet<Conductor> _visited = new();
         private readonly Queue<Conductor> _queue = new();
+        private Conductor _lastVisited;
 
         public List<Conductor> GetConductors() => _conductors;
         public void RegisterConductor( Conductor conductor ) => _conductors.Add( conductor );
@@ -27,12 +30,15 @@ namespace Tooling.Conductors
 
             _visited.Clear();
             _queue.Clear();
+            _lastVisited = null;
 
             foreach( var source in _sources )
             {
                 if( source.Conductor is null ) continue;
                 if( !_visited.Add( source.Conductor ) ) continue;
                 _queue.Enqueue( source.Conductor );
+                _lastVisited = source.Conductor;
+                _lastVisited.IsLastInCircuit = true;
             }
 
             while( _queue.Count > 0 )
@@ -43,11 +49,29 @@ namespace Tooling.Conductors
 
                 foreach( var neighbour in current.Touching )
                     if( neighbour is not null && _visited.Add( neighbour ) )
+                    {
                         _queue.Enqueue( neighbour );
+                        _lastVisited = neighbour;
+                        current.IsLastInCircuit = false;
+                        _lastVisited.IsLastInCircuit = true;
+                    }
 
                 foreach( var neighbour in current.StaticLinks )
                     if( neighbour is not null && _visited.Add( neighbour ) )
+                    {
                         _queue.Enqueue( neighbour );
+                        _lastVisited = neighbour;
+                        current.IsLastInCircuit = false;
+                        _lastVisited.IsLastInCircuit = true;
+                    }
+            }
+        }
+
+        private void OnDrawGizmos()
+        {
+            if( _lastVisited != null )
+            {
+                Gizmos.DrawWireCube( _lastVisited.gameObject.transform.position, Vector3.one );
             }
         }
     }

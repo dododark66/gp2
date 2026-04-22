@@ -68,6 +68,10 @@ namespace Tooling.Conductors
         [ SerializeField ]
         private List<Conductor> _staticLinks = new();
 
+        [ Header( "Debug" ) ]
+        [ ReadOnly ]
+        public bool IsLastInCircuit;
+
         private BoxCollider _boxCollider;
         private SphereCollider _sphereCollider;
         private CapsuleCollider _capsuleCollider;
@@ -363,11 +367,6 @@ namespace Tooling.Conductors
                     collide.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( gameObject ) );
                     collide.start();
                     collide.release();
-                }
-
-                if( IsPowered )
-                {
-                    AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_circuitryEnabled, transform.position );
                 }
         }
 
