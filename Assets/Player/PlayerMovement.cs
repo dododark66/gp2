@@ -12,6 +12,13 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
     private static readonly int InAir = Animator.StringToHash( "InAir" );
     private static readonly int Jump = Animator.StringToHash( "Jump" );
     private static readonly int Animkill = Animator.StringToHash( "animkill" );
+    private static readonly int MovingForth = Animator.StringToHash( "MovingForth" );
+    private static readonly int MovingBack = Animator.StringToHash( "MovingBack" );
+    private static readonly int MovingLeft = Animator.StringToHash( "MovingLeft" );
+    private static readonly int MovingRight = Animator.StringToHash( "MovingRight" );
+
+
+
 
     [ InlineEditor ]
     public PlayerSettings settings;
@@ -80,6 +87,17 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
 
     private Rigidbody rb;
 
+    private AnimState currentState;
+
+    private enum AnimState
+    {
+        Forward,
+        Backward,
+        Left,
+        Right,
+        None
+    }
+
 
     private void OnEnable()
     {
@@ -108,24 +126,19 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         if( grounded && (Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
             inputs.InputDir.magnitude > 0.0f )
         {
-            if( inputs.InputDir.y > 0 )
-            {
-                viewModelAnimator.SetBool( "MovingForth", true );
-                viewModelAnimator.SetBool( "MovingBack",false );
-            }
+            if( inputs.InputDir.y > 0 ) 
+                currentState = AnimState.Forward;
             else if(inputs.InputDir.y < 0)
-            {
-                viewModelAnimator.SetBool( "MovingBack",true );
-                viewModelAnimator.SetBool( "MovingForth", false );
-            }
-            animator.SetBool( Moving, true );
+                currentState = AnimState.Backward;
+            else if( inputs.InputDir.x > 0 )
+                currentState = AnimState.Left;
+            else if( inputs.InputDir.x < 0 )
+                currentState = AnimState.Right;
         }
-        else
-        {
-            viewModelAnimator.SetBool( "MovingForth", false );
-            viewModelAnimator.SetBool( "MovingBack",false );
-            animator.SetBool( Moving, false );
-        }
+        else 
+            currentState = AnimState.None;
+        
+        SetAnimationState();
         
         TryCrouch(inputs.Crouch);
         
@@ -218,6 +231,43 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         }
 
         return true;
+    }
+
+    private void SetAnimationState()
+    {
+        switch( currentState )
+        {
+            case AnimState.None:viewModelAnimator.SetBool( MovingForth, false );
+                viewModelAnimator.SetBool( MovingBack,false );
+                viewModelAnimator.SetBool( MovingLeft,false );
+                viewModelAnimator.SetBool( MovingRight,false );
+                animator.SetBool( Moving, false );
+                break;
+            case AnimState.Forward: viewModelAnimator.SetBool( MovingForth, true );
+                viewModelAnimator.SetBool( MovingBack,false );
+                viewModelAnimator.SetBool( MovingLeft,false );
+                viewModelAnimator.SetBool( MovingRight,false );
+                animator.SetBool( Moving, true );
+                break;
+            case AnimState.Backward: viewModelAnimator.SetBool( MovingForth, false );
+                viewModelAnimator.SetBool( MovingBack,true );
+                viewModelAnimator.SetBool( MovingLeft,false );
+                viewModelAnimator.SetBool( MovingRight,false );
+                animator.SetBool( Moving, true );
+                break;
+            case AnimState.Left: viewModelAnimator.SetBool( MovingForth, false );
+                viewModelAnimator.SetBool( MovingBack,false );
+                viewModelAnimator.SetBool( MovingLeft,true );
+                viewModelAnimator.SetBool( MovingRight,false );
+                animator.SetBool( Moving, true );
+                break;
+            case AnimState.Right: viewModelAnimator.SetBool( MovingForth, false );
+                viewModelAnimator.SetBool( MovingBack,false );
+                viewModelAnimator.SetBool( MovingLeft,false );
+                viewModelAnimator.SetBool( MovingRight,true );
+                animator.SetBool( Moving, true );
+                break;
+        }
     }
 
     private void moveOnPlatform()
