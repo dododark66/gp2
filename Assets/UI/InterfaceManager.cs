@@ -1,21 +1,27 @@
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 public class InterfaceManager : Singleton<InterfaceManager>
 {
     public UIDocument m_mainMenuDocument;
     public UIDocument m_pauseMenuDocument;
-    public UIDocument m_hudDocument;
+    public Canvas m_hudCanvas;
+
+    [ SerializeField ]
+    private float m_hudRotationLagMultiplier = 5f;
 
     private HUD m_hud;
+
 
     protected override void Awake()
     {
         base.Awake();
-        m_hud = m_hudDocument.GetComponent<HUD>();
-        m_hudDocument.enabled = false;
+        m_hud = m_hudCanvas.gameObject.GetComponent<HUD>();
+
         m_pauseMenuDocument.enabled = false;
-        m_mainMenuDocument.enabled = false;
+        m_hudCanvas.enabled = false;
+        m_mainMenuDocument.enabled = true;
     }
 
     private void Update()
@@ -30,26 +36,41 @@ public class InterfaceManager : Singleton<InterfaceManager>
 
             if( activeGrab.isHolding )
             {
-                SetCrosshairText( "RELEASE" );
+                SetCrosshairText( "[ RELEASE ]" );
             }
             else if( activeGrab.currentTargetType is PlayerGrab.TargetType.Grabbable or PlayerGrab.TargetType.Player )
             {
-                SetCrosshairText( "GRAB" );
+                SetCrosshairText( "[ GRAB ]" );
             }
             else if( activeGrab.currentTargetType == PlayerGrab.TargetType.Pressable )
             {
-                SetCrosshairText( "PRESS" );
+                SetCrosshairText( "[ PRESS ]" );
             }
             else
             {
-                SetCrosshairText( "" );
+                SetCrosshairText( "[        ]" );
             }
         }
     }
 
+    private void LateUpdate()
+    {
+        if( !PairManager.Instance.activePlayer )
+        {
+            return;
+        }
+
+        Transform cameraTransform = PairManager.Instance.activePlayer.cameraPosition;
+        m_hudCanvas.transform.position =
+            cameraTransform.position + cameraTransform.forward * 0.5f;
+
+        m_hudCanvas.transform.rotation = Quaternion.Slerp( m_hudCanvas.transform.rotation, cameraTransform.rotation,
+            Time.deltaTime * m_hudRotationLagMultiplier );
+    }
+
     public void OpenMainMenu()
     {
-        m_hudDocument.enabled = false;
+        m_hudCanvas.enabled = false;
         m_pauseMenuDocument.enabled = false;
         m_mainMenuDocument.enabled = true;
     }
@@ -57,19 +78,19 @@ public class InterfaceManager : Singleton<InterfaceManager>
     public void CloseMainMenu()
     {
         m_mainMenuDocument.enabled = false;
-        m_hudDocument.enabled = true;
+        m_hudCanvas.enabled = true;
     }
 
     public void OpenPauseMenu()
     {
-        m_hudDocument.enabled = false;
+        m_hudCanvas.enabled = false;
         m_pauseMenuDocument.enabled = true;
     }
 
     public void ClosePauseMenu()
     {
         m_pauseMenuDocument.enabled = false;
-        m_hudDocument.enabled = true;
+        m_hudCanvas.enabled = true;
     }
 
     public void SetCrosshairText( string _text )
