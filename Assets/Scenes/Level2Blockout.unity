@@ -707,6 +707,34 @@ MonoBehaviour:
       Data3: 157657486
       Data4: -664072989
     Path: event:/Foley/Character/Landings
+  m_playerHandsFull:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  m_playerAttach:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  m_playerThrow:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  m_playerGrab:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   m_gateOpen:
     Guid:
       Data1: -1967006433
@@ -721,6 +749,20 @@ MonoBehaviour:
       Data3: 1787015306
       Data4: 921943003
     Path: event:/Foley/Gate/Gate Close
+  m_glassGateOpen:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  m_glassGateClose:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   m_magnetEnabled:
     Guid:
       Data1: -1249534610
@@ -742,6 +784,27 @@ MonoBehaviour:
       Data3: -665994063
       Data4: -1085918707
     Path: event:/Foley/Augments/Magnet Augment
+  m_batteryEnabled:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  m_batteryDisabled:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  m_batteryActive:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   m_circuitryEnabled:
     Guid:
       Data1: -1466890417
@@ -763,6 +826,34 @@ MonoBehaviour:
       Data3: -1920000870
       Data4: -124636248
     Path: event:/Foley/Circuitry/Circuitry Hum
+  m_itemCollision:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  m_steamHeavy:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  m_steamLight:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  m_button:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1001 &1472178216
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -779,6 +870,10 @@ PrefabInstance:
       propertyPath: serializationData.Prefab
       value: 
       objectReference: {fileID: 920230971052157865, guid: 1431cb487b753a44ea4d9c06ac8d193a, type: 3}
+    - target: {fileID: 971734409370314978, guid: 1431cb487b753a44ea4d9c06ac8d193a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1160873055632093200, guid: 1431cb487b753a44ea4d9c06ac8d193a, type: 3}
       propertyPath: serializationData.Prefab
       value: 

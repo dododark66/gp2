@@ -77,7 +77,7 @@ public class PlayerGrab : MonoBehaviour
         wallLayer = LayerMask.GetMask( "Wall" );
         playerMask = LayerMask.GetMask( "Player" );
         heldObjectLayer = LayerMask.NameToLayer( "HeldObject" );
-        defaultLayer = LayerMask.NameToLayer( "Default" );
+        defaultLayer = LayerMask.GetMask( "Default" );
         ignoreRaycastLayer = LayerMask.NameToLayer( "Ignore Raycast" );
     }
 
@@ -90,7 +90,7 @@ public class PlayerGrab : MonoBehaviour
     private void FixedUpdate()
     {
         if( !grabbedObject ) return;
-        if( grabbedObject == player.otherPlayer.rb )
+        if( player.otherPlayer != null && grabbedObject == player.otherPlayer.rb )
         {
             grabbedobjpos = new Vector3( grabbedObject.position.x, grabbedObject.position.y - 0.5f,
                 grabbedObject.position.z );
@@ -139,7 +139,7 @@ public class PlayerGrab : MonoBehaviour
             if( !m_hit.collider ) return;
             Rigidbody rb = m_hit.rigidbody;
             if( !rb ) return;
-            if( rb == player.otherPlayer.grab.grabbedObject )
+            if( player.otherPlayer != null && rb == player.otherPlayer.grab.grabbedObject   )
             {
                 player.otherPlayer.grab.release();
             }
@@ -193,18 +193,20 @@ public class PlayerGrab : MonoBehaviour
     {
         if( !grabbedObjectColl )
             return;
-        if( grabbedObject == player.otherPlayer.rb )
+        if( player.otherPlayer != null && grabbedObject == player.otherPlayer.rb  )
         {
-            player.otherPlayer.thisPlayerSwitchable = true;
-            player.otherPlayer.grab.canGrab = true;
+            
             player.otherPlayer.conductorColl.enabled = true;
             player.otherPlayer.rb.freezeRotation = true;
             
             player.otherPlayer.SetPlayerFlip( player.otherPlayer.transform.rotation,
                 Quaternion.Euler( 0, player.otherPlayer.transform.rotation.eulerAngles.y, 0 ) );
             
+            player.otherPlayer.thisPlayerSwitchable = true;
+            player.otherPlayer.grab.canGrab = true;
             player.otherPlayer.playerColl.center = new Vector3( 0, 0.8125f, 0 );
             player.otherPlayer.playerColl.height = 1.625f;
+            
         }
         
         ClearGrab();
@@ -212,10 +214,16 @@ public class PlayerGrab : MonoBehaviour
 
     public void ClearGrab()
     {
-        grabbedObjectColl = grabbedObject == player.otherPlayer.rb
-            ? player.otherPlayer.playerColl
-            : grabbedObject.GetComponent<Collider>();
-        grabbedObjectColl.gameObject.layer = grabbedObject == player.otherPlayer.rb ? playerLayer : defaultLayer;
+        if(  player.otherPlayer != null && grabbedObject == player.otherPlayer.rb )
+        {
+            grabbedObjectColl = player.otherPlayer.playerColl;
+            grabbedObjectColl.gameObject.layer = playerLayer;
+        }
+        else
+        {
+            grabbedObjectColl = grabbedObject.GetComponent<Collider>();
+            grabbedObjectColl.gameObject.layer = defaultLayer;
+        }
         grabbedObject.angularVelocity = Vector3.zero;
         grabbedObject.linearVelocity = Vector3.zero;
         grabbedObject = null;
@@ -240,6 +248,6 @@ public class PlayerGrab : MonoBehaviour
     {
         Ray ray = new Ray( origin, direction );
         Debug.DrawRay( origin, direction );
-        return Physics.Raycast( ray, distance, wallLayer, QueryTriggerInteraction.Ignore);
+        return Physics.Raycast( ray, distance, defaultLayer, QueryTriggerInteraction.Ignore);
     }
 }

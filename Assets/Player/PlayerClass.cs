@@ -79,7 +79,7 @@ public class PlayerClass : MonoBehaviour
 
     private bool flipping;
     private bool animkill;
-
+    
     private Quaternion startFlipRot;
     private Quaternion targetFlipRot;
 
@@ -110,6 +110,10 @@ public class PlayerClass : MonoBehaviour
         isActivePlayer = active;
         viewModel.enabled = active;
         bodyRenderer.enabled = !active;
+        if( backPack.occupied && backPack.current != otherPlayer.rb )
+        {
+            backPack.current.GetComponent<Renderer>().enabled = !active;
+        }
         if( !active )
         {
             otherPlayer.input.InputMap.InputDir = input.InputMap.InputDir;
@@ -126,10 +130,11 @@ public class PlayerClass : MonoBehaviour
     {
         if( !input )
             return;
+        
         playerColl.center = new Vector3( playerColl.center.x, movement.colliderCenterHeight, playerColl.center.z );
         playerColl.height = movement.colliderHeight;
         cameraPosition.localPosition = new Vector3( 0, movement.cameraHeight, 0 );
-
+        
         if( !thisPlayerSwitchable )
         {
             headRotation = 0;
