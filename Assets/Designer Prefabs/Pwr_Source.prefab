@@ -53,6 +53,70 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.225, y: 0.525, z: 0.85}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &2746682730580168457
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2996431018632532489}
+  - component: {fileID: 7831686160087331210}
+  - component: {fileID: 1044661688604292121}
+  m_Layer: 0
+  m_Name: ScanTag
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2996431018632532489
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2746682730580168457}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 4.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4221581799499613865}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7831686160087331210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2746682730580168457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 0}
+--- !u!114 &1044661688604292121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2746682730580168457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
+  overrideColor: 1
+  lightUpColor: {r: 1, g: 0.5764706, b: 0, a: 1}
+  fadeDuration: 5
+  hasTag: 1
+  tagName: Loose wire
+  tagSubtext: Powered
 --- !u!1 &5900454267631712951
 GameObject:
   m_ObjectHideFlags: 0
@@ -69,6 +133,7 @@ GameObject:
   - component: {fileID: 4931974731592806588}
   - component: {fileID: 5796854143931254714}
   - component: {fileID: -8194903436289604361}
+  - component: {fileID: 2430888032172251600}
   m_Layer: 0
   m_Name: Pwr_Source
   m_TagString: Untagged
@@ -90,6 +155,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8413066731267041611}
+  - {fileID: 2996431018632532489}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6392146498749631356
@@ -246,7 +312,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
   overrideColor: 1
   lightUpColor: {r: 1, g: 0.5767993, b: 0, a: 1}
-  fadeDuration: 5
-  hasTag: 1
+  fadeDuration: 4
+  hasTag: 0
   tagName: Loose wire
   tagSubtext: Powered
+--- !u!114 &2430888032172251600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5900454267631712951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
+  outlinerAsset: {fileID: 8926484042661614526, guid: a57fd2f3d04391342aa6d9d3d0aa25d3, type: 3}

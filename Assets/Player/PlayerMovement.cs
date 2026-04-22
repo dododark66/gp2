@@ -99,6 +99,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
     {
         grounded = groundCheck();
         animator.SetBool( InAir, !grounded );
+        viewModelAnimator.SetBool( InAir, !grounded );
 
         moveDir = transform.right * inputs.InputDir.x + transform.forward * inputs.InputDir.y;
         moveDir.y = 0.0f;
@@ -107,12 +108,22 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         if( grounded && (Mathf.Abs( rb.linearVelocity.x ) > 0.0f || Mathf.Abs( rb.linearVelocity.z ) > 0.0f) &&
             inputs.InputDir.magnitude > 0.0f )
         {
-            viewModelAnimator.SetBool( Moving, true );
+            if( inputs.InputDir.y > 0 )
+            {
+                viewModelAnimator.SetBool( "MovingForth", true );
+                viewModelAnimator.SetBool( "MovingBack",false );
+            }
+            else if(inputs.InputDir.y < 0)
+            {
+                viewModelAnimator.SetBool( "MovingBack",true );
+                viewModelAnimator.SetBool( "MovingForth", false );
+            }
             animator.SetBool( Moving, true );
         }
         else
         {
-            viewModelAnimator.SetBool( Moving, false );
+            viewModelAnimator.SetBool( "MovingForth", false );
+            viewModelAnimator.SetBool( "MovingBack",false );
             animator.SetBool( Moving, false );
         }
         
@@ -133,6 +144,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         {
             rb.useGravity = true;
             animator.SetBool( InAir, true );
+            viewModelAnimator.SetBool( InAir, true );
             airMove();
         }
 
@@ -246,7 +258,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         if( !grounded )
             return;
         if( onPlatform )
-            rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, 0.0f,
+            rb.linearVelocity = new Vector3( rb.linearVelocity.x + platformVel.x, platformVel.y,
                 rb.linearVelocity.z + platformVel.z );
         else
             rb.linearVelocity = new Vector3( rb.linearVelocity.x, 0.0f, rb.linearVelocity.z );
@@ -254,6 +266,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         Vector3 jumpVec = new Vector3( 0.0f, jumpForce * -gravityDir.y, 0.0f );
         rb.AddForce( jumpVec );
         animator.SetBool( Jump, true );
+        viewModelAnimator.SetBool( Jump, true );
 
         AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerJump, groundedHit.point );
     }
