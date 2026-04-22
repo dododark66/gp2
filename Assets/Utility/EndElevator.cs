@@ -29,6 +29,7 @@ public class EndElevator : MonoBehaviour
     private void Update()
     {
         m_aabb = MinMaxAABB.CreateFromCenterAndExtents( transform.position, m_size );
+        if( !PairManager.Instance.activePlayer ) return;
         GameObject playerOne = PairManager.Instance.activePlayer.gameObject;
         if( PairManager.Instance.inactivePlayer != null )
         {
@@ -36,7 +37,7 @@ public class EndElevator : MonoBehaviour
             m_bothPlayersInside = m_aabb.Contains( playerOne.transform.position )
                                   && m_aabb.Contains( playerTwo.transform.position );
         }
-        
+
 
         List<Conductor> conductors = ElectricityManager.Instance.GetConductors();
         m_otherConductorInside = false;
