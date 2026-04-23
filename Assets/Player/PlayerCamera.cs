@@ -1,3 +1,4 @@
+using System.Collections;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -40,6 +41,8 @@ public class PlayerCamera : MonoBehaviour
     [ ReadOnly ]
     public float prevY;
 
+    public MeshRenderer deathScreen;
+
     private Camera mainCamera;
 
     private float bodyYrot;
@@ -50,6 +53,7 @@ public class PlayerCamera : MonoBehaviour
     void Start()
     {
         mainCamera = Camera.main;
+        deathScreen.enabled = false;
 
         if( SceneManager.GetActiveScene().name != "MainScene" )
         {
@@ -107,6 +111,24 @@ public class PlayerCamera : MonoBehaviour
         Quaternion rotation = Quaternion.Euler( currentY, currentX, active.camrotangle );
         mainCamera.transform.rotation = rotation;
         cameraPosition.rotation = rotation;
+        
+    }
+    
+    public IEnumerator PlayerDeathSequence()
+    {
+        LevelManager.Instance.ResetLevel();
+        deathScreen.enabled = true;
+        float time = 0;
+        while( time < 10 )
+        {
+            time += Time.deltaTime;
+            if( time > 10 )
+            {
+                Debug.Log("fabianparty"  );
+                deathScreen.enabled = false;
+                yield return null;
+            }
+        }
         
     }
 

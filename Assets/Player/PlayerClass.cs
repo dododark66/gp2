@@ -63,6 +63,7 @@ public class PlayerClass : MonoBehaviour
 
     [ ReadOnly ]
     public Animator animator;
+
     [ ReadOnly ]
     public Animator viewModelAnimator;
 
@@ -79,7 +80,7 @@ public class PlayerClass : MonoBehaviour
 
     private bool flipping;
     private bool animkill;
-    
+
     private Quaternion startFlipRot;
     private Quaternion targetFlipRot;
 
@@ -114,6 +115,7 @@ public class PlayerClass : MonoBehaviour
         {
             backPack.current.GetComponent<Renderer>().enabled = !active;
         }
+
         if( !active )
         {
             otherPlayer.input.InputMap.InputDir = input.InputMap.InputDir;
@@ -126,15 +128,28 @@ public class PlayerClass : MonoBehaviour
         }
     }
 
+    public void ResetPlayer( Transform spawnpoint )
+    {
+        rb.linearVelocity = Vector3.zero;
+        transform.position = spawnpoint.position;
+        transform.rotation = spawnpoint.rotation;
+        if( otherPlayer && backPack.current == otherPlayer.rb )
+            backPack.Deploy( Vector3.zero );
+        else if( backPack.occupied )
+            Destroy( backPack.current );
+        Debug.Log( "gilfparty" );
+        grab.release();
+    }
+
     private void FixedUpdate()
     {
         if( !input )
             return;
-        
+
         playerColl.center = new Vector3( playerColl.center.x, movement.colliderCenterHeight, playerColl.center.z );
         playerColl.height = movement.colliderHeight;
         cameraPosition.localPosition = new Vector3( 0, movement.cameraHeight, 0 );
-        
+
         if( !thisPlayerSwitchable )
         {
             headRotation = 0;
