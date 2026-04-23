@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Sirenix.OdinInspector;
+using Tooling.DevConsole;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -20,6 +21,8 @@ public class LevelManager : Singleton<LevelManager>
 
     [ Space ]
     public UnityEvent<int, GameObject> OnLevelSpawned = new();
+
+    public UnityEvent<int, GameObject> OnLevelReset = new();
 
     [ HideInInspector ]
     public GameObject[] m_spawnPoints = new GameObject[ 2 ];
@@ -75,6 +78,7 @@ public class LevelManager : Singleton<LevelManager>
             {
                 return;
             }
+
             await m_semaphore.WaitAsync();
 
             try
@@ -108,6 +112,26 @@ public class LevelManager : Singleton<LevelManager>
         if( level != null )
         {
             Destroy( level );
+        }
+    }
+
+    [ ConsoleCommand( "resetlevel", "", true ) ]
+    public async void ResetLevel()
+    {
+        try
+        {
+            for( int i = 0; i < m_spawnedLevels.Count; i++ )
+            {
+                DespawnOldestLevel();
+            }
+
+            SpawnLevel( m_currentLevel );
+            await WaitForSpawningFinished();
+            OnLevelReset.Invoke( m_currentLevel, m_spawnedLevels.First() );
+        }
+        catch( Exception e )
+        {
+            Debug.LogError( e );
         }
     }
 
