@@ -42,6 +42,7 @@ public class PairManager : Singleton<PairManager>
     public PlayerClass inactivePlayer;
 
     public bool forceSwap;
+    public bool bothPlayersActive;
 
     private bool isCameraTransitioning;
 
@@ -139,6 +140,7 @@ public class PairManager : Singleton<PairManager>
 
         AttachInstant( activePlayer );
         studioListener.AttenuationObject = activePlayer.gameObject;
+        bothPlayersActive = false;
     }
 
     public void SpawnPlayer2(Transform spawnPoint)
@@ -172,6 +174,7 @@ public class PairManager : Singleton<PairManager>
 
         inactivePlayer.bodyRenderer = playerBBodyRefs.m_renderer;
         inactivePlayer.viewModel = playerBBodyRefs.m_viewModel;
+        bothPlayersActive = true;
         
         swap();
     }
@@ -236,7 +239,7 @@ public class PairManager : Singleton<PairManager>
         playerCamera.cameraPosition = activePlayer.cameraPosition;
         playerCamera.playerRotation = activePlayer.playerModel;
 
-
+        bothPlayersActive = true;
         AttachInstant( activePlayer );
         studioListener.AttenuationObject = activePlayer.gameObject;
     }
