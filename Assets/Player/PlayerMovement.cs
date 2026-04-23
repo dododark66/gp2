@@ -198,7 +198,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         {
             groundNormal = hit.normal;
             groundedHit = hit;
-            if( Vector3.Dot( groundNormal, -gravityDir ) < 0.5f )
+            if( Vector3.Dot( groundNormal, -gravityDir ) < 0.7f )
                 return false;
             if( hit.collider.CompareTag( "Platform" ) )
             {
