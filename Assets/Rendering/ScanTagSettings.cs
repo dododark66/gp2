@@ -65,5 +65,9 @@ namespace Rendering
 
         [ MinValue( 1f ), MaxValue( 20f ) ]
         public float clusterAnimSpeed = 6f;
+
+        [ Title( "Tag Visibility" ) ]
+        [ MinValue( 0f ), SuffixLabel( "meters" ) ]
+        public float maxTagDistance = 15f;
     }
 }

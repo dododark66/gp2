@@ -247,6 +247,13 @@ namespace Rendering
             var baseScreen = refCamera.WorldToScreenPoint( baseWorldPos );
             var distToCamera = Vector3.Distance( refCamera.transform.position, baseWorldPos );
 
+            if( Settings.maxTagDistance > 0f && distToCamera > Settings.maxTagDistance )
+            {
+                canvasGroup.alpha = 0f;
+                if( leaderLine != null ) leaderLine.enabled = false;
+                return;
+            }
+
             IdealScreenPosition = new Vector2( baseScreen.x, baseScreen.y );
 
             var edgeFade = 1f - Mathf.Clamp01(
