@@ -45,6 +45,7 @@ namespace Rendering
         public static ScanInfoTag Create( Scannable scannable )
         {
             var gObj = new GameObject( $"ScanTag_{scannable.tagName}" );
+            gObj.layer = LayerMask.NameToLayer( "TagLayer" );
             var canvas = gObj.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.worldCamera = Camera.main;
