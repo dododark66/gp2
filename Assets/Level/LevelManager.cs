@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class LevelManager : Singleton<LevelManager>
 {
@@ -36,6 +37,27 @@ public class LevelManager : Singleton<LevelManager>
             {
                 SpawnNextLevel();
             }
+        }
+
+        if( SceneManager.GetActiveScene().name == "MainScene" )
+        {
+            bool HACK = false;
+            OnLevelSpawned.AddListener( ( int index, GameObject go ) =>
+            {
+                if( HACK )
+                {
+                    return;
+                }
+                HACK = true;
+
+                Transform cam = Camera.main.transform;
+                LevelRefs refs = m_spawnedLevels.First().GetComponent<LevelRefs>();
+
+                cam.position = refs.m_cameraReference.transform.position;
+                cam.rotation = refs.m_cameraReference.transform.rotation;
+            } );
+
+            SpawnLevel( 0 );
         }
     }
 
