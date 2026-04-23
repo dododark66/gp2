@@ -8,7 +8,39 @@ namespace Rendering
     {
         public static ScanTagSettings Settings { get; private set; }
         public Vector2 CurrentScreenSize { get; private set; }
+        public Vector2 IdealScreenPosition { get; private set; }
+        public ClusterState CurrentClusterState => clusterState;
+        public bool IsClusterExpanded { get; private set; }
 
+        public enum ClusterState
+        {
+            Solo,
+            Leader,
+            Member
+        }
+
+        // cluster
+        private ClusterState clusterState = ClusterState.Solo;
+        private Vector2 clusterOffset;
+        private Vector2 targetClusterOffset;
+        private float expandProgress = 1f;
+
+        // stack
+        private const int MaxStackDepth = 4;
+        private readonly GameObject[] stackPanels = new GameObject[ MaxStackDepth ];
+        private readonly RectTransform[] stackRects = new RectTransform[ MaxStackDepth ];
+        private readonly Image[] stackImages = new Image[ MaxStackDepth ];
+        private int stackDepth = 0;
+
+        // screen positioning
+        private bool sideLocked;
+        private float lockedScreenOffsetX;
+        private Vector2 currentScreenOffset;
+        private Vector2 layoutOffset;
+        private float animProgress;
+        private bool animating;
+
+        // components
         private Scannable scannable;
         private TextMeshProUGUI nameText;
         private TextMeshProUGUI subText;
@@ -18,20 +50,42 @@ namespace Rendering
         private RectTransform accentRect;
         private LineRenderer leaderLine;
 
-        private Vector2 currentScreenOffset;
-        private Vector2 layoutOffset;
-        private float animProgress;
-        private bool animating;
-
         private static readonly Vector2 HiddenOffset = new(-200f, 0f);
 
         public static void Initialize( ScanTagSettings settings ) => Settings = settings;
 
+        public void SetClusterState( ClusterState state, Vector2 centroid, float speed, bool clusterExpanded )
+        {
+            // detect transition out of member state
+            if( clusterState == ClusterState.Member && state != ClusterState.Member )
+            {
+                layoutOffset = Vector2.zero;
+                sideLocked = false;
+            }
+
+            clusterState = state;
+            IsClusterExpanded = clusterExpanded;
+            targetClusterOffset = Vector2.zero;
+            var targetExpand = state == ClusterState.Solo || clusterExpanded;
+            expandProgress = Mathf.MoveTowards( expandProgress,
+                targetExpand ? 1f : 0f, Time.deltaTime * speed );
+        }
+
+        public void SetStackDepth( int count )
+        {
+            stackDepth = Mathf.Clamp( count - 1, 0, MaxStackDepth );
+            for( var i = 0; i < MaxStackDepth; i++ )
+            {
+                if( stackPanels[ i ] != null )
+                    stackPanels[ i ].SetActive( false );
+            }
+        }
+
         public Vector2 GetIdealScreenPosition()
         {
             if( refCamera == null ) return Vector2.zero;
-            var baseScreen = refCamera.WorldToScreenPoint( BaseWorldPosition );
-            return new Vector2( baseScreen.x, baseScreen.y ) + currentScreenOffset;
+            var s = refCamera.WorldToScreenPoint( BaseWorldPosition );
+            return new Vector2( s.x, s.y ) + currentScreenOffset;
         }
 
         public void SetTargetScreenPosition( Vector2 solvedScreenPos, float speed )
@@ -46,6 +100,7 @@ namespace Rendering
         {
             var gObj = new GameObject( $"ScanTag_{scannable.tagName}" );
             gObj.layer = LayerMask.NameToLayer( "TagLayer" );
+
             var canvas = gObj.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.worldCamera = Camera.main;
@@ -63,6 +118,38 @@ namespace Rendering
 
             var hasSubtext = !string.IsNullOrEmpty( scannable.tagSubtext );
             var panelHeight = hasSubtext ? 1.1f : 0.7f;
+
+            // stack panels — created first so they render behind everything
+            for( var i = 0; i < MaxStackDepth; i++ )
+            {
+                var stackGo = new GameObject( $"StackPanel_{i}" );
+                stackGo.transform.SetParent( gObj.transform, false );
+                stackGo.transform.SetSiblingIndex( 0 );
+
+                var img = stackGo.AddComponent<Image>();
+                img.color = new Color( 0.05f, 0.05f, 0.1f, 0.85f - i * 0.15f );
+
+                var rect = stackGo.GetComponent<RectTransform>();
+                rect.sizeDelta = new Vector2( 4f, panelHeight );
+                rect.localPosition = new Vector3( (i + 1) * 0.15f, -(i + 1) * 0.15f, 0f );
+
+                // accent bar
+                var accent = new GameObject( "Accent" );
+                accent.transform.SetParent( stackGo.transform, false );
+                accent.AddComponent<Image>().color = new Color(
+                    scannable.EffectiveColor.r, scannable.EffectiveColor.g,
+                    scannable.EffectiveColor.b, 0.5f - i * 0.1f );
+                var ar = accent.GetComponent<RectTransform>();
+                ar.sizeDelta = new Vector2( 0.08f, panelHeight );
+                ar.anchorMin = ar.anchorMax = new Vector2( 0f, 0.5f );
+                ar.pivot = new Vector2( 0f, 0.5f );
+                ar.anchoredPosition = Vector2.zero;
+
+                tag.stackPanels[ i ] = stackGo;
+                tag.stackRects[ i ] = rect;
+                tag.stackImages[ i ] = img;
+                stackGo.SetActive( false );
+            }
 
             // background panel
             var panelGo = new GameObject( "Panel" );
@@ -160,19 +247,28 @@ namespace Rendering
             var baseScreen = refCamera.WorldToScreenPoint( baseWorldPos );
             var distToCamera = Vector3.Distance( refCamera.transform.position, baseWorldPos );
 
+            IdealScreenPosition = new Vector2( baseScreen.x, baseScreen.y );
+
             var edgeFade = 1f - Mathf.Clamp01(
                 (angle - Settings.maxViewAngle * 0.7f) / (Settings.maxViewAngle * 0.3f) );
 
             if( !animating )
             {
-                var screenSide = baseScreen.x > Screen.width * 0.5f ? -1f : 1f;
+                if( !sideLocked )
+                {
+                    lockedScreenOffsetX = baseScreen.x > Screen.width * 0.5f ? -100f : 100f;
+                    sideLocked = true;
+                }
+
                 currentScreenOffset.x = Mathf.Lerp( currentScreenOffset.x,
-                    screenSide * 100f, Time.deltaTime * 3f );
+                    lockedScreenOffsetX, Time.deltaTime * 3f );
             }
 
-            var edgePadding = Settings.screenPadding + 20f;
-            var totalOffset = currentScreenOffset + layoutOffset;
+            clusterOffset = Vector2.Lerp( clusterOffset, targetClusterOffset,
+                Time.deltaTime * (Settings?.clusterAnimSpeed ?? 6f) );
 
+            var edgePadding = Settings!.screenPadding + 20f;
+            var totalOffset = currentScreenOffset + layoutOffset + clusterOffset;
             var offsetScreen = new Vector3(
                 Mathf.Clamp( baseScreen.x + totalOffset.x, edgePadding, Screen.width - edgePadding ),
                 Mathf.Clamp( baseScreen.y + totalOffset.y, edgePadding, Screen.height - edgePadding ),
@@ -196,7 +292,30 @@ namespace Rendering
             transform.rotation = Quaternion.LookRotation(
                 transform.position - refCamera.transform.position );
 
-            canvasGroup.alpha = scannable.FadeProgress * edgeFade;
+            var clusterAlpha = clusterState switch
+            {
+                ClusterState.Leader => 1f - expandProgress,
+                ClusterState.Member => expandProgress,
+                _ => 1f
+            };
+
+            canvasGroup.alpha = scannable.FadeProgress * edgeFade * clusterAlpha;
+
+            // stack panels
+            var isLeader = clusterState == ClusterState.Leader;
+            for( var i = 0; i < MaxStackDepth; i++ )
+            {
+                if( stackPanels[ i ] == null ) continue;
+
+                var show = isLeader && i < stackDepth;
+                stackPanels[ i ].SetActive( show );
+                if( !show ) continue;
+
+                var offset = (1f - expandProgress) * (i + 1) * 0.15f;
+                stackRects[ i ].localPosition = new Vector3( offset, -offset, 0f );
+                stackImages[ i ].color = new Color( 0.05f, 0.05f, 0.1f,
+                    (0.85f - i * 0.15f) * (1f - expandProgress) );
+            }
 
             if( leaderLine == null || accentRect == null ) return;
             leaderLine.enabled = canvasGroup.alpha > 0.05f;
@@ -215,6 +334,7 @@ namespace Rendering
             animProgress = 0f;
             animating = true;
             currentScreenOffset = HiddenOffset;
+            sideLocked = false;
             ScanTagLayoutSolver.Register( this );
         }
 
