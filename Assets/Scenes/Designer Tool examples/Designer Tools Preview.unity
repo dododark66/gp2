@@ -876,7 +876,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1c257d29b1e4142935cb9789cd62348, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.Conductors.PowerSource
-  shouldHum: 0
 --- !u!114 &193135806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2194,70 +2193,11 @@ Transform:
   - {fileID: 1381941357}
   - {fileID: 59552588}
   - {fileID: 434709956}
-  - {fileID: 406435015}
   - {fileID: 516135938}
   - {fileID: 2131741634}
   - {fileID: 843482969}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &406435014
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 406435015}
-  - component: {fileID: 406435016}
-  m_Layer: 0
-  m_Name: LevelManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &406435015
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 406435014}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 381646916}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &406435016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 406435014}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27e668415b87e824f82b7d59ea3956dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  m_spawnAllLevelsOnStart: 0
-  m_levelPrefabs:
-  - {fileID: 8374013409446818174, guid: 01e558e72cfd6224c8d77840fc49a7b5, type: 3}
-  - {fileID: 9006347252117191129, guid: 98d717280a83e064aa9527726cdbdf38, type: 3}
-  - {fileID: 4048576198618210885, guid: f7a4e81f17a7e994e856be2ab87a2854, type: 3}
-  - {fileID: 4929084799991305105, guid: 1431cb487b753a44ea4d9c06ac8d193a, type: 3}
-  - {fileID: 970961674836203085, guid: da8e7db8534629b45be8a7a22fad0a56, type: 3}
-  - {fileID: 780949925505685153, guid: 81e9acd24829922479d698f76b871e49, type: 3}
-  OnLevelSpawned:
-    m_PersistentCalls:
-      m_Calls: []
-  m_spawnPoints:
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!1 &434709955
 GameObject:
   m_ObjectHideFlags: 0
@@ -4596,13 +4536,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7775135843377426788, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1654371859}
-    - targetCorrespondingSourceObject: {fileID: 7775135843377426788, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1654371858}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
 --- !u!1 &1223680018
 GameObject:
@@ -4877,7 +4811,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1c257d29b1e4142935cb9789cd62348, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.Conductors.PowerSource
-  shouldHum: 0
 --- !u!114 &1244072174
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6085,7 +6018,6 @@ MonoBehaviour:
   fadeRadius: 0
   priority: 0
   customPasses:
-  - rid: 4481666899974815816
   - rid: 4481666603769921606
   injectionPoint: 2
   m_TargetCamera: {fileID: 0}
@@ -6107,16 +6039,6 @@ MonoBehaviour:
         materialPassIndex: 0
         materialPassName: Custom Pass 0
         fetchColorBuffer: 0
-    - rid: 4481666899974815816
-      type: {class: GhostScanPass, ns: Rendering, asm: Assembly-CSharp}
-      data:
-        m_Name: Custom Pass
-        enabled: 1
-        targetColorBuffer: 0
-        targetDepthBuffer: 0
-        clearFlags: 0
-        passFoldout: 0
-        m_Version: 0
 --- !u!4 &1539105823
 Transform:
   m_ObjectHideFlags: 0
@@ -6769,42 +6691,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.619742, y: 0.40820676, z: 0.559742}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &1654371853 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7775135843377426788, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
-  m_PrefabInstance: {fileID: 1219565835}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1654371858
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654371853}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99f7edb5a6474bde96da56aa07c0731e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Rendering.Scannable
-  overrideColor: 1
-  lightUpColor: {r: 0, g: 0.9, b: 0.21176471, a: 1}
-  fadeDuration: 5
-  hasTag: 1
-  tagName: Door
-  tagSubtext: Can be powered
---- !u!114 &1654371859
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1654371853}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d938d6cf681f4ae5a29d35c9d8592a90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
-  outlinerAsset: {fileID: 0}
 --- !u!1 &1676825925
 GameObject:
   m_ObjectHideFlags: 0
@@ -7394,7 +7280,6 @@ MonoBehaviour:
   fadeRadius: 0
   priority: 0
   customPasses:
-  - rid: 7072616611843407946
   - rid: 4481666603769921606
   injectionPoint: 2
   m_TargetCamera: {fileID: 0}
@@ -7416,16 +7301,6 @@ MonoBehaviour:
         materialPassIndex: 0
         materialPassName: Custom Pass 0
         fetchColorBuffer: 0
-    - rid: 7072616611843407946
-      type: {class: GhostScanPass, ns: Rendering, asm: Assembly-CSharp}
-      data:
-        m_Name: GhostScanPass
-        enabled: 1
-        targetColorBuffer: 0
-        targetDepthBuffer: 0
-        clearFlags: 0
-        passFoldout: 0
-        m_Version: 0
 --- !u!1 &1898966487
 GameObject:
   m_ObjectHideFlags: 0
@@ -7672,6 +7547,13 @@ MonoBehaviour:
       Data3: 447668404
       Data4: -506877758
     Path: event:/SFX/Steam folder/Steam Continuous 1
+  m_button:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1 &1980033393
 GameObject:
   m_ObjectHideFlags: 0
@@ -8791,7 +8673,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1c257d29b1e4142935cb9789cd62348, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.Conductors.PowerSource
-  shouldHum: 0
 --- !u!114 &2086030171
 MonoBehaviour:
   m_ObjectHideFlags: 0

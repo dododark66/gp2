@@ -26,7 +26,10 @@ namespace Tooling.Conductors
         private void RunFloodFill()
         {
             foreach( var conductor in _conductors )
+            {
                 conductor.SetPowered( false );
+                conductor.IsLastInCircuit = false;
+            }
 
             _visited.Clear();
             _queue.Clear();
@@ -38,7 +41,6 @@ namespace Tooling.Conductors
                 if( !_visited.Add( source.Conductor ) ) continue;
                 _queue.Enqueue( source.Conductor );
                 _lastVisited = source.Conductor;
-                _lastVisited.IsLastInCircuit = true;
             }
 
             while( _queue.Count > 0 )
@@ -46,14 +48,13 @@ namespace Tooling.Conductors
                 var current = _queue.Dequeue();
                 if( current is null ) continue;
                 current.SetPowered( true );
+                current.IsLastInCircuit = false;
 
                 foreach( var neighbour in current.Touching )
                     if( neighbour is not null && _visited.Add( neighbour ) )
                     {
                         _queue.Enqueue( neighbour );
                         _lastVisited = neighbour;
-                        current.IsLastInCircuit = false;
-                        _lastVisited.IsLastInCircuit = true;
                     }
 
                 foreach( var neighbour in current.StaticLinks )
@@ -61,9 +62,9 @@ namespace Tooling.Conductors
                     {
                         _queue.Enqueue( neighbour );
                         _lastVisited = neighbour;
-                        current.IsLastInCircuit = false;
-                        _lastVisited.IsLastInCircuit = true;
                     }
+
+                _lastVisited.IsLastInCircuit = true;
             }
         }
 
