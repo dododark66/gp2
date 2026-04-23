@@ -56,13 +56,11 @@ public class PairManager : Singleton<PairManager>
     {
         LevelManager.Instance.OnLevelReset.AddListener( ( _, _ ) =>
         {
-            Debug.Log( "milfparty" );
             ResetPlayers();
         } );
 
         LevelManager.Instance.OnLevelSpawned.AddListener( ( _, _ ) =>
         {
-            Debug.Log( "håkonparty" );
             SetSpawnpoints( LevelManager.Instance.m_spawnPoints[ 0 ].transform,
                 LevelManager.Instance.m_spawnPoints[ 1 ].transform );
         } );
@@ -259,7 +257,6 @@ public class PairManager : Singleton<PairManager>
 
     public void ResetPlayers()
     {
-        Debug.Log( "dilfparty" );
         if( activePlayer )
             activePlayer.ResetPlayer( spawnpoint1 );
         if( inactivePlayer )

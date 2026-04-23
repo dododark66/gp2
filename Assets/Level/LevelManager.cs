@@ -105,7 +105,6 @@ public class LevelManager : Singleton<LevelManager>
 
             SpawnLevel( m_currentLevel );
             await WaitForSpawningFinished();
-            Debug.Log( "diddyparty" );
             OnLevelReset.Invoke( m_currentLevel, m_spawnedLevels.First() );
         }
         catch( Exception e )

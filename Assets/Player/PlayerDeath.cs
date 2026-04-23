@@ -8,8 +8,7 @@ public class PlayerDeath : MonoBehaviour
     {
         if( other.CompareTag( "Player" ) )
         {
-            StartCoroutine( PairManager.Instance.playerCamera.PlayerDeathSequence() );
-            gameObject.SetActive( false );
+            PairManager.Instance.playerCamera.kms = true;
         }
     }
 }

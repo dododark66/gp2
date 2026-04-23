@@ -137,7 +137,6 @@ public class PlayerClass : MonoBehaviour
             backPack.Deploy( Vector3.zero );
         else if( backPack.occupied )
             Destroy( backPack.current );
-        Debug.Log( "gilfparty" );
         grab.release();
     }
 

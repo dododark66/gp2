@@ -49,6 +49,8 @@ public class PlayerCamera : MonoBehaviour
 
     private float timer = 0;
 
+    public bool kms;
+
 
     void Start()
     {
@@ -111,25 +113,30 @@ public class PlayerCamera : MonoBehaviour
         Quaternion rotation = Quaternion.Euler( currentY, currentX, active.camrotangle );
         mainCamera.transform.rotation = rotation;
         cameraPosition.rotation = rotation;
+
+        if( kms )
+        {
+            kms = false;
+            deathScreen.enabled = true;
+            LevelManager.Instance.ResetLevel();
+            StartCoroutine( PlayerDeathSequence() );
+        }
         
     }
     
-    public IEnumerator PlayerDeathSequence()
+    private IEnumerator PlayerDeathSequence()
     {
-        LevelManager.Instance.ResetLevel();
-        deathScreen.enabled = true;
         float time = 0;
-        while( time < 10 )
+        while( time < 3 )
         {
             time += Time.deltaTime;
-            if( time > 10 )
+            if( time >= 3 )
             {
-                Debug.Log("fabianparty"  );
                 deathScreen.enabled = false;
-                yield return null;
+                break;
             }
+            yield return null;
         }
-        
     }
 
     private PlayerInput m_input;
