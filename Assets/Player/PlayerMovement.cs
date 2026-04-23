@@ -200,6 +200,8 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
             groundedHit = hit;
             if( Vector3.Dot( groundNormal, -gravityDir ) < 0.5f )
                 return false;
+            if( hit.collider.CompareTag( "Slidey" ) ) 
+                return false;
             if( hit.collider.CompareTag( "Platform" ) )
             {
                 platform = hit.transform.gameObject;
@@ -233,7 +235,7 @@ public class PlayerMovement : MonoBehaviour //THIS CLASS IS HELLSPAWN
         return true;
     }
 
-    private void SetAnimationState()
+    private void SetAnimationState() //i cant believe jesus died for this
     {
         switch( currentState )
         {
