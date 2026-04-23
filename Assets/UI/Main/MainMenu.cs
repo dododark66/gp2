@@ -133,6 +133,8 @@ public class MainMenu : MonoBehaviour
             PairManager.Instance.SpawnPlayer1();
             Cursor.visible = false;
             Cursor.lockState = CursorLockMode.Locked;
+
+            LevelManager.Instance.DespawnOldestLevel();
         }
         catch( Exception e )
         {
