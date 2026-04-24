@@ -82939,6 +82939,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4060489911313504904}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &4062905523485923827
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3229384835838921248}
+  m_Layer: 0
+  m_Name: CameraReference
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3229384835838921248
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4062905523485923827}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.024999473, y: 0.94685674, z: -0.12688474, w: 0.2945125}
+  m_LocalPosition: {x: -18.853521, y: 6.5503235, z: 33.921864}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 580097151119564905}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4063719983401418411
 GameObject:
   m_ObjectHideFlags: 0
@@ -94101,6 +94132,7 @@ Transform:
   - {fileID: 272392872726382206}
   - {fileID: 7244308453989530246}
   - {fileID: 1917418268708557349}
+  - {fileID: 3229384835838921248}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1159069736168419029
@@ -94119,6 +94151,7 @@ MonoBehaviour:
   m_endAnchor: {fileID: 6449310766439325513}
   m_firstSpawnPoint: {fileID: 2509133349360390564}
   m_secondSpawnPoint: {fileID: 1601623681271678034}
+  m_cameraReference: {fileID: 4062905523485923827}
   m_name: 
 --- !u!1 &4626424236904036865
 GameObject:
