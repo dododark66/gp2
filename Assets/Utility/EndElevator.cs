@@ -78,14 +78,7 @@ namespace Utility
 
         private IEnumerator LevelTransitionSequence()
         {
-            if( m_transitioning )
-            {
-                yield return null;
-                Debug.Log( "YOU SHOULD NEVER SEE THIS" );
-            }
-
             m_transitioning = true;
-            Debug.Log( "START TRANSITIONING" );
 
             elevatorLogic.ForceClose();
             yield return new WaitForSeconds( doorCloseWaitTime );
