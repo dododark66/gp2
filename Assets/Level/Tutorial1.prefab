@@ -94119,6 +94119,7 @@ MonoBehaviour:
   m_endAnchor: {fileID: 6449310766439325513}
   m_firstSpawnPoint: {fileID: 2509133349360390564}
   m_secondSpawnPoint: {fileID: 1601623681271678034}
+  m_cameraReference: {fileID: 0}
   m_name: 
 --- !u!1 &4626424236904036865
 GameObject:
@@ -128056,6 +128057,7 @@ GameObject:
   - component: {fileID: 7999423335065404703}
   - component: {fileID: 3561020134306644111}
   - component: {fileID: 2117930932348087288}
+  - component: {fileID: 5292550378001983128}
   m_Layer: 0
   m_Name: tutorial_cable_1_0_bakedHDA
   m_TagString: Untagged
@@ -128134,6 +128136,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6396215981480777700}
+  m_Mesh: {fileID: 4300000, guid: 4519e28192820c34791eaed18a93f0f6, type: 2}
+--- !u!64 &5292550378001983128
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6396215981480777700}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 4519e28192820c34791eaed18a93f0f6, type: 2}
 --- !u!1 &6397412409991378992
 GameObject:
@@ -189895,15 +189919,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2960622386475106905, guid: 2302ecb7eee1b20488e97d35d6bdeeb1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.1914883
+      value: -9.732229
       objectReference: {fileID: 0}
     - target: {fileID: 2960622386475106905, guid: 2302ecb7eee1b20488e97d35d6bdeeb1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.49999952
+      value: 2.116873
       objectReference: {fileID: 0}
     - target: {fileID: 2960622386475106905, guid: 2302ecb7eee1b20488e97d35d6bdeeb1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -14.269862
+      value: 4.5496197
       objectReference: {fileID: 0}
     - target: {fileID: 2960622386475106905, guid: 2302ecb7eee1b20488e97d35d6bdeeb1, type: 3}
       propertyPath: m_LocalRotation.w
