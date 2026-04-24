@@ -1,11 +1,15 @@
 using System;
 using System.Collections;
+using TMPro;
+using Tooling.DevConsole;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class DeathScreen : MonoBehaviour
 {
-    public MeshRenderer deathScreen;
+    public RawImage deathScreen;
+    public TMP_Text crosshair;
     private bool respawnAllowed;
 
     private void Start()
@@ -14,13 +18,16 @@ public class DeathScreen : MonoBehaviour
     }
 
 
+    [ConsoleCommand("kill", "kills player and resets level", true)]
     public void DieAndReset()
     {
         deathScreen.enabled = true;
+        crosshair.enabled = false;
         respawnAllowed = false;
-        deathScreen.material.color = Color.black;
+        deathScreen.color = Color.black;
         LevelManager.Instance.ResetLevel();
-        PairManager.Instance.activePlayer.setActive( false );
+        PairManager.Instance.activePlayer.input.UnbindPlayerInput();
+        PairManager.Instance.playerCamera.UnbindPlayerInput();
         BindInput();
         StartCoroutine( PlayerDeathSequence() );
     }
@@ -33,7 +40,7 @@ public class DeathScreen : MonoBehaviour
             time += Time.deltaTime;
             if( time >= 2  )
             {
-                deathScreen.material.color = Color.white;
+                deathScreen.color = Color.white;
                 respawnAllowed = true;
                 break;
             }
@@ -46,8 +53,10 @@ public class DeathScreen : MonoBehaviour
         if( respawnAllowed )
         {
             deathScreen.enabled = false;
+            crosshair.enabled = true;
             PairManager.Instance.activePlayer.setActive( true );
             PairManager.Instance.activePlayer.input.BindPlayerInput();
+            PairManager.Instance.playerCamera.BindPlayerInput( PlayerInputHolder.Instance.m_input );
             respawnAllowed = false;
             UnbindInput();   
         }
