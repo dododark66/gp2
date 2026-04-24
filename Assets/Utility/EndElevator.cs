@@ -68,11 +68,9 @@ namespace Utility
                 break;
             }
 
-            // outside button opens door
             if( outsideButton != null && outsideButton.Value )
                 elevatorLogic.ForceOpen();
 
-            // inside button triggers transition only if both players inside
             if( insideButton != null && insideButton.Value
                                      && m_bothPlayersInside && !m_otherConductorInside )
                 StartCoroutine( LevelTransitionSequence() );
@@ -85,11 +83,13 @@ namespace Utility
             elevatorLogic.ForceClose();
             yield return new WaitForSeconds( doorCloseWaitTime );
 
+            var levelReady = false;
+            LevelManager.Instance.OnLevelReady.AddListener( () => levelReady = true );
             LevelManager.Instance.SpawnNextLevel();
-            var waitTask = LevelManager.Instance.WaitForSpawningFinished();
-            yield return new WaitUntil( () => waitTask.IsCompleted );
-            LevelManager.Instance.DespawnOldestLevel();
+            yield return new WaitUntil( () => levelReady );
+            LevelManager.Instance.OnLevelReady.RemoveAllListeners();
 
+            LevelManager.Instance.DespawnOldestLevel();
             elevatorLogic.ForceOpen();
             m_transitioning = false;
         }

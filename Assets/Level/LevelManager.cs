@@ -23,6 +23,8 @@ public class LevelManager : Singleton<LevelManager>
     public UnityEvent<int, GameObject> OnLevelSpawned = new();
 
     public UnityEvent<int, GameObject> OnLevelReset = new();
+    
+    public UnityEvent OnLevelReady = new();
 
     [ HideInInspector ]
     public GameObject[] m_spawnPoints = new GameObject[ 2 ];
@@ -159,6 +161,7 @@ public class LevelManager : Singleton<LevelManager>
 
             m_spawnedLevels.Add( spawnedLevel );
             OnLevelSpawned.Invoke( _index, spawnedLevel );
+            OnLevelReady.Invoke();
         }
         catch( Exception e )
         {
