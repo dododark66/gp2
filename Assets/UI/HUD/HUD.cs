@@ -1,18 +1,16 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class HUD : MonoBehaviour
 {
-    private UIDocument m_UIDocument;
+    private Canvas m_canvas;
 
-    private Label m_crosshairText;
-    private VisualElement m_crosshairRoot;
+    [ SerializeField ]
+    private TMP_Text m_crosshairText;
 
-    private void Awake()
+    private void Start()
     {
-        m_UIDocument = GetComponent<UIDocument>();
-        m_crosshairRoot = m_UIDocument.rootVisualElement.Q<VisualElement>( "crosshair-root" );
-        m_crosshairText = m_crosshairRoot.Q<Label>( "content" );
+        m_canvas = GetComponent<Canvas>();
     }
 
     public void SetCrosshairText( string _text )

@@ -46,5 +46,28 @@ namespace Rendering
 
         [ MinValue( 0f ), SuffixLabel( "seconds" ) ]
         public float slideInSpeed = 4f;
+
+        [ Title( "Tag Clustering" ) ]
+        [ MinValue( 0f ), SuffixLabel( "pixels" ) ]
+        public float clusterPixelThreshold = 120f;
+
+        [ MinValue( 0f ), SuffixLabel( "pixels" ) ]
+        public float clusterHysteresis = 20f;
+
+        [ MinValue( 1 ), MaxValue( 10 ) ]
+        public int clusterCap = 5;
+
+        [ MinValue( 1f ), MaxValue( 45f ), SuffixLabel( "degrees" ) ]
+        public float focusAngle = 15f;
+
+        [ MinValue( 1f ), MaxValue( 10f ), SuffixLabel( "degrees" ) ]
+        public float focusHysteresis = 3f;
+
+        [ MinValue( 1f ), MaxValue( 20f ) ]
+        public float clusterAnimSpeed = 6f;
+
+        [ Title( "Tag Visibility" ) ]
+        [ MinValue( 0f ), SuffixLabel( "meters" ) ]
+        public float maxTagDistance = 15f;
     }
 }
