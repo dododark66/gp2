@@ -51,7 +51,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 24.34641
+  m_Radius: 6.299038
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8292813615627741826
 GameObject:
@@ -68,9 +68,9 @@ GameObject:
   - component: {fileID: 1396776822759350643}
   - component: {fileID: 6960292555421830794}
   - component: {fileID: 3719370120215641618}
-  - component: {fileID: 1451057172868346993}
   - component: {fileID: 5028798405137923696}
   - component: {fileID: 4050199880048896616}
+  - component: {fileID: 2709532154971512822}
   m_Layer: 0
   m_Name: BatteryAugment
   m_TagString: Grabbable
@@ -88,8 +88,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1575044102777656771}
   - {fileID: 88429465444440781}
@@ -102,7 +102,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8292813615627741826}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 5285362690195551167, guid: 5d472ff6eb0a46b479d986fd6f50dc8e, type: 3}
 --- !u!23 &1410198382237814121
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -128,7 +128,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8474bf551220f0e4993899dfdc95aed3, type: 2}
+  - {fileID: 2100000, guid: 37945e4f69f7a834bbe9c94e9b649891, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -196,10 +196,11 @@ MonoBehaviour:
   influenceType: 1
   debugShowInfluenceInEditor: 0
   boxScale: {x: 0, y: 0, z: 0}
-  sphereScale: 24
+  sphereScale: 5
   capsuleScale: {x: 0, y: 0}
   colliderCenter: {x: 0, y: 0, z: 0}
   _staticLinks: []
+  IsLastInCircuit: 0
 --- !u!114 &6960292555421830794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224,27 +225,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10e1cf303a78d534798d1be9d392bc8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BatteryAugment
---- !u!65 &1451057172868346993
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8292813615627741826}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &5028798405137923696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,6 +256,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rendering.ScannableVFX
   outlinerAsset: {fileID: 8926484042661614526, guid: a57fd2f3d04391342aa6d9d3d0aa25d3, type: 3}
+--- !u!64 &2709532154971512822
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8292813615627741826}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5285362690195551167, guid: 5d472ff6eb0a46b479d986fd6f50dc8e, type: 3}
 --- !u!1 &8487782289861093713
 GameObject:
   m_ObjectHideFlags: 0
