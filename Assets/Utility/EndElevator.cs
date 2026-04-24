@@ -1,14 +1,22 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
 using Tooling.Conductors;
 using Unity.Mathematics.Geometry;
 using UnityEngine;
+using Utility;
 
 public class EndElevator : MonoBehaviour
 {
     [ SerializeField ]
     private Vector3 m_size = new();
+
+    [ SerializeField ]
+    private ElevatorLogic elevatorLogic;
+
+    [ SerializeField ]
+    private float doorCloseWaitTime = 2f;
 
     [ ReadOnly ]
     public bool m_bothPlayersInside = false;
@@ -19,6 +27,7 @@ public class EndElevator : MonoBehaviour
     private MinMaxAABB m_aabb;
     private PowerSource m_powerSource;
     private bool m_activatedLastFrame = false;
+    private bool m_transitioning = false;
 
     private void Start()
     {
@@ -28,21 +37,22 @@ public class EndElevator : MonoBehaviour
 
     private void Update()
     {
+        if( m_transitioning ) return;
+
         m_aabb = MinMaxAABB.CreateFromCenterAndExtents( transform.position, m_size );
         if( !PairManager.Instance.activePlayer ) return;
-        GameObject playerOne = PairManager.Instance.activePlayer.gameObject;
+
+        var playerOne = PairManager.Instance.activePlayer.gameObject;
         if( PairManager.Instance.inactivePlayer != null )
         {
-            GameObject playerTwo = PairManager.Instance.inactivePlayer.gameObject;
+            var playerTwo = PairManager.Instance.inactivePlayer.gameObject;
             m_bothPlayersInside = m_aabb.Contains( playerOne.transform.position )
                                   && m_aabb.Contains( playerTwo.transform.position );
         }
 
-
-        List<Conductor> conductors = ElectricityManager.Instance.GetConductors();
+        var conductors = ElectricityManager.Instance.GetConductors();
         m_otherConductorInside = false;
-        foreach( var _ in
-                conductors.Where( conductor =>
+        foreach( var _ in conductors.Where( conductor =>
                     !conductor.gameObject.CompareTag( "Player" )
                     && conductor.gameObject != gameObject
                     && m_aabb.Contains( conductor.transform.position ) ) )
@@ -55,14 +65,8 @@ public class EndElevator : MonoBehaviour
 
         if( m_powerSource.enabled != m_activatedLastFrame )
         {
-            if( m_powerSource.enabled )
-            {
-                OnActivated();
-            }
-            else
-            {
-                OnDeactivated();
-            }
+            if( m_powerSource.enabled ) OnActivated();
+            else OnDeactivated();
         }
 
         m_activatedLastFrame = m_powerSource.enabled;
@@ -70,10 +74,33 @@ public class EndElevator : MonoBehaviour
 
     private void OnActivated()
     {
+        StartCoroutine( LevelTransitionSequence() );
     }
 
     private void OnDeactivated()
     {
+    }
+
+    private IEnumerator LevelTransitionSequence()
+    {
+        m_transitioning = true;
+
+        // close door
+        elevatorLogic.ForceClose();
+
+        // wait for door to close
+        yield return new WaitForSeconds( doorCloseWaitTime );
+
+        // swap levels
+        LevelManager.Instance.SpawnNextLevel();
+        var waitTask = LevelManager.Instance.WaitForSpawningFinished();
+        yield return new WaitUntil( () => waitTask.IsCompleted );
+        LevelManager.Instance.DespawnOldestLevel();
+
+        // open door
+        elevatorLogic.ForceOpen();
+
+        m_transitioning = false;
     }
 
     private void OnDrawGizmosSelected()

@@ -17,6 +17,9 @@ namespace Utility
         private Animator animator;
         private bool isOpen;
         private float currentValue;
+        
+        public void ForceOpen() => isOpen = true;
+        public void ForceClose() => isOpen = false;
 
         private void Start()
         {
