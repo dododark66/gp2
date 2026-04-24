@@ -51637,7 +51637,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 1, z: 1.0000002}
+  m_Size: {x: 5, y: 1, z: 1.0000002}
   m_Center: {x: -0.00000023841858, y: 0, z: 0}
 --- !u!1 &1830362481128304904
 GameObject:
@@ -109322,7 +109322,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 1, z: 1.0000002}
+  m_Size: {x: 5, y: 1, z: 1.0000002}
   m_Center: {x: -0.00000023841858, y: 0, z: 0}
 --- !u!1 &3926688077977308055
 GameObject:
@@ -137191,6 +137191,7 @@ Transform:
   - {fileID: 5388266665098372551}
   - {fileID: 5492079718437375687}
   - {fileID: 8561341812437336808}
+  - {fileID: 3087384415418409745}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3307194068159944388
@@ -215723,7 +215724,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 1, z: 1.0000002}
+  m_Size: {x: 5, y: 1, z: 1.0000002}
   m_Center: {x: -0.00000023841858, y: 0, z: 0}
 --- !u!1 &7931988064241723805
 GameObject:
@@ -246775,7 +246776,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0000002, y: 1, z: 1.0000002}
+  m_Size: {x: 5, y: 1, z: 1.0000002}
   m_Center: {x: -0.00000023841858, y: 0, z: 0}
 --- !u!1 &9096006879855768185
 GameObject:
@@ -258551,10 +258552,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8401778861379254957}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -258599,6 +258596,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_6
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -259505,6 +259506,124 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8979723132630420137, guid: 34230c3e27ecb134db2c136f3acf4449, type: 3}
   m_PrefabInstance: {fileID: 1743584653005606340}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1763819030543645028
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7610933608548281336}
+    m_Modifications:
+    - target: {fileID: 171353830689550942, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 171353830689550942, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 171353830689550942, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 171353830689550942, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 171353830689550942, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 171353830689550942, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 171353830689550942, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 13.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -19
+      objectReference: {fileID: 0}
+    - target: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4172901130378379471, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_Name
+      value: brokenDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896198415876385777, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896198415876385777, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896198415876385777, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896198415876385777, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896198415876385777, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896198415876385777, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896198415876385777, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+--- !u!4 &3087384415418409745 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3648707159941175925, guid: ad9ae05c0098cd446a5b73e9c4238ea6, type: 3}
+  m_PrefabInstance: {fileID: 1763819030543645028}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1801764413656696658
 PrefabInstance:
@@ -261752,10 +261871,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.5
@@ -261800,6 +261915,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_11
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -262767,39 +262886,39 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.181
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.13
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9980439
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.023607148
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.0013688802
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.05787334
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -2.692
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -0.313
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 6.645
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2444564591143396919, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_Name
@@ -262855,43 +262974,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.258
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.97
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.58
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.98362076
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.17343906
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.008523136
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.048337996
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -19.9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 2.044
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -5.985
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
@@ -265918,10 +266037,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.4902296
@@ -265966,6 +266081,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_21
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3789144025816011433, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
@@ -266384,10 +266503,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -266432,6 +266547,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_1
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -266617,19 +266736,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.181
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.13
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9997204
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.023646977
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.y
@@ -266641,7 +266760,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1901940254201943206, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -2.71
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2444564591143396919, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_Name
@@ -266701,19 +266820,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.97
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.58
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9848078
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.17364825
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalRotation.y
@@ -266725,7 +266844,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6626769188528213257, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -20
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2834033841324634914, guid: bf1a7f1afd370734a85d9dcda1f1420e, type: 3}
@@ -266848,10 +266967,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8401778861379254957}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -266896,6 +267011,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_7
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -267157,10 +267276,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -267205,6 +267320,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_10
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -267446,10 +267565,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -267494,6 +267609,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_16
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -269323,10 +269442,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.4902296
@@ -269371,6 +269486,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_20
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3789144025816011433, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
@@ -274855,10 +274974,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -274903,6 +275018,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_8
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -275313,10 +275432,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.4902296
@@ -275361,6 +275476,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_17
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3789144025816011433, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
@@ -276867,10 +276986,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.4902296
@@ -276915,6 +277030,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_18
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3789144025816011433, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
@@ -277199,10 +277318,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -277247,6 +277362,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_6
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -279881,10 +280000,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.5
@@ -279929,6 +280044,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_12
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -280363,10 +280482,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8401778861379254957}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.5
@@ -280411,6 +280526,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_8
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -280590,10 +280709,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -280638,6 +280753,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_2
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -281474,10 +281593,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -281522,6 +281637,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_3
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -282629,10 +282748,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -282677,6 +282792,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_9
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -283171,6 +283290,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2894090545630322306}
     m_Modifications:
+    - target: {fileID: 1814913909073846262, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1814913909073846262, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1814913909073846262, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1814913909073846262, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1814913909073846262, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1814913909073846262, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1814913909073846262, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2496688038577679719, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
       propertyPath: m_Name
       value: brokenDoorOPEN
@@ -283217,7 +283364,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6394497357941065305, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.012999535
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6394497357941065305, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6394497357941065305, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6394497357941065305, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6394497357941065305, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6394497357941065305, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6394497357941065305, guid: 13edbfeeee7682348ba524fa55697817, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -284030,10 +284201,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.5
@@ -284078,6 +284245,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_13
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -286105,10 +286276,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -286153,6 +286320,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_5
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -286740,10 +286911,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.4902296
@@ -286788,6 +286955,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_19
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3789144025816011433, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
@@ -287628,10 +287799,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -287676,6 +287843,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_7
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -291512,10 +291683,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -291560,6 +291727,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_15
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -292519,10 +292690,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -292567,6 +292734,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_14
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -293368,10 +293539,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.49023
@@ -293416,6 +293583,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_22
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3789144025816011433, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
@@ -295631,10 +295802,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 290503480358697989, guid: 5813ae937cbece642ad2d05fcfdeac83, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -295679,6 +295846,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_4
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -297100,10 +297271,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 64446861306681371}
     m_Modifications:
-    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
-      propertyPath: serializationData.Prefab
-      value: 
-      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     - target: {fileID: 3988394027326080756, guid: c73a44c9e883a104eadb15b53929a679, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -297148,6 +297315,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_cable_trench_open
       objectReference: {fileID: 0}
+    - target: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 7910739191889206000, guid: ace8d597984c1ce4a8519d2ee1efaa07, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
