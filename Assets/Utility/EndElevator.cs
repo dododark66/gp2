@@ -46,11 +46,15 @@ namespace Utility
             if( !PairManager.Instance.activePlayer ) return;
 
             var playerOne = PairManager.Instance.activePlayer.gameObject;
-            if( PairManager.Instance.inactivePlayer != null )
+            if( PairManager.Instance.bothPlayersActive )
             {
                 var playerTwo = PairManager.Instance.inactivePlayer.gameObject;
                 m_bothPlayersInside = m_aabb.Contains( playerOne.transform.position )
                                       && m_aabb.Contains( playerTwo.transform.position );
+            }
+            else
+            {
+                m_bothPlayersInside = m_aabb.Contains( playerOne.transform.position );
             }
 
             var conductors = ElectricityManager.Instance.GetConductors();

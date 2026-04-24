@@ -14,6 +14,7 @@ namespace Tooling.SignalLogic.Senders
         {
             if( pressed ) return;
             pressed = true;
+            Debug.Log( "Button pressed!" );
             AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_button, transform.position );
         }
     }
