@@ -127,12 +127,17 @@ public class PlayerCamera : MonoBehaviour
     private IEnumerator PlayerDeathSequence()
     {
         float time = 0;
-        while( time < 3 )
+        while( time < 6 )
         {
             time += Time.deltaTime;
-            if( time >= 3 )
+            if( time > 2 && time < 6 )
+            {
+                deathScreen.material.color = Color.white;
+            }
+            if( time >= 6 )
             {
                 deathScreen.enabled = false;
+                deathScreen.material.color = Color.black;
                 break;
             }
             yield return null;
