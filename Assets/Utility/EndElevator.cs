@@ -71,17 +71,25 @@ namespace Utility
             if( outsideButton != null && outsideButton.Value )
                 elevatorLogic.ForceOpen();
 
-            if( insideButton != null && insideButton.Value
-                                     && m_bothPlayersInside && !m_otherConductorInside )
+            if( !m_transitioning && insideButton != null && insideButton.Value
+                && m_bothPlayersInside && !m_otherConductorInside )
                 StartCoroutine( LevelTransitionSequence() );
         }
 
         private IEnumerator LevelTransitionSequence()
         {
+            if( m_transitioning )
+            {
+                yield return null;
+                Debug.Log( "YOU SHOULD NEVER SEE THIS" );
+            }
+
             m_transitioning = true;
+            Debug.Log( "START TRANSITIONING" );
 
             elevatorLogic.ForceClose();
             yield return new WaitForSeconds( doorCloseWaitTime );
+            LevelManager.Instance.DespawnOldestLevel();
 
             var levelReady = false;
             LevelManager.Instance.OnLevelReady.AddListener( () => levelReady = true );
@@ -89,9 +97,7 @@ namespace Utility
             yield return new WaitUntil( () => levelReady );
             LevelManager.Instance.OnLevelReady.RemoveAllListeners();
 
-            LevelManager.Instance.DespawnOldestLevel();
             elevatorLogic.ForceOpen();
-            m_transitioning = false;
         }
 
         private void OnDrawGizmosSelected()

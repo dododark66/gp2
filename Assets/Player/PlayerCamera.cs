@@ -47,8 +47,6 @@ public class PlayerCamera : MonoBehaviour
 
     private float bodyYrot;
 
-    private float timer = 0;
-
     public bool kms;
 
 

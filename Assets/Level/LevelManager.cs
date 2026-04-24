@@ -34,6 +34,8 @@ public class LevelManager : Singleton<LevelManager>
     Transform m_endAnchor;
     SemaphoreSlim m_semaphore = new(1, 1);
 
+    private GameObject m_elevator;
+    
     void Start()
     {
         if( m_spawnAllLevelsOnStart )
@@ -154,11 +156,19 @@ public class LevelManager : Singleton<LevelManager>
 
             PlaceLevelAtEnd( spawnedLevel );
 
+            if( m_elevator )
+            {
+                m_elevator.transform.SetParent( spawnedLevel.transform );
+            }
+
             LevelRefs levelRefs = spawnedLevel.GetComponent<LevelRefs>();
 
             m_spawnPoints[ 0 ] = levelRefs.m_firstSpawnPoint;
             m_spawnPoints[ 1 ] = levelRefs.m_secondSpawnPoint;
 
+            m_elevator = levelRefs.m_elevator;
+            m_elevator.transform.SetParent( null );
+            
             m_spawnedLevels.Add( spawnedLevel );
             OnLevelSpawned.Invoke( _index, spawnedLevel );
             OnLevelReady.Invoke();
@@ -190,5 +200,10 @@ public class LevelManager : Singleton<LevelManager>
 
         m_endAnchor = levelRefs.m_endAnchor.transform;
         m_endAnchor.transform.SetParent( null );
+    }
+
+    public void DestroyElevator()
+    {
+        Destroy( m_elevator );
     }
 }
