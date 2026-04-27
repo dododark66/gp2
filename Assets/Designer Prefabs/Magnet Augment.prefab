@@ -192,7 +192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MagnetAugment
   Radius: 8
-  Strength: 22
+  Strength: 28
 --- !u!54 &8529022222457195847
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -241,6 +241,7 @@ MonoBehaviour:
   capsuleScale: {x: 0, y: 0}
   colliderCenter: {x: 0, y: 0.1, z: 0}
   _staticLinks: []
+  IsLastInCircuit: 0
 --- !u!114 &5829344182035943097
 MonoBehaviour:
   m_ObjectHideFlags: 0
