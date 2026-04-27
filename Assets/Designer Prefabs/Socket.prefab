@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 7910739191889206000}
   - component: {fileID: 7308259950167567973}
   - component: {fileID: -4295288837944828707}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Socket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -166,6 +166,7 @@ MonoBehaviour:
   capsuleScale: {x: 0, y: 0}
   colliderCenter: {x: 0, y: 0, z: 0}
   _staticLinks: []
+  IsLastInCircuit: 0
 --- !u!114 &7910739191889206000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179,7 +180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tooling.Conductors.ConductorSocket
   serializationData:
-    SerializedFormat: 2
+    SerializedFormat: 0
     SerializedBytes: 
     ReferencedUnityObjects: []
     SerializedBytesString: 
@@ -215,8 +216,8 @@ MonoBehaviour:
   overrideColor: 0
   lightUpColor: {r: 0, g: 0.9, b: 1, a: 1}
   fadeDuration: 5
-  hasTag: 0
-  tagName: 
+  hasTag: 1
+  tagName: Severed Cable Connection
   tagSubtext: 
 --- !u!1 &6777519106839821033
 GameObject:
