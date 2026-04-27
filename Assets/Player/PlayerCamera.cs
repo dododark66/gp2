@@ -55,7 +55,10 @@ public class PlayerCamera : MonoBehaviour
     void Start()
     {
         mainCamera = Camera.main;
-        deathScreen.enabled = false;
+        if( deathScreen )
+        {
+            deathScreen.enabled = false;
+        }
 
         if( SceneManager.GetActiveScene().name != "MainScene" )
         {
