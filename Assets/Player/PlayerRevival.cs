@@ -48,7 +48,7 @@ public class PlayerRevival : SignalReceiver
     {
         Rigidbody rb = player.GetComponent<Rigidbody>();
         trans = player.transform;
-        rb.AddForce( new Vector3( 0, 0, -10 ), ForceMode.VelocityChange );
+        rb.AddForce( new Vector3( 0, 0, 7 ), ForceMode.VelocityChange );
         rb.freezeRotation = true;
         float time = 0;
         while( time < 3  )
@@ -93,7 +93,7 @@ public class PlayerRevival : SignalReceiver
     {
         Ray ray = new Ray( player.transform.position, Vector3.down );
 
-        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.7f, ~mask ) )
+        if( Physics.SphereCast( ray, 0.4f, out var hit, 0.7f, mask ) )
         {
             return true;
         }
