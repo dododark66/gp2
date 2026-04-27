@@ -42,17 +42,29 @@ public class PairManager : Singleton<PairManager>
     public PlayerClass inactivePlayer;
 
     public bool forceSwap;
+    public bool bothPlayersActive;
 
     private bool isCameraTransitioning;
 
     private bool pressed;
 
-    private PlayerCamera playerCamera;
+    public PlayerCamera playerCamera;
     private Camera mainCamera;
     private StudioListener studioListener;
 
     void Start()
     {
+        LevelManager.Instance.OnLevelReset.AddListener( ( _, _ ) =>
+        {
+            ResetPlayers();
+        } );
+
+        LevelManager.Instance.OnLevelSpawned.AddListener( ( _, _ ) =>
+        {
+            SetSpawnpoints( LevelManager.Instance.m_spawnPoints[ 0 ].transform,
+                LevelManager.Instance.m_spawnPoints[ 1 ].transform );
+        } );
+
         PlayerInput playerInput = PlayerInputHolder.Instance.m_input;
 
         playerInput.actions[ "Interact" ].performed += onSwapPressed;
@@ -139,9 +151,10 @@ public class PairManager : Singleton<PairManager>
 
         AttachInstant( activePlayer );
         studioListener.AttenuationObject = activePlayer.gameObject;
+        bothPlayersActive = false;
     }
 
-    public void SpawnPlayer2(Transform spawnPoint)
+    public void SpawnPlayer2( Transform spawnPoint )
     {
         spawnpoint2 = spawnPoint;
         GameObject playerB = Instantiate( m_playerPrefab, spawnpoint2 ? spawnpoint2.position : new Vector3(),
@@ -172,7 +185,8 @@ public class PairManager : Singleton<PairManager>
 
         inactivePlayer.bodyRenderer = playerBBodyRefs.m_renderer;
         inactivePlayer.viewModel = playerBBodyRefs.m_viewModel;
-        
+        bothPlayersActive = true;
+
         swap();
     }
 
@@ -236,9 +250,17 @@ public class PairManager : Singleton<PairManager>
         playerCamera.cameraPosition = activePlayer.cameraPosition;
         playerCamera.playerRotation = activePlayer.playerModel;
 
-
+        bothPlayersActive = true;
         AttachInstant( activePlayer );
         studioListener.AttenuationObject = activePlayer.gameObject;
+    }
+
+    public void ResetPlayers()
+    {
+        if( activePlayer )
+            activePlayer.ResetPlayer( spawnpoint1 );
+        if( inactivePlayer )
+            inactivePlayer.ResetPlayer( spawnpoint2 );
     }
 
     public void SetSpawnpoints( Transform _spawnpoint1, Transform _spawnpoint2 )

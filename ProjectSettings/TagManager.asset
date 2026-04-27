@@ -9,6 +9,7 @@ TagManager:
   - PlayerCameraPosition
   - Platform
   - Battery
+  - Slidey
   layers:
   - Default
   - TransparentFX
@@ -20,7 +21,7 @@ TagManager:
   - Player
   - Platform
   - Scannable
-  - 
+  - TagLayer
   - 
   - 
   - 
@@ -45,6 +46,9 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: AlwaysOnTop
+    uniqueID: 3143306591
     locked: 0
   m_RenderingLayers:
   - Default

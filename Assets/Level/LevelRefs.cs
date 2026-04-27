@@ -9,6 +9,8 @@ public class LevelRefs : MonoBehaviour
     public GameObject m_firstSpawnPoint;
     public GameObject m_secondSpawnPoint;
 
+    public GameObject m_cameraReference;
+
     [ HideInInspector ]
     public string m_name;
 
