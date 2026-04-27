@@ -123,6 +123,7 @@ public class MainMenu : MonoBehaviour
     {
         try
         {
+            LevelManager.Instance.DestroyElevator();
             InterfaceManager.Instance.CloseMainMenu();
             LevelManager.Instance.SpawnNextLevel();
             await LevelManager.Instance.WaitForSpawningFinished();
