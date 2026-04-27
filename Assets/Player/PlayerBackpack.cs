@@ -91,8 +91,8 @@ public class PlayerBackpack : MonoBehaviour
         }
 
         current.transform.SetParent( null, false );
-        current.transform.position = new Vector3( current.transform.position.x, current.transform.position.y + 1.5f,
-            current.transform.position.z );
+        current.transform.position = new Vector3( transform.position.x, transform.position.y + 1.5f,
+            transform.position.z );
         current.isKinematic = false;
         current.AddForce( force, ForceMode.VelocityChange );
         
