@@ -8,7 +8,7 @@ public class PlayerDeath : MonoBehaviour
     {
         if( other.CompareTag( "Player" ) )
         {
-            PairManager.Instance.playerCamera.kms = true;
+            PairManager.Instance.deathScreen.DieAndReset();
         }
     }
 }

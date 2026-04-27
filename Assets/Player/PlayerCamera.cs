@@ -41,21 +41,16 @@ public class PlayerCamera : MonoBehaviour
     [ ReadOnly ]
     public float prevY;
 
-    public MeshRenderer deathScreen;
-
     private Camera mainCamera;
 
     private float bodyYrot;
 
     private float timer = 0;
 
-    public bool kms;
-
 
     void Start()
     {
         mainCamera = Camera.main;
-        deathScreen.enabled = false;
 
         if( SceneManager.GetActiveScene().name != "MainScene" )
         {
@@ -113,35 +108,8 @@ public class PlayerCamera : MonoBehaviour
         Quaternion rotation = Quaternion.Euler( currentY, currentX, active.camrotangle );
         mainCamera.transform.rotation = rotation;
         cameraPosition.rotation = rotation;
-
-        if( kms )
-        {
-            kms = false;
-            deathScreen.enabled = true;
-            LevelManager.Instance.ResetLevel();
-            StartCoroutine( PlayerDeathSequence() );
-        }
         
-    }
-    
-    private IEnumerator PlayerDeathSequence()
-    {
-        float time = 0;
-        while( time < 6 )
-        {
-            time += Time.deltaTime;
-            if( time > 2 && time < 6 )
-            {
-                deathScreen.material.color = Color.white;
-            }
-            if( time >= 6 )
-            {
-                deathScreen.enabled = false;
-                deathScreen.material.color = Color.black;
-                break;
-            }
-            yield return null;
-        }
+        
     }
 
     private PlayerInput m_input;
