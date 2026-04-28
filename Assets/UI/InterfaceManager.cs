@@ -1,5 +1,3 @@
-using System;
-using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -26,10 +24,8 @@ public class InterfaceManager : Singleton<InterfaceManager>
     {
         OpenMainMenu();
 
-
-        if( SceneManager.GetActiveScene().name != "MainMenu" )
+        if( SceneManager.GetActiveScene().name != "MainScene" )
         {
-            Debug.Log( "closing main menu" );
             CloseMainMenu();
         }
     }
