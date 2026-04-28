@@ -120,7 +120,7 @@ public class LevelManager : Singleton<LevelManager>
     {
         try
         {
-            for( int i = 0; i < m_spawnedLevels.Count; i++ )
+            for( int i = 0; i < m_spawnedLevels.Count + 1; i++ )
             {
                 DespawnOldestLevel();
             }

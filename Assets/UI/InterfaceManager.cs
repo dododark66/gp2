@@ -1,5 +1,7 @@
 using System;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class InterfaceManager : Singleton<InterfaceManager>
@@ -18,10 +20,18 @@ public class InterfaceManager : Singleton<InterfaceManager>
     {
         base.Awake();
         m_hud = m_hudCanvas.gameObject.GetComponent<HUD>();
+    }
 
-        m_pauseMenuDocument.enabled = false;
-        m_hudCanvas.enabled = false;
-        m_mainMenuDocument.enabled = true;
+    private void Start()
+    {
+        OpenMainMenu();
+
+
+        if( SceneManager.GetActiveScene().name != "MainMenu" )
+        {
+            Debug.Log( "closing main menu" );
+            CloseMainMenu();
+        }
     }
 
     private void Update()
