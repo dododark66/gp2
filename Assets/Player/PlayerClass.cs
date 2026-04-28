@@ -118,8 +118,11 @@ public class PlayerClass : MonoBehaviour
 
         if( !active )
         {
-            otherPlayer.input.InputMap.InputDir = input.InputMap.InputDir;
-            otherPlayer.input.InputMap.Crouch = input.InputMap.Crouch;
+            if( otherPlayer )
+            {
+                otherPlayer.input.InputMap.InputDir = input.InputMap.InputDir;
+                otherPlayer.input.InputMap.Crouch = input.InputMap.Crouch;
+            }
             input.UnbindPlayerInput();
             input.InputMap.InputDir = Vector2.zero;
             //playerModel.transform.localRotation = Quaternion.identity;
