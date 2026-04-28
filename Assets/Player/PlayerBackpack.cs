@@ -51,7 +51,7 @@ public class PlayerBackpack : MonoBehaviour
             col.enabled = false;
         }
         
-        item.transform.SetParent( player.backPackPos );
+        item.transform.SetParent( player.backPackPos, false );
         if( player.otherPlayer != null && item == player.otherPlayer.rb )
         {
             player.otherPlayer.grab.canGrab = false;
@@ -90,9 +90,9 @@ public class PlayerBackpack : MonoBehaviour
             return;
         }
 
-        current.transform.SetParent( null );
-        current.transform.position = new Vector3( current.transform.position.x, current.transform.position.y + 1.5f,
-            current.transform.position.z );
+        current.transform.SetParent( null, false );
+        current.transform.position = new Vector3( transform.position.x, transform.position.y + 1.5f,
+            transform.position.z );
         current.isKinematic = false;
         current.AddForce( force, ForceMode.VelocityChange );
         
@@ -135,7 +135,7 @@ public class PlayerBackpack : MonoBehaviour
         {
             return;
         }
-        current.transform.SetParent( null );
+        current.transform.SetParent( null, false );
         current.transform.position = player.cameraPosition.position + player.cameraPosition.forward * 1.5f;
         current.isKinematic = false;
         if( player.otherPlayer != null && current == player.otherPlayer.rb )

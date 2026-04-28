@@ -44,6 +44,8 @@ public class PairManager : Singleton<PairManager>
     public bool forceSwap;
     public bool bothPlayersActive;
 
+    public DeathScreen deathScreen;
+
     private bool isCameraTransitioning;
 
     private bool pressed;
