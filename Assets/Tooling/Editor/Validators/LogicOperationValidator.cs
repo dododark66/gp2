@@ -12,8 +12,22 @@ namespace Tooling.Editor.Validators
         protected override void Validate( ValidationResult result )
         {
             if( Value == null ) return;
-            if( Value.LogicOperation == null )
-                result.AddError( "You must assign a logic operation to a logic node" );
+
+            switch( Value.Mode )
+            {
+                case LogicNodeMode.Operation:
+                    if( Value.LogicOperation == null )
+                        result.AddError( "You must assign a logic operation to a logic node" );
+                    break;
+
+                case LogicNodeMode.SRLatch:
+                    if( Value.SetInput == null )
+                        result.AddError( "SR latch is missing its Set input" );
+                    if( Value.ResetInput == null )
+                        result.AddError( "SR latch is missing its Reset input" );
+                    break;
+                default: break;
+            }
         }
     }
 }
