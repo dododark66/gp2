@@ -835,67 +835,6 @@ Transform:
   - {fileID: 677024594336748667}
   m_Father: {fileID: 9163017300432996344}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1209086513155824210
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3753737425982922539}
-  - component: {fileID: 6010115980657779793}
-  m_Layer: 0
-  m_Name: logicNode
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3753737425982922539
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1209086513155824210}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -68.872314, y: 35.96393, z: -26.860352}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 9163017300432996344}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6010115980657779793
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1209086513155824210}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 44d0aa28907c404cafd246023e1d8927, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tooling.SignalLogic.Logic.LogicNode
-  serializationData:
-    SerializedFormat: 2
-    SerializedBytes: 
-    ReferencedUnityObjects: []
-    SerializedBytesString: 
-    Prefab: {fileID: 0}
-    PrefabModificationsReferencedUnityObjects: []
-    PrefabModifications: []
-    SerializationNodes:
-    - Name: LogicOperation
-      Entry: 7
-      Data: 0|Tooling.SignalLogic.Logic.AND_Operation, Assembly-CSharp
-    - Name: 
-      Entry: 8
-      Data: 
-  _inputs:
-  - {fileID: 0}
 --- !u!1 &1235360144825866244
 GameObject:
   m_ObjectHideFlags: 0
@@ -1275,7 +1214,7 @@ GameObject:
   - component: {fileID: 5681061466103508553}
   - component: {fileID: 2959531105311216376}
   m_Layer: 0
-  m_Name: ElevatorTriggerLeaver
+  m_Name: ElevatorTriggerSignalBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1318,7 +1257,6 @@ MonoBehaviour:
     PrefabModifications: []
     SerializationNodes: []
   playersNeeded: 2
-  triggerBox: {fileID: 2959531105311216376}
 --- !u!65 &2959531105311216376
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5873,7 +5811,6 @@ Transform:
   - {fileID: 1161671937027919298}
   - {fileID: 243208855885214011}
   - {fileID: 5324672474664754016}
-  - {fileID: 3753737425982922539}
   - {fileID: 4045243384803975124}
   - {fileID: 6777571538862416383}
   - {fileID: 7988459100059624141}
@@ -13019,11 +12956,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3589125497669796566, guid: 89ee9fed858ce40439f616423dbac1b7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -59.862274
+      value: -59.86241
       objectReference: {fileID: 0}
     - target: {fileID: 3589125497669796566, guid: 89ee9fed858ce40439f616423dbac1b7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 26.426504
+      value: 26.426565
       objectReference: {fileID: 0}
     - target: {fileID: 3589125497669796566, guid: 89ee9fed858ce40439f616423dbac1b7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -13112,7 +13049,7 @@ MonoBehaviour:
     PrefabModifications: []
     SerializationNodes: []
   _inputs:
-  - {fileID: 6010115980657779793}
+  - {fileID: 5681061466103508553}
   - {fileID: 4059914962694273236}
   config: {fileID: 11400000, guid: 5adf898a37674024bb846e8af130363f, type: 2}
   spline: {fileID: 7299327053929759922}
