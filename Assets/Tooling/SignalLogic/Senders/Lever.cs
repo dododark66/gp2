@@ -1,6 +1,5 @@
 ﻿using Interactable;
 using Tooling.SignalLogic.SignalTypes;
-using UnityEngine;
 
 namespace Tooling.SignalLogic.Senders
 {
