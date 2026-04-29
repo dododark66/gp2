@@ -5,17 +5,16 @@ using UnityEngine;
 
 namespace Tooling.SignalLogic.Senders
 {
-    [ RequireComponent( typeof(BoxCollider) ) ]
     public class SignalBox : SignalSource
     {
         [ Required, SerializeField ]
         [ MinValue( 1 ), MaxValue( 2 ) ]
         private int playersNeeded = 1;
 
-        [ ReadOnly ]
-        private int currentPlayerCount;
-
+        [ SerializeField ]
         private BoxCollider triggerBox;
+
+        private int currentPlayerCount;
 
         public override bool Value => currentPlayerCount == playersNeeded;
 
@@ -24,8 +23,6 @@ namespace Tooling.SignalLogic.Senders
 
         private void Awake()
         {
-            triggerBox = GetComponent<BoxCollider>();
-
             if( triggerBox == null )
                 Debug.Log( "SignalBox: Trigger box is null" );
 
