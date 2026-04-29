@@ -40,6 +40,17 @@ namespace Tooling.SignalLogic.Senders
         private void Update()
         {
             if( triggerBox == null ) return;
+            currentPlayerCount = PollPlayerPresence();
+        }
+
+        private int PollPlayerPresence()
+        {
+            var count = 0;
+            if( triggerBox.bounds.Contains( playerA.transform.position ) )
+                count += 1;
+            if( triggerBox.bounds.Contains( playerB.transform.position ) )
+                count += 1;
+            return count;
         }
     }
 }
