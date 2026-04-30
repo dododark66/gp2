@@ -18,6 +18,13 @@ namespace Rendering
 
         private void Awake()
         {
+            if( !outlinerAsset )
+            {
+                Debug.LogWarning( "ScannableVFX with no outlinerAsset!", this );
+                enabled = false;
+                return;
+            }
+
             scannable = GetComponent<Scannable>();
             meshFilter = GetComponent<MeshFilter>() ?? GetComponentInChildren<MeshFilter>();
 
