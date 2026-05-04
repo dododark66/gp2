@@ -143,10 +143,11 @@ public class HUD : MonoBehaviour
             // augment.OnToggled
         }
 
-        if( m_previewAugment.TryGetComponent( out GrabInfo grabInfo ) )
+        if( m_previewInstance.TryGetComponent( out GrabInfo grabInfo ) )
         {
             m_backpackTarget.transform.localScale = grabInfo.m_previewScale;
-            m_backpackTarget.transform.SetLocalPositionAndRotation( grabInfo.m_previewPosition, Quaternion.Euler( grabInfo.m_previewRotation ) );
+            m_backpackTarget.transform.SetLocalPositionAndRotation( grabInfo.m_previewPosition,
+                Quaternion.Euler( grabInfo.m_previewRotation ) );
         }
 
         SetLayerRecursively( m_previewInstance, m_backpackTarget.layer );
@@ -186,6 +187,12 @@ public class HUD : MonoBehaviour
     private void SetLayerRecursively( GameObject obj, int layer )
     {
         obj.layer = layer;
+
+        if( obj.name.Contains( "viewmodel" ) )
+        {
+            Destroy( obj );
+            return;
+        }
 
         foreach( Transform child in obj.transform )
         {
