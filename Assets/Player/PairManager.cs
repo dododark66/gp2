@@ -70,16 +70,19 @@ public class PairManager : Singleton<PairManager>
 
     void Start()
     {
-        LevelManager.Instance.OnLevelReset.AddListener( ( _, _ ) =>
+        if( LevelManager.Instance )
         {
-            ResetPlayers();
-        } );
+            LevelManager.Instance.OnLevelReset.AddListener( ( _, _ ) =>
+            {
+                ResetPlayers();
+            } );
 
-        LevelManager.Instance.OnLevelSpawned.AddListener( ( _, _ ) =>
-        {
-            SetSpawnpoints( LevelManager.Instance.m_spawnPoints[ 0 ].transform,
-                LevelManager.Instance.m_spawnPoints[ 1 ].transform );
-        } );
+            LevelManager.Instance.OnLevelSpawned.AddListener( ( _, _ ) =>
+            {
+                SetSpawnpoints( LevelManager.Instance.m_spawnPoints[ 0 ].transform,
+                    LevelManager.Instance.m_spawnPoints[ 1 ].transform );
+            } );
+        }
 
         PlayerInput playerInput = PlayerInputHolder.Instance.m_input;
 
