@@ -6,6 +6,9 @@ namespace Player
     public class PlayerOutline : MonoBehaviour
     {
         [ SerializeField ]
+        private MeshFilter targetMesh;
+
+        [ SerializeField ]
         private VisualEffectAsset outlinerAsset;
 
         [ SerializeField ]
@@ -34,12 +37,9 @@ namespace Player
 
         private void Awake()
         {
-            var mf = GetComponent<MeshFilter>() ?? GetComponentInChildren<MeshFilter>();
-            if( mf == null )
-            {
-                Debug.LogWarning( $"PlayerOutline on {gameObject.name} found no MeshFilter." );
-                return;
-            }
+            var mf = targetMesh != null
+                ? targetMesh
+                : GetComponent<MeshFilter>() ?? GetComponentInChildren<MeshFilter>();
 
             var go = new GameObject( "PlayerOutlineVFX" );
             go.transform.SetParent( transform, false );
