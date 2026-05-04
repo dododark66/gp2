@@ -83,5 +83,63 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f4459ce48b546044b99353d6d314dcab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -2199965673097660093}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f4459ce48b546044b99353d6d314dcab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8192821010201277697}
   m_SourcePrefab: {fileID: 100100000, guid: f4459ce48b546044b99353d6d314dcab, type: 3}
+--- !u!1 &3631664631031951820 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f4459ce48b546044b99353d6d314dcab, type: 3}
+  m_PrefabInstance: {fileID: 4514623796687096989}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &-2199965673097660093
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3631664631031951820}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 39db7ba38425b604f8a0cfd8ea590601, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-8192821010201277697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3631664631031951820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db0547f797484043839dc2f13c664a46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tooling.Gates.Gate
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  _inputs: []
+  gateConfig: {fileID: 0}
+  jamDelay: 0.05
+  jamNormalThreshold: 0.75
