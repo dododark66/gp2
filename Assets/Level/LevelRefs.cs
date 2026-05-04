@@ -11,6 +11,8 @@ public class LevelRefs : MonoBehaviour
 
     public GameObject m_cameraReference;
 
+    public GameObject m_elevator;
+
     [ HideInInspector ]
     public string m_name;
 
