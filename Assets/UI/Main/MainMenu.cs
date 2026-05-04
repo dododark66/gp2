@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using Cursor = UnityEngine.Cursor;
 
@@ -10,6 +11,9 @@ public class MainMenu : MonoBehaviour
 {
     [ SerializeField ]
     VisualTreeAsset m_buttonPreset;
+
+    [ SerializeField ]
+    private VisualTreeAsset m_controlTemplate;
 
     UIDocument m_document;
     VisualElement m_root;
@@ -24,7 +28,7 @@ public class MainMenu : MonoBehaviour
     ListView m_loadGameListView;
 
     Button m_settingsButton;
-    // VisualElement m_settingsExpansion;
+    VisualElement m_settingsExpansion;
 
     Button m_quitButton;
     VisualElement m_quitExpansion;
@@ -49,7 +53,7 @@ public class MainMenu : MonoBehaviour
 
         m_newGameExpansion = newGameRoot.Q<VisualElement>( "newGameExpansion" );
         m_loadGameExpansion = loadGameRoot.Q<VisualElement>( "loadGameExpansion" );
-        // m_settingsExpansion = settingsRoot.Q<VisualElement>( "settingsExpansion" );
+        m_settingsExpansion = settingsRoot.Q<VisualElement>( "settingsExpansion" );
         m_quitExpansion = quitRoot.Q<VisualElement>( "quitExpansion" );
 
         m_newGameConfirm = m_newGameExpansion.Q<VisualElement>( "newGameConfirm" ).Q<Button>( "rootButton" );
@@ -60,7 +64,7 @@ public class MainMenu : MonoBehaviour
 
         m_loadGameButton.RegisterCallback<ClickEvent>( ( _ ) => { ExpandMenu( m_loadGameExpansion ); } );
 
-        m_settingsButton.RegisterCallback<ClickEvent>( ( _ ) => { ExpandMenu( null ); } );
+        m_settingsButton.RegisterCallback<ClickEvent>( ( _ ) => { ExpandMenu( m_settingsExpansion ); } );
 
         m_quitButton.RegisterCallback<ClickEvent>( ( _ ) => { ExpandMenu( m_quitExpansion ); } );
 
@@ -90,6 +94,25 @@ public class MainMenu : MonoBehaviour
         };
 
         ExpandMenu( null );
+        DisplayControls();
+    }
+
+    void DisplayControls()
+    {
+        ScrollView scrollView = m_settingsExpansion.Q<ScrollView>("controlsArea");
+        scrollView.Clear();
+
+        InputActionMap actionMap = PlayerInputHolder.Instance.m_input.currentActionMap;
+
+        foreach( InputAction action in actionMap.actions )
+        {
+            if( action.name.Contains( "Look" ) || action.name.Contains( "Respawn" ) || action.name.Contains( "Next" ) || action.name.Contains( "Previous" )  ) 
+                continue;
+            m_controlTemplate.CloneTree( scrollView.contentContainer );
+            VisualElement entry = scrollView.ElementAt( scrollView.contentContainer.childCount - 1 );
+            entry.dataSource = action;
+        }
+
     }
 
     void ExpandMenu( VisualElement _element )
@@ -106,10 +129,10 @@ public class MainMenu : MonoBehaviour
             m_loadGameExpansion.ToggleInClassList( "expansion-expanded" );
         }
 
-        // if( _element != m_settingsExpansion && IsExpanded( m_settingsExpansion ) )
-        // {
-        //     m_settingsExpansion.ToggleInClassList( "expansion-expanded" );
-        // }
+        if( _element != m_settingsExpansion && IsExpanded( m_settingsExpansion ) ) 
+        {
+             m_settingsExpansion.ToggleInClassList( "expansion-expanded" ); 
+        }
 
         if( _element != m_quitExpansion && IsExpanded( m_quitExpansion ) )
         {

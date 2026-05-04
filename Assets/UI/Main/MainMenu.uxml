@@ -10,7 +10,7 @@
                 <ui:Instance template="Button" name="newGameButton" tabindex="74" class="menu-button-parent">
                     <AttributeOverrides element-name="content" source="" text="New Game"/>
                     <AttributeOverrides element-name="text" text="New Game"/>
-                    <ui:VisualElement name="newGameExpansion" class="expansion-hidden" style="padding-left: 0; margin-left: 6px; flex-shrink: 0; height: 100%;">
+                    <ui:VisualElement name="newGameExpansion" class="expansion-hidden" style="padding-left: 0; margin-left: 6px; flex-shrink: 0; height: 100%; flex-grow: 0;">
                         <ui:Instance template="Button" name="newGameConfirm" style="flex-grow: 1; flex-shrink: 0;">
                             <AttributeOverrides element-name="text" text="Confirm"/>
                             <AttributeOverrides element-name="content" text="Confirm"/>
@@ -26,6 +26,12 @@
                 </ui:Instance>
                 <ui:Instance template="Button" name="settingsButton" class="menu-button-parent">
                     <AttributeOverrides element-name="content" text="Settings"/>
+                    <ui:VisualElement name="settingsExpansion" class="expansion-hidden expansion-expanded" style="height: 0; justify-content: flex-start;">
+                        <ui:SliderInt label="Volume" value="50" high-value="100" name="volumeSlider" show-input-field="true" class="settingBase" style="height: 40px;"/>
+                        <ui:Slider label="Sensitivity" value="50" high-value="100" show-input-field="true" name="sensitivitySlider" class="settingBase" style="-unity-font-definition: resource(&quot;Rajdhani-Medium&quot;); color: rgb(255, 255, 255); font-size: 24px; text-shadow: 0 0 12px rgb(255, 255, 255); height: 40px;"/>
+                        <ui:Label text="Controls" name="controlsTitle" style="-unity-text-align: upper-center; font-size: 30px; -unity-font-definition: resource(&quot;Rajdhani-Medium&quot;); color: rgb(255, 255, 255); text-shadow: 0 0 12px rgb(255, 255, 255); height: 30px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
+                        <ui:ScrollView name="controlsArea" style="height: auto; min-height: 400px; position: relative; align-self: stretch; align-items: flex-start; align-content: flex-end;"/>
+                    </ui:VisualElement>
                 </ui:Instance>
                 <ui:Instance template="Button" name="quitButton" class="menu-button-parent">
                     <AttributeOverrides element-name="content" text="Quit&#10;"/>

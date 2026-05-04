@@ -22,6 +22,7 @@ public class PlayerInputClass : MonoBehaviour
     }
 
     public Inputs InputMap = new();
+    
 
     public void BindPlayerInput()
     {
@@ -44,8 +45,8 @@ public class PlayerInputClass : MonoBehaviour
         input.actions[ "Crouch" ].performed += OnCrouch;
         input.actions[ "Crouch" ].canceled += OnCrouch;
 
-        input.actions[ "Attack" ].performed += OnGrab;
-        input.actions[ "Attack" ].canceled += OnGrab;
+        input.actions[ "Interact" ].performed += OnGrab;
+        input.actions[ "Interact" ].canceled += OnGrab;
 
         input.actions[ "Scan" ].performed += OnScan;
         input.actions[ "Scan" ].canceled += OnScan;
@@ -77,8 +78,8 @@ public class PlayerInputClass : MonoBehaviour
         input.actions[ "Crouch" ].performed -= OnCrouch;
         input.actions[ "Crouch" ].canceled -= OnCrouch;
 
-        input.actions[ "Attack" ].performed -= OnGrab;
-        input.actions[ "Attack" ].canceled -= OnGrab;
+        input.actions[ "Interact" ].performed -= OnGrab;
+        input.actions[ "Interact" ].canceled -= OnGrab;
 
         input.actions[ "Scan" ].performed -= OnScan;
         input.actions[ "Scan" ].canceled -= OnScan;

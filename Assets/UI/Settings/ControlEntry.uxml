@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme.uss?fileID=7433441132597879392&amp;guid=8bf226e10f1e53443add3fc1d83a78d2&amp;type=3#Theme"/>
+    <ui:VisualElement name="controlEntry" data-source-type="UnityEngine.InputSystem.InputAction, Unity.InputSystem" class="row" style="flex-direction: row;">
+        <ui:VisualElement name="controlName" style="flex-grow: 1; width: 50%;">
+            <ui:Label text="ControlName" style="-unity-text-align: middle-center; height: 100px; -unity-font-definition: resource(&quot;Rajdhani-Medium&quot;); color: rgb(255, 255, 255); font-size: 30px; text-shadow: 0 0 12px rgb(255, 255, 255);">
+                <Bindings>
+                    <ui:DataBinding property="text" data-source-path="m_Name" binding-mode="ToTarget"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+        <ui:VisualElement name="binding" style="flex-grow: 0; left: auto; right: auto; height: 100px; width: 50%; flex-direction: column;">
+            <ui:Label text="Label" style="-unity-text-align: middle-center; height: 100px; -unity-font-definition: resource(&quot;Rajdhani-Medium&quot;); font-size: 30px; color: rgb(255, 255, 255); text-shadow: 0 0 12px rgb(255, 255, 255);">
+                <Bindings>
+                    <CustomInputDisplayBinding property="text"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

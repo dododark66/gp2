@@ -2,7 +2,7 @@
 }
 
 .menu-button-base {
-    -unity-font-definition: url("project://database/Assets/UI/Resources/Rajdhani-Medium.ttf?fileID=12800000&guid=2ed946aa60dfaba4b8116877a37b44d1&type=3#Rajdhani-Medium");
+    -unity-font-definition: url("project://database/Assets/UI/Resources/Rajdhani-Medium.ttf?fileID=12800000&guid=36f47a6ac4a4f8040b13ca6e6b3b3857&type=3#Rajdhani-Medium");
     margin: 0;
     padding: 0;
     flex-grow: 1;
@@ -50,6 +50,16 @@
     transition-delay: 0s, 0.1s, 0.15s, 0s;
 }
 
+.settings-expanded {
+    transition-property: width, opacity, scale, left;
+    transition-duration: 0.3s, 0.3s, 0.3s, 0.3s;
+    transition-timing-function: ease-in-out-sine, ease-in-out-sine, ease-in-out-sine, ease-in-cubic;
+    transition-delay: 0s, 0.1s, 0.15s, 0s;
+    left: 100%;
+    width: 300%;
+    height: 100%;
+}
+
 .menu-button-parent {
     height: 10%;
     flex-shrink: 0;
@@ -87,7 +97,7 @@
 
 .crosshair-content {
     padding: 0;
-    -unity-font-definition: url("project://database/Assets/UI/Resources/Rajdhani-Medium.ttf?fileID=12800000&guid=2ed946aa60dfaba4b8116877a37b44d1&type=3#Rajdhani-Medium");
+    -unity-font-definition: url("project://database/Assets/UI/Resources/Rajdhani-Medium.ttf?fileID=12800000&guid=36f47a6ac4a4f8040b13ca6e6b3b3857&type=3#Rajdhani-Medium");
     -unity-text-align: middle-center;
     white-space: nowrap;
     margin: 0 10px;
@@ -150,4 +160,37 @@
     padding: 0;
     flex-shrink: 0;
     flex-grow: 1;
+}
+
+.unity-base-field {
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
+}
+
+.row {
+    height: 100px;
+}
+
+.settingBase {
+    -unity-font-definition: resource("Rajdhani-Medium");
+    font-size: 24px;
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 12px rgb(255, 255, 255);
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    margin: 0;
+}
+
+.settingBase.unity-base-field {
+    margin: 0;
+    padding: 0;
+}
+
+.settingBase.unity-label {
+    margin: 0;
+    padding: 0;
+}
+
+.settingBase.unity-base-field__label {
+    margin: 0;
+    padding: 0;
 }

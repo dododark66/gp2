@@ -69,8 +69,8 @@ public class PairManager : Singleton<PairManager>
 
         PlayerInput playerInput = PlayerInputHolder.Instance.m_input;
 
-        playerInput.actions[ "Interact" ].performed += onSwapPressed;
-        playerInput.actions[ "Interact" ].canceled += onSwapPressed;
+        playerInput.actions[ "Switch" ].performed += onSwapPressed;
+        playerInput.actions[ "Switch" ].canceled += onSwapPressed;
 
         playerCamera = GetComponent<PlayerCamera>();
         playerCamera.BindPlayerInput( playerInput );
