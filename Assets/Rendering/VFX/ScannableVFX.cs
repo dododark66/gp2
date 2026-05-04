@@ -12,7 +12,9 @@ namespace Rendering
         private Scannable scannable;
         private MeshFilter meshFilter;
 
-        private static readonly int ColorID = Shader.PropertyToID( "Color" );
+        private static readonly int FillColorID = Shader.PropertyToID( "OutlinerFillColor" );
+        private static readonly int StrokeColorID = Shader.PropertyToID( "OutlinerStrokeColor" );
+        private static readonly int SplitColorID = Shader.PropertyToID( "SplitColors" );
         private static readonly int MeshID = Shader.PropertyToID( "Mesh" );
         private static readonly int ExponentID = Shader.PropertyToID( "Exponent" );
 
@@ -33,6 +35,8 @@ namespace Rendering
 
             if( ScanInfoTag.Settings != null )
                 vfx.SetFloat( ExponentID, ScanInfoTag.Settings.falloffExponent );
+
+            vfx.SetBool( SplitColorID, false );
         }
 
         public void Activate()
@@ -50,7 +54,6 @@ namespace Rendering
         {
             if( !vfx.enabled ) return;
             UpdateColor();
-
             if( scannable.FadeProgress <= 0f )
                 Deactivate();
         }
@@ -58,7 +61,9 @@ namespace Rendering
         private void UpdateColor()
         {
             var c = scannable.EffectiveColor;
-            vfx.SetVector4( ColorID, new Vector4( c.r, c.g, c.b, scannable.FadeProgress ) );
+            var alpha = scannable.FadeProgress;
+            vfx.SetVector4( FillColorID, new Vector4( c.r, c.g, c.b, alpha ) );
+            vfx.SetVector4( StrokeColorID, new Vector4( c.r, c.g, c.b, alpha ) );
         }
     }
 }
