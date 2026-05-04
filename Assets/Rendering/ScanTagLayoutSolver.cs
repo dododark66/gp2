@@ -25,9 +25,9 @@ namespace Rendering
         private float clusterRebuildTimer = 0f;
 
         [ SerializeField ]
-        private float clusterRebuildInterval = 0.1f; // rebuild at most 10x/sec
+        private float clusterRebuildInterval = 0.1f;
 
-        private readonly Dictionary<ScanInfoTag, ScanInfoTag> clusterLeaders = new(); // tag -> its leader
+        private readonly Dictionary<ScanInfoTag, ScanInfoTag> clusterLeaders = new();
 
         private readonly Dictionary<ScanInfoTag, bool> clusterFocusStates = new();
 
