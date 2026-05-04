@@ -9,7 +9,13 @@ public class InterfaceManager : Singleton<InterfaceManager>
     public Canvas m_hudCanvas;
 
     [ SerializeField ]
+    private float m_hudCameraDistance = 0.5f;
+
+    [ SerializeField ]
     private float m_hudRotationLagMultiplier = 5f;
+
+    [ SerializeField ]
+    private float m_hudRotationAngleLimit = 15f;
 
     private HUD m_hud;
 
@@ -68,10 +74,20 @@ public class InterfaceManager : Singleton<InterfaceManager>
 
         Transform cameraTransform = PairManager.Instance.activePlayer.cameraPosition;
         m_hudCanvas.transform.position =
-            cameraTransform.position + cameraTransform.forward * 0.5f;
+            cameraTransform.position + cameraTransform.forward * m_hudCameraDistance;
 
-        m_hudCanvas.transform.rotation = Quaternion.Slerp( m_hudCanvas.transform.rotation, cameraTransform.rotation,
-            Time.deltaTime * m_hudRotationLagMultiplier );
+        Quaternion targetRot = cameraTransform.rotation;
+        Quaternion smoothedRot = Quaternion.Slerp(
+            m_hudCanvas.transform.rotation,
+            targetRot,
+            Time.deltaTime * m_hudRotationLagMultiplier
+        );
+
+        m_hudCanvas.transform.rotation = Quaternion.RotateTowards(
+            targetRot,
+            smoothedRot,
+            m_hudRotationAngleLimit
+        );
     }
 
     public void OpenMainMenu()

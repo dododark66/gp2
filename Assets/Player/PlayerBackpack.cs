@@ -1,10 +1,11 @@
 using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerBackpack : MonoBehaviour
 {
-    private static readonly int Grabbed = Animator.StringToHash("Grabbed");
+    private static readonly int Grabbed = Animator.StringToHash( "Grabbed" );
 
     [ ReadOnly ]
     public bool occupied;
@@ -21,16 +22,26 @@ public class PlayerBackpack : MonoBehaviour
     public Quaternion itemRotation;
     public Quaternion prevItemRotation;
 
+    public static event Action<GameObject> OnBackpacked;
+
+    [ HideInInspector ]
+    public UnityEvent<GameObject> OnBackpackedNonStatic;
+
+    private void Awake()
+    {
+        OnBackpackedNonStatic = new UnityEvent<GameObject>();
+    }
+
     private void Start()
     {
         player = GetComponent<PlayerClass>();
     }
 
-    public static event Action<GameObject> OnBackpacked;
 
     public void tryInsert( Rigidbody item )
     {
-        if( player.grab.checkWallRange( player.transform.position, player.transform.forward, player.grab.holdDistance + 0.25f ) )
+        if( player.grab.checkWallRange( player.transform.position, player.transform.forward,
+               player.grab.holdDistance + 0.25f ) )
         {
             return;
         }
@@ -41,16 +52,17 @@ public class PlayerBackpack : MonoBehaviour
         {
             DropToHands();
         }
+
         prevItemRotation = saved;
         item.isKinematic = true;
         var colliders = item.GetComponentsInChildren<Collider>();
         foreach( var col in colliders )
         {
-            if (col.gameObject.CompareTag( "Battery" ))
+            if( col.gameObject.CompareTag( "Battery" ) )
                 continue;
             col.enabled = false;
         }
-        
+
         item.transform.SetParent( player.backPackPos, false );
         if( player.otherPlayer != null && item == player.otherPlayer.rb )
         {
@@ -58,7 +70,7 @@ public class PlayerBackpack : MonoBehaviour
             player.otherPlayer.thisPlayerSwitchable = false;
             player.otherPlayer.movement.animator.SetBool( Grabbed, true );
             item.transform.localRotation = Quaternion.identity;
-            item.transform.localPosition = new Vector3( 0,1,0  );
+            item.transform.localPosition = new Vector3( 0, 1, 0 );
             backpackObjectRenderer = player.otherPlayer.bodyRenderer;
         }
         else
@@ -74,12 +86,13 @@ public class PlayerBackpack : MonoBehaviour
             player.currentEquipped = augment;
             augment.Equip( player );
         }
-        
+
         AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerAttach, player.transform.position );
         backpackObjectRenderer.enabled = false;
         current = item;
         occupied = true;
         OnBackpacked?.Invoke( item.gameObject );
+        OnBackpackedNonStatic.Invoke( item.gameObject );
     }
 
     public void Deploy( Vector3 force )
@@ -95,8 +108,8 @@ public class PlayerBackpack : MonoBehaviour
             transform.position.z );
         current.isKinematic = false;
         current.AddForce( force, ForceMode.VelocityChange );
-        
-        if( player.otherPlayer != null && current == player.otherPlayer.rb )
+
+        if( player.otherPlayer && current == player.otherPlayer.rb )
         {
             current.transform.rotation = player.transform.rotation;
             playerDeployed = true;
@@ -124,17 +137,21 @@ public class PlayerBackpack : MonoBehaviour
             player.currentEquipped.UnEquip();
             player.currentEquipped = null;
         }
+
         AudioManager.Instance.PlayOneShot( FMODEvents.Instance.m_playerThrow, player.transform.position );
         backpackObjectRenderer.enabled = true;
         occupied = false;
+        OnBackpackedNonStatic.Invoke( null );
     }
 
     public void DropToHands()
     {
-        if( player.grab.checkWallRange( player.transform.position, player.transform.forward, player.grab.holdDistance + 0.25f ) )
+        if( player.grab.checkWallRange( player.transform.position, player.transform.forward,
+               player.grab.holdDistance + 0.25f ) )
         {
             return;
         }
+
         current.transform.SetParent( null, false );
         current.transform.position = player.cameraPosition.position + player.cameraPosition.forward * 1.5f;
         current.isKinematic = false;
@@ -154,9 +171,10 @@ public class PlayerBackpack : MonoBehaviour
             {
                 child.GetComponent<Collider>().enabled = true;
             }
+
             current.gameObject.layer = player.grab.heldObjectLayer;
         }
-        
+
         if( player.currentEquipped )
         {
             player.currentEquipped.UnEquip();
@@ -167,5 +185,6 @@ public class PlayerBackpack : MonoBehaviour
         player.grab.grabbedObject = current;
         backpackObjectRenderer.enabled = true;
         occupied = false;
+        OnBackpackedNonStatic.Invoke( null );
     }
 }
