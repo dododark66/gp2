@@ -2,6 +2,7 @@ using System.Collections;
 using FMODUnity;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 [ RequireComponent( typeof(PlayerCamera) ) ]
@@ -54,18 +55,34 @@ public class PairManager : Singleton<PairManager>
     private Camera mainCamera;
     private StudioListener studioListener;
 
+    [ HideInInspector ]
+    public UnityEvent<PlayerClass> OnPlayerSwap;
+
+    [ HideInInspector ]
+    public UnityEvent<PlayerClass> OnPlayerSpawn;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        OnPlayerSwap = new UnityEvent<PlayerClass>();
+        OnPlayerSpawn = new UnityEvent<PlayerClass>();
+    }
+
     void Start()
     {
-        LevelManager.Instance.OnLevelReset.AddListener( ( _, _ ) =>
+        if( LevelManager.Instance )
         {
-            ResetPlayers();
-        } );
+            LevelManager.Instance.OnLevelReset.AddListener( ( _, _ ) =>
+            {
+                ResetPlayers();
+            } );
 
-        LevelManager.Instance.OnLevelSpawned.AddListener( ( _, _ ) =>
-        {
-            SetSpawnpoints( LevelManager.Instance.m_spawnPoints[ 0 ].transform,
-                LevelManager.Instance.m_spawnPoints[ 1 ].transform );
-        } );
+            LevelManager.Instance.OnLevelSpawned.AddListener( ( _, _ ) =>
+            {
+                SetSpawnpoints( LevelManager.Instance.m_spawnPoints[ 0 ].transform,
+                    LevelManager.Instance.m_spawnPoints[ 1 ].transform );
+            } );
+        }
 
         PlayerInput playerInput = PlayerInputHolder.Instance.m_input;
 
@@ -154,6 +171,7 @@ public class PairManager : Singleton<PairManager>
         AttachInstant( activePlayer );
         studioListener.AttenuationObject = activePlayer.gameObject;
         bothPlayersActive = false;
+        OnPlayerSpawn.Invoke( activePlayer );
     }
 
     public void SpawnPlayer2( Transform spawnPoint )
@@ -188,6 +206,8 @@ public class PairManager : Singleton<PairManager>
         inactivePlayer.bodyRenderer = playerBBodyRefs.m_renderer;
         inactivePlayer.viewModel = playerBBodyRefs.m_viewModel;
         bothPlayersActive = true;
+
+        OnPlayerSpawn.Invoke( inactivePlayer );
 
         swap();
     }
@@ -350,5 +370,6 @@ public class PairManager : Singleton<PairManager>
         to.setActive( true );
         isCameraTransitioning = false;
         studioListener.AttenuationObject = to.gameObject;
+        OnPlayerSwap.Invoke( to );
     }
 }

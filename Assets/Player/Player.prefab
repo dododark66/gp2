@@ -72,6 +72,7 @@ GameObject:
   - component: {fileID: 3268776337926607669}
   - component: {fileID: 9146955552225305496}
   - component: {fileID: 480262248329132825}
+  - component: {fileID: 8134031884291256896}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -227,6 +228,7 @@ MonoBehaviour:
   capsuleScale: {x: 0, y: 0}
   colliderCenter: {x: 0, y: -0.2, z: 0}
   _staticLinks: []
+  IsLastInCircuit: 0
 --- !u!114 &9146955552225305496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306,3 +308,22 @@ MonoBehaviour:
   modelHead: {fileID: 0}
   modelNeck: {fileID: 0}
   headRotation: 0
+--- !u!114 &8134031884291256896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8358016544760775936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7520dd8785c4cd181d73b19099acbd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerOutline
+  outlinerAsset: {fileID: 8926484042661614526, guid: a57fd2f3d04391342aa6d9d3d0aa25d3, type: 3}
+  visibleColor: {r: 0, g: 0.9, b: 1, a: 1}
+  occludedColor: {r: 1, g: 0.5, b: 0, a: 1}
+  exponent: 3
+  occlusionMask:
+    serializedVersion: 2
+    m_Bits: 128

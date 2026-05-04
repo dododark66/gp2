@@ -1,89 +1,96 @@
-using System;
 using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
+using UnityEngine.Events;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
+
 public abstract class AugmentBase : MonoBehaviour
 {
-   protected bool isActive;
-   protected PlayerClass owner;
-   protected Vector3 startPos;
-   protected Quaternion startRot;
+    protected bool isActive;
+    protected PlayerClass owner;
+    protected Vector3 startPos;
+    protected Quaternion startRot;
 
-   protected Rigidbody rb;
+    protected Rigidbody rb;
 
-   protected EventReference activeSfx;
-   protected EventReference enabledSfx;
-   protected EventReference disabledSfx;
-   
-   private EventInstance activeInstance;
+    protected EventReference activeSfx;
+    protected EventReference enabledSfx;
+    protected EventReference disabledSfx;
 
+    private EventInstance activeInstance;
 
-   public virtual bool Toggleable => true;
+    [ HideInInspector ]
+    public UnityEvent<bool> OnToggled;
 
-   protected virtual void Awake()
-   {
-      rb = GetComponent<Rigidbody>();
-   }
+    public virtual bool Toggleable => true;
 
-   protected virtual void Start()
-   {
-      startPos = transform.position;
-      startRot = transform.rotation;
-      activeInstance = AudioManager.Instance.CreateEventInstance( activeSfx );
-   }
+    protected virtual void Awake()
+    {
+        OnToggled = new UnityEvent<bool>();
+        rb = GetComponent<Rigidbody>();
+    }
 
-   public virtual void Equip( PlayerClass newOwner )
-   {
-      owner = newOwner;
-      isActive = false;
-      enabled = true;
-   }
+    protected virtual void Start()
+    {
+        startPos = transform.position;
+        startRot = transform.rotation;
+        activeInstance = AudioManager.Instance.CreateEventInstance( activeSfx );
+    }
 
-   public virtual void Update()
-   {
-      activeInstance.set3DAttributes( FMODUnity.RuntimeUtils.To3DAttributes( transform, rb ) );
-   }
+    public virtual void Equip( PlayerClass newOwner )
+    {
+        owner = newOwner;
+        isActive = false;
+        enabled = true;
+    }
 
-   public virtual void UnEquip()
-   {
-      isActive = false;
-      enabled = false;
-      owner = null;
-   }
+    public virtual void Update()
+    {
+        activeInstance.set3DAttributes( RuntimeUtils.To3DAttributes( transform, rb ) );
+    }
 
-   public virtual void Toggle()
-   {
-      if( !Toggleable )
-         return;
-      isActive = !isActive;
-      PlayAudio();
-   }
+    public virtual void UnEquip()
+    {
+        isActive = false;
+        enabled = false;
+        owner = null;
+    }
 
-   private void PlayAudio()
-   {
-      if( isActive )
-      {
-         AudioManager.Instance.PlayOneShot( enabledSfx, transform.position );
+    public virtual void Toggle()
+    {
+        if( !Toggleable )
+            return;
+        isActive = !isActive;
+        PlayAudio();
+        OnToggled.Invoke( isActive );
+    }
 
-         activeInstance.getPlaybackState( out PLAYBACK_STATE playbackState );
-         if( playbackState == PLAYBACK_STATE.STOPPED )
-         {
-            activeInstance.start();
-         }
-      }
-      else
-      {
-         AudioManager.Instance.PlayOneShot( disabledSfx, transform.position );
+    private void PlayAudio()
+    {
+        if( isActive )
+        {
+            AudioManager.Instance.PlayOneShot( enabledSfx, transform.position );
 
-         activeInstance.stop( STOP_MODE.ALLOWFADEOUT );
-      }
-   }
+            activeInstance.getPlaybackState( out PLAYBACK_STATE playbackState );
+            if( playbackState == PLAYBACK_STATE.STOPPED )
+            {
+                activeInstance.start();
+            }
+        }
+        else
+        {
+            AudioManager.Instance.PlayOneShot( disabledSfx, transform.position );
 
-   public void SetAudio(EventReference a, EventReference e, EventReference d)
-   {
-      activeSfx = a;
-      enabledSfx = e;
-      disabledSfx = d;
-   }
+            activeInstance.stop( STOP_MODE.ALLOWFADEOUT );
+        }
+    }
+
+    public void SetAudio( EventReference a, EventReference e, EventReference d )
+    {
+        activeSfx = a;
+        enabledSfx = e;
+        disabledSfx = d;
+    }
+
+    public bool IsActive() => isActive;
 }
