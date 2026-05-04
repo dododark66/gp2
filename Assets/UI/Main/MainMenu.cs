@@ -111,6 +111,9 @@ public class MainMenu : MonoBehaviour
             m_controlTemplate.CloneTree( scrollView.contentContainer );
             VisualElement entry = scrollView.ElementAt( scrollView.contentContainer.childCount - 1 );
             entry.dataSource = action;
+
+            Button remapButton = entry.Q<Button>("rootButton");
+            remapButton.clicked += () => { OnRemapButton( action );};
         }
 
     }
@@ -164,6 +167,24 @@ public class MainMenu : MonoBehaviour
         {
             Debug.LogError( e.Message );
         }
+    }
+
+    private InputActionRebindingExtensions.RebindingOperation _operation;
+    void OnRemapButton( InputAction action )
+    {
+        action.Disable();
+        _operation = action.PerformInteractiveRebinding().WithTargetBinding( 0 )
+            .OnMatchWaitForAnother( 0.1f );
+        _operation.Start();
+        _operation.OnComplete( OnRebindOperationComplete );
+    }
+
+    void OnRebindOperationComplete( InputActionRebindingExtensions.RebindingOperation operation )
+    {
+        DisplayControls();
+        operation.action.Enable();
+        
+        _operation.Cancel();
     }
 
     void OnQuitButton()

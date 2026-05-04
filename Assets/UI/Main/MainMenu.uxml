@@ -26,7 +26,7 @@
                 </ui:Instance>
                 <ui:Instance template="Button" name="settingsButton" class="menu-button-parent">
                     <AttributeOverrides element-name="content" text="Settings"/>
-                    <ui:VisualElement name="settingsExpansion" class="expansion-hidden expansion-expanded" style="height: 0; justify-content: flex-start;">
+                    <ui:VisualElement name="settingsExpansion" class="expansion-hidden expansion-expanded" style="height: 0; justify-content: flex-start; width: 200%;">
                         <ui:SliderInt label="Volume" value="50" high-value="100" name="volumeSlider" show-input-field="true" class="settingBase" style="height: 40px;"/>
                         <ui:Slider label="Sensitivity" value="50" high-value="100" show-input-field="true" name="sensitivitySlider" class="settingBase" style="-unity-font-definition: resource(&quot;Rajdhani-Medium&quot;); color: rgb(255, 255, 255); font-size: 24px; text-shadow: 0 0 12px rgb(255, 255, 255); height: 40px;"/>
                         <ui:Label text="Controls" name="controlsTitle" style="-unity-text-align: upper-center; font-size: 30px; -unity-font-definition: resource(&quot;Rajdhani-Medium&quot;); color: rgb(255, 255, 255); text-shadow: 0 0 12px rgb(255, 255, 255); height: 30px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
