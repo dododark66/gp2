@@ -1,84 +1,103 @@
-using System.Collections.Generic;
+using System.Collections;
 using System.Linq;
 using Sirenix.OdinInspector;
 using Tooling.Conductors;
+using Tooling.SignalLogic.Senders;
 using Unity.Mathematics.Geometry;
 using UnityEngine;
 
-public class EndElevator : MonoBehaviour
+namespace Utility
 {
-    [ SerializeField ]
-    private Vector3 m_size = new();
-
-    [ ReadOnly ]
-    public bool m_bothPlayersInside = false;
-
-    [ ReadOnly ]
-    public bool m_otherConductorInside = false;
-
-    private MinMaxAABB m_aabb;
-    private PowerSource m_powerSource;
-    private bool m_activatedLastFrame = false;
-
-    private void Start()
+    public class EndElevator : MonoBehaviour
     {
-        m_powerSource = GetComponent<PowerSource>();
-        m_powerSource.enabled = false;
-    }
+        [ SerializeField ]
+        private Vector3 m_offset = new();
 
-    private void Update()
-    {
-        m_aabb = MinMaxAABB.CreateFromCenterAndExtents( transform.position, m_size );
-        if( !PairManager.Instance.activePlayer ) return;
-        GameObject playerOne = PairManager.Instance.activePlayer.gameObject;
-        if( PairManager.Instance.inactivePlayer != null )
+        [ SerializeField ]
+        private Vector3 m_size = new();
+
+        [ SerializeField ]
+        private ElevatorLogic elevatorLogic;
+
+        [ SerializeField ]
+        private OneTimeButton outsideButton;
+
+        [ SerializeField ]
+        private OneTimeButton insideButton;
+
+        [ SerializeField ]
+        private float doorCloseWaitTime = 2f;
+
+        [ ReadOnly ]
+        public bool m_bothPlayersInside = false;
+
+        [ ReadOnly ]
+        public bool m_otherConductorInside = false;
+
+        private MinMaxAABB m_aabb;
+        private bool m_transitioning = false;
+
+        private void Update()
         {
-            GameObject playerTwo = PairManager.Instance.inactivePlayer.gameObject;
-            m_bothPlayersInside = m_aabb.Contains( playerOne.transform.position )
-                                  && m_aabb.Contains( playerTwo.transform.position );
-        }
+            if( m_transitioning ) return;
 
+            m_aabb = MinMaxAABB.CreateFromCenterAndExtents(
+                transform.position + transform.TransformDirection( m_offset ), m_size );
+            if( !PairManager.Instance.activePlayer ) return;
 
-        List<Conductor> conductors = ElectricityManager.Instance.GetConductors();
-        m_otherConductorInside = false;
-        foreach( var _ in
-                conductors.Where( conductor =>
-                    !conductor.gameObject.CompareTag( "Player" )
-                    && conductor.gameObject != gameObject
-                    && m_aabb.Contains( conductor.transform.position ) ) )
-        {
-            m_otherConductorInside = true;
-            break;
-        }
-
-        m_powerSource.enabled = m_bothPlayersInside && !m_otherConductorInside;
-
-        if( m_powerSource.enabled != m_activatedLastFrame )
-        {
-            if( m_powerSource.enabled )
+            var playerOne = PairManager.Instance.activePlayer.gameObject;
+            if( PairManager.Instance.bothPlayersActive )
             {
-                OnActivated();
+                var playerTwo = PairManager.Instance.inactivePlayer.gameObject;
+                m_bothPlayersInside = m_aabb.Contains( playerOne.transform.position )
+                                      && m_aabb.Contains( playerTwo.transform.position );
             }
             else
             {
-                OnDeactivated();
+                m_bothPlayersInside = m_aabb.Contains( playerOne.transform.position );
             }
+
+            var conductors = ElectricityManager.Instance.GetConductors();
+            m_otherConductorInside = false;
+            foreach( var _ in conductors.Where( conductor =>
+                        !conductor.gameObject.CompareTag( "Player" )
+                        && conductor.gameObject != gameObject
+                        && m_aabb.Contains( conductor.transform.position ) ) )
+            {
+                m_otherConductorInside = true;
+                break;
+            }
+
+            if( outsideButton != null && outsideButton.Value )
+                elevatorLogic.ForceOpen();
+
+            if( !m_transitioning && insideButton != null && insideButton.Value
+                && m_bothPlayersInside && !m_otherConductorInside )
+                StartCoroutine( LevelTransitionSequence() );
         }
 
-        m_activatedLastFrame = m_powerSource.enabled;
-    }
+        private IEnumerator LevelTransitionSequence()
+        {
+            m_transitioning = true;
 
-    private void OnActivated()
-    {
-    }
+            elevatorLogic.ForceClose();
+            yield return new WaitForSeconds( doorCloseWaitTime );
+            LevelManager.Instance.DespawnOldestLevel();
 
-    private void OnDeactivated()
-    {
-    }
+            var levelReady = false;
+            LevelManager.Instance.OnLevelReady.AddListener( () => levelReady = true );
+            LevelManager.Instance.SpawnNextLevel();
+            yield return new WaitUntil( () => levelReady );
+            LevelManager.Instance.OnLevelReady.RemoveAllListeners();
 
-    private void OnDrawGizmosSelected()
-    {
-        var aabb = MinMaxAABB.CreateFromCenterAndExtents( transform.position, m_size );
-        Gizmos.DrawWireCube( aabb.Center, aabb.Extents );
+            elevatorLogic.ForceOpen();
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            var aabb = MinMaxAABB.CreateFromCenterAndExtents(
+                transform.position + transform.TransformDirection( m_offset ), m_size );
+            Gizmos.DrawWireCube( aabb.Center, aabb.Extents );
+        }
     }
 }

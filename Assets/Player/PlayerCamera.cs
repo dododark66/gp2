@@ -45,7 +45,7 @@ public class PlayerCamera : MonoBehaviour
 
     private float bodyYrot;
 
-    private float timer = 0;
+   
 
 
     void Start()
