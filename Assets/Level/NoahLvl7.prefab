@@ -31239,6 +31239,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1986687145535495236
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7202608590770763859}
+  m_Layer: 0
+  m_Name: CameraReference
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7202608590770763859
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1986687145535495236}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.079896614, y: -0.9030225, z: 0.19190341, w: -0.3759521}
+  m_LocalPosition: {x: -29.225021, y: 2.2292967, z: 25.731148}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1806117641858811556}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1989332934337900662
 GameObject:
   m_ObjectHideFlags: 0
@@ -85779,6 +85810,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7202608590770763859}
   - {fileID: 7146691491156829513}
   - {fileID: 6754248061208737598}
   - {fileID: 1388644349287947466}
@@ -85952,8 +85984,8 @@ MonoBehaviour:
   m_endAnchor: {fileID: 6695835481000121714}
   m_firstSpawnPoint: {fileID: 1591759970873691558}
   m_secondSpawnPoint: {fileID: 7182236564602592490}
-  m_cameraReference: {fileID: 0}
-  m_elevator: {fileID: 0}
+  m_cameraReference: {fileID: 1986687145535495236}
+  m_elevator: {fileID: 5256715581791363704}
   m_name: 
 --- !u!1 &5774898855933527425
 GameObject:
@@ -174103,6 +174135,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a8ccf0e5c3fe3614aa695df2dc7b804c, type: 3}
+--- !u!1 &5256715581791363704 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8751348360326030969, guid: a8ccf0e5c3fe3614aa695df2dc7b804c, type: 3}
+  m_PrefabInstance: {fileID: 3567011502210761729}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8016293360971298749 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6827186937737343932, guid: a8ccf0e5c3fe3614aa695df2dc7b804c, type: 3}
